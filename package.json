@@ -1,0 +1,17 @@
+{
+	"name": "weelloow",
+	"version": "1.0.0",
+	"description": "WeellooW: a block theme for WordPress.",
+	"license": "GPL-2.0-or-later",
+	"private": true,
+	"scripts": {
+		"env:start": "wp-env start",
+		"env:stop": "wp-env stop",
+		"builder:build": "npm --prefix ../wee-builder run build",
+		"builder:test": "npm --prefix ../wee-builder run test:js",
+		"builder:zip": "WEE_SKIP_BUILD= bash ../wee-builder/bin/build-free.sh"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^30.0.0"
+	}
+}

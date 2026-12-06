@@ -1,0 +1,33 @@
+=== WeellooW ===
+Contributors: cygnusorbit
+Requires at least: 7.0
+Tested up to: 7.0
+Requires PHP: 8.1
+Stable tag: 1.0.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+A lightweight block theme that pairs with the Wee-Builder plugin. It works with core blocks alone.
+
+== Description ==
+
+A lightweight block theme that pairs with the Wee-Builder plugin. It works with core blocks alone.
+
+WeellooW is part of the WeellooW family: WeellooW (theme), Wee-Builder (builder), Wee-Builder Pro, Wee-Core and Wee-White-Label.
+
+== Installation ==
+
+1. Upload the theme folder to `/wp-content/themes/`.
+2. Activate it in the WordPress admin.
+
+== Changelog ==
+
+= 1.0.0 =
+* First Version.
+* Block theme (full-site editing) with theme.json: primary, secondary, foreground and background colour palette, 720px content and 1200px wide layout, appearance tools enabled.
+* Templates: index, single, page, archive, search and 404.
+* Template parts: header and footer.
+* Works with core blocks alone; pairs with the Wee-Builder plugin.
+* Admin notice suggesting Wee-Builder when it is not active (shown only to users who can install plugins).
+* Requires WordPress 7.0 and PHP 8.1.
+* PHPUnit tests for the theme and the plugin prompt.

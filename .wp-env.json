@@ -1,0 +1,12 @@
+{
+	"core": null,
+	"phpVersion": "8.1",
+	"port": 8860,
+	"testsPort": 8861,
+	"plugins": [ "../wee-builder", "../wee-builder-pro" ],
+	"themes": [ "." ],
+	"config": {
+		"WP_DEBUG": true,
+		"SCRIPT_DEBUG": true
+	}
+}
