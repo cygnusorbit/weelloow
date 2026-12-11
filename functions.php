@@ -7,9 +7,10 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WEELLOOW_VERSION', '1.0.0' );
+define( 'WEELLOOW_VERSION', '1.0.1' );
 
 require_once get_template_directory() . '/inc/PluginPrompt.php';
+require_once get_template_directory() . '/inc/BuilderPages.php';
 
 /**
  * Declare Wee-Builder integration. Harmless when the plugin is not installed.

@@ -1,0 +1,5121 @@
+ℹ Starting 'vendor/bin/phpunit' on the tests-cli container. 
+
+Installing...
+Running as single site... To run multisite, use -c tests/phpunit/multisite.xml
+Not running ajax tests. To execute these, use --group ajax.
+Not running ms-files tests. To execute these, use --group ms-files.
+Not running external-http tests. To execute these, use --group external-http.
+Not running html-api-html5lib-tests tests. To execute these, use --group html-api-html5lib-tests.
+Not running ms-required tests. To execute these, use --group ms-required.
+PHPUnit 9.6.39 by Sebastian Bergmann and contributors.
+
+......FF.......................................................  63 / 421 ( 14%)
+............................................................... 126 / 421 ( 29%)
+........................................F......<title>Test Blog</title>
+<meta name='robots' content='max-image-preview:large' />
+<link rel='dns-prefetch' href='//localhost' />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#3858e9;--wp-admin-theme-color--rgb:56,88,233;--wp-admin-theme-color-darker-10:#2145e6;--wp-admin-theme-color-darker-10--rgb:33.0384615385,68.7307692308,230.4615384615;--wp-admin-theme-color-darker-20:#183ad6;--wp-admin-theme-color-darker-20--rgb:23.6923076923,58.1538461538,214.3076923077;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}body.admin-color-fresh{--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){body.admin-color-fresh{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}:root .has-inline-color,:root .has-link-color a,:root .has-text-color{-webkit-text-fill-color:currentColor}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal!important;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}@supports (not (-webkit-backdrop-filter:blur(1px))) and (not (-moz-appearance:none)){mtd[columnalign=right]{text-align:-webkit-right}mtd[columnalign=left]{text-align:-webkit-left}menclose[notation~=top]{border-top:.065em solid;padding-top:.1em}menclose[notation~=bottom]{border-bottom:.065em solid;padding-bottom:.1em}}
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<style id="wp-block-styles-placeholder-inline-css">
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the block styles printed at wp_footer." }
+/*# sourceURL=wp-block-styles-placeholder-inline-css */
+</style>
+<style id="wp-global-styles-placeholder-inline-css">
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the global-styles printed at wp_footer." }
+/*# sourceURL=wp-global-styles-placeholder-inline-css */
+</style>
+<link rel="https://api.w.org/" href="http://localhost:8861/index.php?rest_route=/" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="http://localhost:8861/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.2" />
+....<title>Post title 0000234 &#8211; Test Blog</title>
+<meta name='robots' content='max-image-preview:large' />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="http://localhost:8861/index.php?rest_route=%2Foembed%2F1.0%2Fembed&#038;url=http%3A%2F%2Flocalhost%3A8861%2F%3Fpage_id%3D165" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="http://localhost:8861/index.php?rest_route=%2Foembed%2F1.0%2Fembed&#038;url=http%3A%2F%2Flocalhost%3A8861%2F%3Fpage_id%3D165&#038;format=xml" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#3858e9;--wp-admin-theme-color--rgb:56,88,233;--wp-admin-theme-color-darker-10:#2145e6;--wp-admin-theme-color-darker-10--rgb:33.0384615385,68.7307692308,230.4615384615;--wp-admin-theme-color-darker-20:#183ad6;--wp-admin-theme-color-darker-20--rgb:23.6923076923,58.1538461538,214.3076923077;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}body.admin-color-fresh{--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){body.admin-color-fresh{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}:root .has-inline-color,:root .has-link-color a,:root .has-text-color{-webkit-text-fill-color:currentColor}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal!important;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}@supports (not (-webkit-backdrop-filter:blur(1px))) and (not (-moz-appearance:none)){mtd[columnalign=right]{text-align:-webkit-right}mtd[columnalign=left]{text-align:-webkit-left}menclose[notation~=top]{border-top:.065em solid;padding-top:.1em}menclose[notation~=bottom]{border-bottom:.065em solid;padding-bottom:.1em}}
+/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<style id="wp-block-styles-placeholder-inline-css">
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the block styles printed at wp_footer." }
+/*# sourceURL=wp-block-styles-placeholder-inline-css */
+</style>
+<style id="wp-global-styles-placeholder-inline-css">
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the global-styles printed at wp_footer." }
+/*# sourceURL=wp-global-styles-placeholder-inline-css */
+</style>
+<link rel="https://api.w.org/" href="http://localhost:8861/index.php?rest_route=/" /><link rel="alternate" title="JSON" type="application/json" href="http://localhost:8861/index.php?rest_route=/wp/v2/pages/165" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="http://localhost:8861/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.2" />
+<link rel="canonical" href="http://localhost:8861/?page_id=165" />
+<link rel='shortlink' href='http://localhost:8861/?p=165' />
+............ 189 / 421 ( 44%)
+...........F................................................... 252 / 421 ( 59%)
+......................................................F........ 315 / 421 ( 74%)
+............................................................... 378 / 421 ( 89%)
+...........................................                     421 / 421 (100%)
+
+Time: 00:03.349, Memory: 86.51 MB
+
+There were 5 failures:
+
+1) EditorConfigTest::test_elements_match_the_shared_fixture
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+             11 => 'textfx'
+         )
+     )
++    38 => Array &592 (
++        'type' => 'alert'
++        'label' => 'Alert'
++        'category' => 'widgets'
++        'icon' => 'alert'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &593 (
++            'kind' => 'general'
++            'text' => 'This is an alert message.'
++            'showIcon' => true
++            'dismiss' => 'boxed'
++        )
++        'schema' => Array &594 (
++            0 => Array &595 (
++                'key' => 'kind'
++                'label' => 'Alert type'
++                'type' => 'select'
++                'default' => 'general'
++                'options' => Array &596 (
++                    0 => Array &597 (
++                        'value' => 'general'
++                        'label' => 'General'
++                    )
++                    1 => Array &598 (
++                        'value' => 'error'
++                        'label' => 'Error'
++                    )
++                    2 => Array &599 (
++                        'value' => 'success'
++                        'label' => 'Success'
++                    )
++                    3 => Array &600 (
++                        'value' => 'notice'
++                        'label' => 'Notice'
++                    )
++                )
++            )
++            1 => Array &601 (
++                'key' => 'text'
++                'label' => 'Message'
++                'type' => 'richtext'
++                'default' => 'This is an alert message.'
++            )
++            2 => Array &602 (
++                'key' => 'showIcon'
++                'label' => 'Show icon'
++                'type' => 'toggle'
++                'default' => true
++            )
++            3 => Array &603 (
++                'key' => 'dismiss'
++                'label' => 'Dismiss button'
++                'type' => 'select'
++                'default' => 'boxed'
++                'options' => Array &604 (
++                    0 => Array &605 (
++                        'value' => 'boxed'
++                        'label' => 'Boxed'
++                    )
++                    1 => Array &606 (
++                        'value' => 'floated'
++                        'label' => 'Floated'
++                    )
++                    2 => Array &607 (
++                        'value' => 'no'
++                        'label' => 'None'
++                    )
++                )
++            )
++        )
++        'styleGroups' => Array &608 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    39 => Array &609 (
++        'type' => 'audio'
++        'label' => 'Audio'
++        'category' => 'widgets'
++        'icon' => 'audio'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &610 (
++            'src' => ''
++            'loop' => false
++            'autoplay' => false
++            'preload' => 'metadata'
++        )
++        'schema' => Array &611 (
++            0 => Array &612 (
++                'key' => 'src'
++                'label' => 'Audio file address (MP3, OGG, WAV)'
++                'type' => 'url'
++                'default' => ''
++            )
++            1 => Array &613 (
++                'key' => 'loop'
++                'label' => 'Loop'
++                'type' => 'toggle'
++                'default' => false
++            )
++            2 => Array &614 (
++                'key' => 'autoplay'
++                'label' => 'Autoplay (most browsers block it with sound)'
++                'type' => 'toggle'
++                'default' => false
++            )
++            3 => Array &615 (
++                'key' => 'preload'
++                'label' => 'Preload'
++                'type' => 'select'
++                'default' => 'metadata'
++                'options' => Array &616 (
++                    0 => Array &617 (
++                        'value' => 'metadata'
++                        'label' => 'Metadata'
++                    )
++                    1 => Array &618 (
++                        'value' => 'auto'
++                        'label' => 'Auto'
++                    )
++                    2 => Array &619 (
++                        'value' => 'none'
++                        'label' => 'None'
++                    )
++                )
++            )
++        )
++        'styleGroups' => Array &620 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    40 => Array &621 (
++        'type' => 'dropcap'
++        'label' => 'Dropcap'
++        'category' => 'widgets'
++        'icon' => 'dropcap'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &622 (
++            'text' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.'
++            'boxed' => false
++            'radius' => 0
++        )
++        'schema' => Array &623 (
++            0 => Array &624 (
++                'key' => 'text'
++                'label' => 'Paragraph'
++                'type' => 'textarea'
++                'default' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.'
++            )
++            1 => Array &625 (
++                'key' => 'boxed'
++                'label' => 'Boxed'
++                'type' => 'toggle'
++                'default' => false
++            )
++            2 => Array &626 (
++                'key' => 'radius'
++                'label' => 'Box corner radius'
++                'type' => 'number'
++                'default' => 0
++                'min' => 0
++                'max' => 50
++                'step' => 1
++                'unit' => 'px'
++            )
++        )
++        'styleGroups' => Array &627 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    41 => Array &628 (
++        'type' => 'person'
++        'label' => 'Person'
++        'category' => 'widgets'
++        'icon' => 'person'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &629 (
++            'image' => Array &630 (
++                'id' => 0
++                'url' => ''
++                'alt' => ''
++            )
++            'name' => 'Jane Doe'
++            'title' => 'Founder'
++            'text' => ''
++            'items' => Array &631 ()
++            'newTab' => true
++            'align' => 'left'
++            'iconPosition' => 'top'
++        )
++        'schema' => Array &632 (
++            0 => Array &633 (
++                'key' => 'image'
++                'label' => 'Picture'
++                'type' => 'image'
++                'default' => Array &634 (
++                    'id' => 0
++                    'url' => ''
++                    'alt' => ''
++                )
++            )
++            1 => Array &635 (
++                'key' => 'name'
++                'label' => 'Name'
++                'type' => 'text'
++                'default' => 'Jane Doe'
++            )
++            2 => Array &636 (
++                'key' => 'title'
++                'label' => 'Title'
++                'type' => 'text'
++                'default' => 'Founder'
++            )
++            3 => Array &637 (
++                'key' => 'text'
++                'label' => 'Text'
++                'type' => 'richtext'
++                'default' => ''
++            )
++            4 => Array &638 (
++                'key' => 'items'
++                'label' => 'Social links'
++                'type' => 'repeater'
++                'default' => Array &639 ()
++                'min' => 0
++                'max' => 20
++                'item_schema' => Array &640 (
++                    0 => Array &641 (
++                        'key' => 'network'
++                        'label' => 'Network'
++                        'type' => 'select'
++                        'default' => 'facebook'
++                        'options' => Array &642 (
++                            0 => Array &643 (
++                                'value' => 'facebook'
++                                'label' => 'Facebook'
++                            )
++                            1 => Array &644 (
++                                'value' => 'x'
++                                'label' => 'X'
++                            )
++                            2 => Array &645 (
++                                'value' => 'instagram'
++                                'label' => 'Instagram'
++                            )
++                            3 => Array &646 (
++                                'value' => 'linkedin'
++                                'label' => 'LinkedIn'
++                            )
++                            4 => Array &647 (
++                                'value' => 'youtube'
++                                'label' => 'YouTube'
++                            )
++                            5 => Array &648 (
++                                'value' => 'tiktok'
++                                'label' => 'TikTok'
++                            )
++                            6 => Array &649 (
++                                'value' => 'github'
++                                'label' => 'GitHub'
++                            )
++                            7 => Array &650 (
++                                'value' => 'pinterest'
++                                'label' => 'Pinterest'
++                            )
++                            8 => Array &651 (
++                                'value' => 'whatsapp'
++                                'label' => 'WhatsApp'
++                            )
++                            9 => Array &652 (
++                                'value' => 'telegram'
++                                'label' => 'Telegram'
++                            )
++                            10 => Array &653 (
++                                'value' => 'email'
++                                'label' => 'E-mail'
++                            )
++                            11 => Array &654 (
++                                'value' => 'rss'
++                                'label' => 'RSS'
++                            )
++                        )
++                    )
++                    1 => Array &655 (
++                        'key' => 'url'
++                        'label' => 'Link'
++                        'type' => 'url'
++                        'default' => ''
++                    )
++                    2 => Array &656 (
++                        'key' => 'label'
++                        'label' => 'Accessible label'
++                        'type' => 'text'
++                        'default' => ''
++                    )
++                )
++                'title_key' => 'network'
++            )
++            5 => Array &657 (
++                'key' => 'newTab'
++                'label' => 'Open social links in a new tab'
++                'type' => 'toggle'
++                'default' => true
++            )
++            6 => Array &658 (
++                'key' => 'align'
++                'label' => 'Content alignment'
++                'type' => 'select'
++                'default' => 'left'
++                'options' => Array &659 (
++                    0 => Array &660 (
++                        'value' => 'left'
++                        'label' => 'Left'
++                    )
++                    1 => Array &661 (
++                        'value' => 'center'
++                        'label' => 'Center'
++                    )
++                    2 => Array &662 (
++                        'value' => 'right'
++                        'label' => 'Right'
++                    )
++                )
++            )
++            7 => Array &663 (
++                'key' => 'iconPosition'
++                'label' => 'Social icon position'
++                'type' => 'select'
++                'default' => 'top'
++                'options' => Array &664 (
++                    0 => Array &665 (
++                        'value' => 'top'
++                        'label' => 'Top'
++                    )
++                    1 => Array &666 (
++                        'value' => 'bottom'
++                        'label' => 'Bottom'
++                    )
++                )
++            )
++        )
++        'styleGroups' => Array &667 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    42 => Array &668 (
++        'type' => 'popover'
++        'label' => 'Popover'
++        'category' => 'widgets'
++        'icon' => 'popover'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &669 (
++            'trigger' => 'Hover me'
++            'title' => 'Popover title'
++            'content' => 'Some helpful text.'
++            'placement' => 'top'
++        )
++        'schema' => Array &670 (
++            0 => Array &671 (
++                'key' => 'trigger'
++                'label' => 'Triggering text'
++                'type' => 'text'
++                'default' => 'Hover me'
++            )
++            1 => Array &672 (
++                'key' => 'title'
++                'label' => 'Popover heading'
++                'type' => 'text'
++                'default' => 'Popover title'
++            )
++            2 => Array &673 (
++                'key' => 'content'
++                'label' => 'Popover text'
++                'type' => 'textarea'
++                'default' => 'Some helpful text.'
++            )
++            3 => Array &674 (
++                'key' => 'placement'
++                'label' => 'Popover position'
++                'type' => 'select'
++                'default' => 'top'
++                'options' => Array &675 (
++                    0 => Array &676 (
++                        'value' => 'top'
++                        'label' => 'Top'
++                    )
++                    1 => Array &677 (
++                        'value' => 'right'
++                        'label' => 'Right'
++                    )
++                    2 => Array &678 (
++                        'value' => 'bottom'
++                        'label' => 'Bottom'
++                    )
++                    3 => Array &679 (
++                        'value' => 'left'
++                        'label' => 'Left'
++                    )
++                )
++            )
++        )
++        'styleGroups' => Array &680 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    43 => Array &681 (
++        'type' => 'section-separator'
++        'label' => 'Section Separator'
++        'category' => 'widgets'
++        'icon' => 'section-separator'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &682 (
++            'shape' => 'triangle'
++            'height' => 40
++            'flip' => false
++        )
++        'schema' => Array &683 (
++            0 => Array &684 (
++                'key' => 'shape'
++                'label' => 'Style'
++                'type' => 'select'
++                'default' => 'triangle'
++                'options' => Array &685 (
++                    0 => Array &686 (
++                        'value' => 'triangle'
++                        'label' => 'Triangle'
++                    )
++                    1 => Array &687 (
++                        'value' => 'big-triangle'
++                        'label' => 'Big triangle'
++                    )
++                    2 => Array &688 (
++                        'value' => 'slant-left'
++                        'label' => 'Slant left'
++                    )
++                    3 => Array &689 (
++                        'value' => 'slant-right'
++                        'label' => 'Slant right'
++                    )
++                    4 => Array &690 (
++                        'value' => 'curved'
++                        'label' => 'Curved'
++                    )
++                    5 => Array &691 (
++                        'value' => 'waves'
++                        'label' => 'Waves'
++                    )
++                )
++            )
++            1 => Array &692 (
++                'key' => 'height'
++                'label' => 'Height'
++                'type' => 'number'
++                'default' => 40
++                'min' => 10
++                'max' => 300
++                'step' => 1
++                'unit' => 'px'
++            )
++            2 => Array &693 (
++                'key' => 'flip'
++                'label' => 'Flip upside down'
++                'type' => 'toggle'
++                'default' => false
++            )
++        )
++        'styleGroups' => Array &694 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    44 => Array &695 (
++        'type' => 'tag-cloud'
++        'label' => 'Tag Cloud'
++        'category' => 'widgets'
++        'icon' => 'tag-cloud'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &696 (
++            'taxonomy' => 'post_tag'
++            'number' => 20
++            'orderby' => 'count'
++            'showCount' => false
++        )
++        'schema' => Array &697 (
++            0 => Array &698 (
++                'key' => 'taxonomy'
++                'label' => 'Taxonomy'
++                'type' => 'select'
++                'default' => 'post_tag'
++                'options' => Array &699 (
++                    0 => Array &700 (
++                        'value' => 'post_tag'
++                        'label' => 'Tags'
++                    )
++                    1 => Array &701 (
++                        'value' => 'category'
++                        'label' => 'Categories'
++                    )
++                )
++            )
++            1 => Array &702 (
++                'key' => 'number'
++                'label' => 'Number of tags'
++                'type' => 'number'
++                'default' => 20
++                'min' => 1
++                'max' => 100
++                'step' => 1
++            )
++            2 => Array &703 (
++                'key' => 'orderby'
++                'label' => 'Order by'
++                'type' => 'select'
++                'default' => 'count'
++                'options' => Array &704 (
++                    0 => Array &705 (
++                        'value' => 'count'
++                        'label' => 'Most used'
++                    )
++                    1 => Array &706 (
++                        'value' => 'name'
++                        'label' => 'Name'
++                    )
++                )
++            )
++            3 => Array &707 (
++                'key' => 'showCount'
++                'label' => 'Show post count'
++                'type' => 'toggle'
++                'default' => false
++            )
++        )
++        'styleGroups' => Array &708 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    45 => Array &709 (
++        'type' => 'tagline-box'
++        'label' => 'Tagline Box'
++        'category' => 'widgets'
++        'icon' => 'tagline-box'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &710 (
++            'title' => 'Ready to get started?'
++            'description' => 'Tell visitors what they get and why it matters.'
++            'buttonText' => 'Get started'
++            'buttonLink' => Array &711 (
++                'url' => ''
++                'target' => ''
++                'rel' => ''
++            )
++            'highlight' => 'left'
++        )
++        'schema' => Array &712 (
++            0 => Array &713 (
++                'key' => 'title'
++                'label' => 'Title'
++                'type' => 'text'
++                'default' => 'Ready to get started?'
++            )
++            1 => Array &714 (
++                'key' => 'description'
++                'label' => 'Description'
++                'type' => 'textarea'
++                'default' => 'Tell visitors what they get and why it matters.'
++            )
++            2 => Array &715 (
++                'key' => 'buttonText'
++                'label' => 'Button text'
++                'type' => 'text'
++                'default' => 'Get started'
++            )
++            3 => Array &716 (
++                'key' => 'buttonLink'
++                'label' => 'Button link'
++                'type' => 'link'
++                'default' => Array &717 (
++                    'url' => ''
++                    'target' => ''
++                    'rel' => ''
++                )
++            )
++            4 => Array &718 (
++                'key' => 'highlight'
++                'label' => 'Highlight border'
++                'type' => 'select'
++                'default' => 'left'
++                'options' => Array &719 (
++                    0 => Array &720 (
++                        'value' => 'none'
++                        'label' => 'None'
++                    )
++                    1 => Array &721 (
++                        'value' => 'left'
++                        'label' => 'Left'
++                    )
++                    2 => Array &722 (
++                        'value' => 'right'
++                        'label' => 'Right'
++                    )
++                    3 => Array &723 (
++                        'value' => 'top'
++                        'label' => 'Top'
++                    )
++                    4 => Array &724 (
++                        'value' => 'bottom'
++                        'label' => 'Bottom'
++                    )
++                )
++            )
++        )
++        'styleGroups' => Array &725 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    46 => Array &726 (
++        'type' => 'counter-circle'
++        'label' => 'Counter Circle'
++        'category' => 'widgets'
++        'icon' => 'counter-circle'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &727 (
++            'value' => 75
++            'label' => ''
++            'title' => ''
++            'size' => 160
++            'thickness' => 8
++            'speed' => 1500
++        )
++        'schema' => Array &728 (
++            0 => Array &729 (
++                'key' => 'value'
++                'label' => 'Filled amount'
++                'type' => 'number'
++                'default' => 75
++                'min' => 0
++                'max' => 100
++                'step' => 1
++                'unit' => '%'
++            )
++            1 => Array &730 (
++                'key' => 'label'
++                'label' => 'Text inside (empty shows the number)'
++                'type' => 'text'
++                'default' => ''
++            )
++            2 => Array &731 (
++                'key' => 'title'
++                'label' => 'Title below'
++                'type' => 'text'
++                'default' => ''
++            )
++            3 => Array &732 (
++                'key' => 'size'
++                'label' => 'Size'
++                'type' => 'number'
++                'default' => 160
++                'min' => 60
++                'max' => 600
++                'step' => 1
++                'unit' => 'px'
++            )
++            4 => Array &733 (
++                'key' => 'thickness'
++                'label' => 'Ring thickness'
++                'type' => 'number'
++                'default' => 8
++                'min' => 1
++                'max' => 40
++                'step' => 1
++                'unit' => 'px'
++            )
++            5 => Array &734 (
++                'key' => 'speed'
++                'label' => 'Animation speed'
++                'type' => 'number'
++                'default' => 1500
++                'min' => 0
++                'max' => 10000
++                'step' => 1
++                'unit' => 'ms'
++            )
++        )
++        'styleGroups' => Array &735 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    47 => Array &736 (
++        'type' => 'faq'
++        'label' => 'FAQ'
++        'category' => 'widgets'
++        'icon' => 'faq'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &737 (
++            'items' => Array &738 (
++                0 => Array &739 (
++                    'question' => 'What is included?'
++                    'answer' => 'Everything you need to get started.'
++                    'category' => 'General'
++                )
++                1 => Array &740 (
++                    'question' => 'Can I change plans later?'
++                    'answer' => 'Yes, at any time.'
++                    'category' => 'Billing'
++                )
++            )
++            'filters' => 'yes'
++            'singleOpen' => true
++            'showImage' => false
++            'schema' => true
++        )
++        'schema' => Array &741 (
++            0 => Array &742 (
++                'key' => 'items'
++                'label' => 'Questions'
++                'type' => 'repeater'
++                'default' => Array &743 (
++                    0 => Array &744 (
++                        'question' => 'What is included?'
++                        'answer' => 'Everything you need to get started.'
++                        'category' => 'General'
++                    )
++                    1 => Array &745 (
++                        'question' => 'Can I change plans later?'
++                        'answer' => 'Yes, at any time.'
++                        'category' => 'Billing'
++                    )
++                )
++                'min' => 0
++                'max' => 60
++                'item_schema' => Array &746 (
++                    0 => Array &747 (
++                        'key' => 'question'
++                        'label' => 'Question'
++                        'type' => 'text'
++                        'default' => ''
++                    )
++                    1 => Array &748 (
++                        'key' => 'answer'
++                        'label' => 'Answer'
++                        'type' => 'richtext'
++                        'default' => ''
++                    )
++                    2 => Array &749 (
++                        'key' => 'category'
++                        'label' => 'Category (for the filters)'
++                        'type' => 'text'
++                        'default' => ''
++                    )
++                    3 => Array &750 (
++                        'key' => 'image'
++                        'label' => 'Picture'
++                        'type' => 'image'
++                        'default' => Array &751 (
++                            'id' => 0
++                            'url' => ''
++                            'alt' => ''
++                        )
++                    )
++                )
++                'title_key' => 'question'
++            )
++            1 => Array &752 (
++                'key' => 'filters'
++                'label' => 'Filters'
++                'type' => 'select'
++                'default' => 'yes'
++                'options' => Array &753 (
++                    0 => Array &754 (
++                        'value' => 'yes'
++                        'label' => 'Show'
++                    )
++                    1 => Array &755 (
++                        'value' => 'yes_without_all'
++                        'label' => 'Show without "All"'
++                    )
++                    2 => Array &756 (
++                        'value' => 'no'
++                        'label' => 'Hide'
++                    )
++                )
++            )
++            2 => Array &757 (
++                'key' => 'singleOpen'
++                'label' => 'Only one open at a time'
++                'type' => 'toggle'
++                'default' => true
++            )
++            3 => Array &758 (
++                'key' => 'showImage'
++                'label' => 'Show pictures'
++                'type' => 'toggle'
++                'default' => false
++            )
++            4 => Array &759 (
++                'key' => 'schema'
++                'label' => 'Add FAQ structured data (search engines)'
++                'type' => 'toggle'
++                'default' => true
++            )
++        )
++        'styleGroups' => Array &760 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    48 => Array &761 (
++        'type' => 'flip-box'
++        'label' => 'Flip Box'
++        'category' => 'widgets'
++        'icon' => 'flip-box'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &762 (
++            'icon' => 'star'
++            'frontTitle' => 'Front side'
++            'frontText' => 'Hover to see the back.'
++            'backTitle' => 'Back side'
++            'backText' => 'More details go here.'
++            'buttonText' => ''
++            'buttonLink' => Array &763 (
++                'url' => ''
++                'target' => ''
++                'rel' => ''
++            )
++            'direction' => 'right'
++            'effect' => 'classic'
++            'minHeight' => 260
++        )
++        'schema' => Array &764 (
++            0 => Array &765 (
++                'key' => 'icon'
++                'label' => 'Front icon'
++                'type' => 'icon'
++                'default' => 'star'
++            )
++            1 => Array &766 (
++                'key' => 'frontTitle'
++                'label' => 'Front heading'
++                'type' => 'text'
++                'default' => 'Front side'
++            )
++            2 => Array &767 (
++                'key' => 'frontText'
++                'label' => 'Front text'
++                'type' => 'textarea'
++                'default' => 'Hover to see the back.'
++            )
++            3 => Array &768 (
++                'key' => 'backTitle'
++                'label' => 'Back heading'
++                'type' => 'text'
++                'default' => 'Back side'
++            )
++            4 => Array &769 (
++                'key' => 'backText'
++                'label' => 'Back text'
++                'type' => 'textarea'
++                'default' => 'More details go here.'
++            )
++            5 => Array &770 (
++                'key' => 'buttonText'
++                'label' => 'Back button text'
++                'type' => 'text'
++                'default' => ''
++            )
++            6 => Array &771 (
++                'key' => 'buttonLink'
++                'label' => 'Back button link'
++                'type' => 'link'
++                'default' => Array &772 (
++                    'url' => ''
++                    'target' => ''
++                    'rel' => ''
++                )
++            )
++            7 => Array &773 (
++                'key' => 'direction'
++                'label' => 'Flip direction'
++                'type' => 'select'
++                'default' => 'right'
++                'options' => Array &774 (
++                    0 => Array &775 (
++                        'value' => 'right'
++                        'label' => 'Flip Right'
++                    )
++                    1 => Array &776 (
++                        'value' => 'left'
++                        'label' => 'Flip Left'
++                    )
++                    2 => Array &777 (
++                        'value' => 'up'
++                        'label' => 'Flip Up'
++                    )
++                    3 => Array &778 (
++                        'value' => 'down'
++                        'label' => 'Flip Down'
++                    )
++                )
++            )
++            8 => Array &779 (
++                'key' => 'effect'
++                'label' => 'Flip effect'
++                'type' => 'select'
++                'default' => 'classic'
++                'options' => Array &780 (
++                    0 => Array &781 (
++                        'value' => 'classic'
++                        'label' => 'Classic'
++                    )
++                    1 => Array &782 (
++                        'value' => '3d'
++                        'label' => '3d'
++                    )
++                )
++            )
++            9 => Array &783 (
++                'key' => 'minHeight'
++                'label' => 'Minimum height'
++                'type' => 'number'
++                'default' => 260
++                'min' => 80
++                'max' => 1000
++                'step' => 1
++                'unit' => 'px'
++            )
++        )
++        'styleGroups' => Array &784 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    49 => Array &785 (
++        'type' => 'gallery'
++        'label' => 'Gallery'
++        'category' => 'widgets'
++        'icon' => 'gallery'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &786 (
++            'items' => Array &787 ()
++            'limit' => -1
++            'moreText' => 'Load More'
++            'layout' => 'grid'
++            'columns' => 3
++            'spacing' => 10
++            'pictureSize' => 'auto'
++            'hover' => 'none'
++            'lightboxText' => 'none'
++        )
++        'schema' => Array &788 (
++            0 => Array &789 (
++                'key' => 'items'
++                'label' => 'Pictures'
++                'type' => 'repeater'
++                'default' => Array &790 ()
++                'min' => 0
++                'max' => 100
++                'item_schema' => Array &791 (
++                    0 => Array &792 (
++                        'key' => 'image'
++                        'label' => 'Picture'
++                        'type' => 'image'
++                        'default' => Array &793 (
++                            'id' => 0
++                            'url' => ''
++                            'alt' => ''
++                        )
++                    )
++                    1 => Array &794 (
++                        'key' => 'title'
++                        'label' => 'Title'
++                        'type' => 'text'
++                        'default' => ''
++                    )
++                    2 => Array &795 (
++                        'key' => 'caption'
++                        'label' => 'Caption'
++                        'type' => 'text'
++                        'default' => ''
++                    )
++                )
++                'title_key' => 'caption'
++            )
++            1 => Array &796 (
++                'key' => 'limit'
++                'label' => 'Number of items (-1 = all)'
++                'type' => 'number'
++                'default' => -1
++                'min' => -1
++                'max' => 100
++                'step' => 1
++            )
++            2 => Array &797 (
++                'key' => 'moreText'
++                'label' => 'Load More button text'
++                'type' => 'text'
++                'default' => 'Load More'
++            )
++            3 => Array &798 (
++                'key' => 'layout'
++                'label' => 'Layout'
++                'type' => 'select'
++                'default' => 'grid'
++                'options' => Array &799 (
++                    0 => Array &800 (
++                        'value' => 'grid'
++                        'label' => 'Grid'
++                    )
++                    1 => Array &801 (
++                        'value' => 'masonry'
++                        'label' => 'Masonry'
++                    )
++                )
++            )
++            4 => Array &802 (
++                'key' => 'columns'
++                'label' => 'Columns'
++                'type' => 'number'
++                'default' => 3
++                'min' => 1
++                'max' => 6
++                'step' => 1
++            )
++            5 => Array &803 (
++                'key' => 'spacing'
++                'label' => 'Column spacing'
++                'type' => 'number'
++                'default' => 10
++                'min' => 0
++                'max' => 300
++                'step' => 1
++                'unit' => 'px'
++            )
++            6 => Array &804 (
++                'key' => 'pictureSize'
++                'label' => 'Picture size'
++                'type' => 'select'
++                'default' => 'auto'
++                'options' => Array &805 (
++                    0 => Array &806 (
++                        'value' => 'auto'
++                        'label' => 'Auto'
++                    )
++                    1 => Array &807 (
++                        'value' => 'fixed'
++                        'label' => 'Fixed'
++                    )
++                )
++            )
++            7 => Array &808 (
++                'key' => 'hover'
++                'label' => 'Hover effect'
++                'type' => 'select'
++                'default' => 'none'
++                'options' => Array &809 (
++                    0 => Array &810 (
++                        'value' => 'none'
++                        'label' => 'None'
++                    )
++                    1 => Array &811 (
++                        'value' => 'zoomin'
++                        'label' => 'Zoom In'
++                    )
++                    2 => Array &812 (
++                        'value' => 'zoomout'
++                        'label' => 'Zoom Out'
++                    )
++                    3 => Array &813 (
++                        'value' => 'liftup'
++                        'label' => 'Lift Up'
++                    )
++                )
++            )
++            8 => Array &814 (
++                'key' => 'lightboxText'
++                'label' => 'Lightbox text'
++                'type' => 'select'
++                'default' => 'none'
++                'options' => Array &815 (
++                    0 => Array &816 (
++                        'value' => 'none'
++                        'label' => 'None'
++                    )
++                    1 => Array &817 (
++                        'value' => 'titles'
++                        'label' => 'Titles'
++                    )
++                    2 => Array &818 (
++                        'value' => 'captions'
++                        'label' => 'Captions'
++                    )
++                    3 => Array &819 (
++                        'value' => 'title_and_caption'
++                        'label' => 'Titles & Captions'
++                    )
++                )
++            )
++        )
++        'styleGroups' => Array &820 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    50 => Array &821 (
++        'type' => 'modal'
++        'label' => 'Modal'
++        'category' => 'widgets'
++        'icon' => 'modal'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &822 (
++            'buttonText' => 'Open'
++            'title' => 'Modal heading'
++            'content' => 'Your content goes here.'
++            'size' => 'small'
++            'closeText' => 'Close'
++        )
++        'schema' => Array &823 (
++            0 => Array &824 (
++                'key' => 'buttonText'
++                'label' => 'Button text'
++                'type' => 'text'
++                'default' => 'Open'
++            )
++            1 => Array &825 (
++                'key' => 'title'
++                'label' => 'Heading'
++                'type' => 'text'
++                'default' => 'Modal heading'
++            )
++            2 => Array &826 (
++                'key' => 'content'
++                'label' => 'Content'
++                'type' => 'richtext'
++                'default' => 'Your content goes here.'
++            )
++            3 => Array &827 (
++                'key' => 'size'
++                'label' => 'Size'
++                'type' => 'select'
++                'default' => 'small'
++                'options' => Array &828 (
++                    0 => Array &829 (
++                        'value' => 'small'
++                        'label' => 'Small'
++                    )
++                    1 => Array &830 (
++                        'value' => 'large'
++                        'label' => 'Large'
++                    )
++                )
++            )
++            4 => Array &831 (
++                'key' => 'closeText'
++                'label' => 'Footer close button text (empty hides it)'
++                'type' => 'text'
++                'default' => 'Close'
++            )
++        )
++        'styleGroups' => Array &832 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    51 => Array &833 (
++        'type' => 'carousel'
++        'label' => 'Carousel'
++        'category' => 'widgets'
++        'icon' => 'carousel'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &834 (
++            'items' => Array &835 ()
++            'columns' => 4
++            'gap' => 20
++            'showTitle' => false
++            'arrows' => true
++            'autoplay' => false
++            'speed' => 2500
++        )
++        'schema' => Array &836 (
++            0 => Array &837 (
++                'key' => 'items'
++                'label' => 'Slides'
++                'type' => 'repeater'
++                'default' => Array &838 ()
++                'min' => 0
++                'max' => 60
++                'item_schema' => Array &839 (
++                    0 => Array &840 (
++                        'key' => 'image'
++                        'label' => 'Picture'
++                        'type' => 'image'
++                        'default' => Array &841 (
++                            'id' => 0
++                            'url' => ''
++                            'alt' => ''
++                        )
++                    )
++                    1 => Array &842 (
++                        'key' => 'title'
++                        'label' => 'Title'
++                        'type' => 'text'
++                        'default' => ''
++                    )
++                    2 => Array &843 (
++                        'key' => 'link'
++                        'label' => 'Link'
++                        'type' => 'url'
++                        'default' => ''
++                    )
++                )
++                'title_key' => 'title'
++            )
++            1 => Array &844 (
++                'key' => 'columns'
++                'label' => 'Visible slides'
++                'type' => 'number'
++                'default' => 4
++                'min' => 1
++                'max' => 6
++                'step' => 1
++            )
++            2 => Array &845 (
++                'key' => 'gap'
++                'label' => 'Space between'
++                'type' => 'number'
++                'default' => 20
++                'min' => 0
++                'max' => 100
++                'step' => 1
++                'unit' => 'px'
++            )
++            3 => Array &846 (
++                'key' => 'showTitle'
++                'label' => 'Show titles'
++                'type' => 'toggle'
++                'default' => false
++            )
++            4 => Array &847 (
++                'key' => 'arrows'
++                'label' => 'Show arrows'
++                'type' => 'toggle'
++                'default' => true
++            )
++            5 => Array &848 (
++                'key' => 'autoplay'
++                'label' => 'Autoplay'
++                'type' => 'toggle'
++                'default' => false
++            )
++            6 => Array &849 (
++                'key' => 'speed'
++                'label' => 'Autoplay speed'
++                'type' => 'number'
++                'default' => 2500
++                'min' => 500
++                'max' => 20000
++                'step' => 1
++                'unit' => 'ms'
++            )
++        )
++        'styleGroups' => Array &850 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    52 => Array &851 (
++        'type' => 'chart'
++        'label' => 'Chart'
++        'category' => 'widgets'
++        'icon' => 'chart'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &852 (
++            'chartType' => 'bar'
++            'title' => ''
++            'labels' => 'Jan, Feb, Mar, Apr, May'
++            'datasets' => Array &853 (
++                0 => Array &854 (
++                    'label' => 'Sales'
++                    'values' => '12, 19, 9, 15, 22'
++                    'color' => ''
++                )
++            )
++            'legend' => 'top'
++            'tooltips' => true
++            'height' => 320
++        )
++        'schema' => Array &855 (
++            0 => Array &856 (
++                'key' => 'chartType'
++                'label' => 'Chart type'
++                'type' => 'select'
++                'default' => 'bar'
++                'options' => Array &857 (
++                    0 => Array &858 (
++                        'value' => 'bar'
++                        'label' => 'Bar'
++                    )
++                    1 => Array &859 (
++                        'value' => 'hbar'
++                        'label' => 'Horizontal bar'
++                    )
++                    2 => Array &860 (
++                        'value' => 'line'
++                        'label' => 'Line'
++                    )
++                    3 => Array &861 (
++                        'value' => 'area'
++                        'label' => 'Area'
++                    )
++                    4 => Array &862 (
++                        'value' => 'pie'
++                        'label' => 'Pie'
++                    )
++                    5 => Array &863 (
++                        'value' => 'doughnut'
++                        'label' => 'Doughnut'
++                    )
++                )
++            )
++            1 => Array &864 (
++                'key' => 'title'
++                'label' => 'Title'
++                'type' => 'text'
++                'default' => ''
++            )
++            2 => Array &865 (
++                'key' => 'labels'
++                'label' => 'Labels (comma separated)'
++                'type' => 'text'
++                'default' => 'Jan, Feb, Mar, Apr, May'
++            )
++            3 => Array &866 (
++                'key' => 'datasets'
++                'label' => 'Data sets'
++                'type' => 'repeater'
++                'default' => Array &867 (
++                    0 => Array &868 (
++                        'label' => 'Sales'
++                        'values' => '12, 19, 9, 15, 22'
++                        'color' => ''
++                    )
++                )
++                'min' => 1
++                'max' => 8
++                'item_schema' => Array &869 (
++                    0 => Array &870 (
++                        'key' => 'label'
++                        'label' => 'Name'
++                        'type' => 'text'
++                        'default' => ''
++                    )
++                    1 => Array &871 (
++                        'key' => 'values'
++                        'label' => 'Values (comma separated)'
++                        'type' => 'text'
++                        'default' => ''
++                    )
++                    2 => Array &872 (
++                        'key' => 'color'
++                        'label' => 'Colour'
++                        'type' => 'color'
++                        'default' => ''
++                    )
++                )
++                'title_key' => 'label'
++            )
++            4 => Array &873 (
++                'key' => 'legend'
++                'label' => 'Legend position'
++                'type' => 'select'
++                'default' => 'top'
++                'options' => Array &874 (
++                    0 => Array &875 (
++                        'value' => 'top'
++                        'label' => 'Top'
++                    )
++                    1 => Array &876 (
++                        'value' => 'right'
++                        'label' => 'Right'
++                    )
++                    2 => Array &877 (
++                        'value' => 'bottom'
++                        'label' => 'Bottom'
++                    )
++                    3 => Array &878 (
++                        'value' => 'left'
++                        'label' => 'Left'
++                    )
++                    4 => Array &879 (
++                        'value' => 'off'
++                        'label' => 'Off'
++                    )
++                )
++            )
++            5 => Array &880 (
++                'key' => 'tooltips'
++                'label' => 'Show tooltips'
++                'type' => 'toggle'
++                'default' => true
++            )
++            6 => Array &881 (
++                'key' => 'height'
++                'label' => 'Height'
++                'type' => 'number'
++                'default' => 320
++                'min' => 150
++                'max' => 900
++                'step' => 1
++                'unit' => 'px'
++            )
++        )
++        'styleGroups' => Array &882 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    53 => Array &883 (
++        'type' => 'user-login'
++        'label' => 'User Login'
++        'category' => 'widgets'
++        'icon' => 'user-login'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &884 (
++            'form' => 'login'
++            'heading' => ''
++            'redirect' => ''
++            'links' => true
++            'align' => 'center'
++            'layout' => 'stacked'
++            'showLabels' => false
++            'showPlaceholders' => true
++            'showRemember' => false
++        )
++        'schema' => Array &885 (
++            0 => Array &886 (
++                'key' => 'form'
++                'label' => 'Form'
++                'type' => 'select'
++                'default' => 'login'
++                'options' => Array &887 (
++                    0 => Array &888 (
++                        'value' => 'login'
++                        'label' => 'Login'
++                    )
++                    1 => Array &889 (
++                        'value' => 'register'
++                        'label' => 'Register'
++                    )
++                    2 => Array &890 (
++                        'value' => 'lost'
++                        'label' => 'Lost password'
++                    )
++                )
++            )
++            1 => Array &891 (
++                'key' => 'heading'
++                'label' => 'Heading'
++                'type' => 'text'
++                'default' => ''
++            )
++            2 => Array &892 (
++                'key' => 'redirect'
++                'label' => 'Redirect after login (address)'
++                'type' => 'text'
++                'default' => ''
++            )
++            3 => Array &893 (
++                'key' => 'links'
++                'label' => 'Show register / lost password links'
++                'type' => 'toggle'
++                'default' => true
++            )
++            4 => Array &894 (
++                'key' => 'align'
++                'label' => 'Text align'
++                'type' => 'select'
++                'default' => 'center'
++                'options' => Array &895 (
++                    0 => Array &896 (
++                        'value' => 'center'
++                        'label' => 'Center'
++                    )
++                    1 => Array &897 (
++                        'value' => 'textflow'
++                        'label' => 'Text Flow'
++                    )
++                )
++            )
++            5 => Array &898 (
++                'key' => 'layout'
++                'label' => 'Field layout'
++                'type' => 'select'
++                'default' => 'stacked'
++                'options' => Array &899 (
++                    0 => Array &900 (
++                        'value' => 'stacked'
++                        'label' => 'Stacked'
++                    )
++                    1 => Array &901 (
++                        'value' => 'floated'
++                        'label' => 'Floated'
++                    )
++                )
++            )
++            6 => Array &902 (
++                'key' => 'showLabels'
++                'label' => 'Show labels'
++                'type' => 'toggle'
++                'default' => false
++            )
++            7 => Array &903 (
++                'key' => 'showPlaceholders'
++                'label' => 'Show placeholders'
++                'type' => 'toggle'
++                'default' => true
++            )
++            8 => Array &904 (
++                'key' => 'showRemember'
++                'label' => 'Show "Remember me"'
++                'type' => 'toggle'
++                'default' => false
++            )
++        )
++        'styleGroups' => Array &905 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    54 => Array &906 (
++        'type' => 'openstreetmap'
++        'label' => 'OpenStreetMap'
++        'category' => 'widgets'
++        'icon' => 'openstreetmap'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &907 (
++            'lat' => '13.7563'
++            'lng' => '100.5018'
++            'zoom' => 13
++            'height' => 400
++            'mapStyle' => 'osm-carto'
++            'marker' => true
++            'popup' => ''
++            'scrollZoom' => false
++        )
++        'schema' => Array &908 (
++            0 => Array &909 (
++                'key' => 'lat'
++                'label' => 'Latitude'
++                'type' => 'text'
++                'default' => '13.7563'
++            )
++            1 => Array &910 (
++                'key' => 'lng'
++                'label' => 'Longitude'
++                'type' => 'text'
++                'default' => '100.5018'
++            )
++            2 => Array &911 (
++                'key' => 'zoom'
++                'label' => 'Zoom'
++                'type' => 'number'
++                'default' => 13
++                'min' => 1
++                'max' => 19
++                'step' => 1
++            )
++            3 => Array &912 (
++                'key' => 'height'
++                'label' => 'Height'
++                'type' => 'number'
++                'default' => 400
++                'min' => 150
++                'max' => 1200
++                'step' => 1
++                'unit' => 'px'
++            )
++            4 => Array &913 (
++                'key' => 'mapStyle'
++                'label' => 'Map style'
++                'type' => 'select'
++                'default' => 'osm-carto'
++                'options' => Array &914 (
++                    0 => Array &915 (
++                        'value' => 'osm-carto'
++                        'label' => 'OSM Carto'
++                    )
++                    1 => Array &916 (
++                        'value' => 'osm-fr'
++                        'label' => 'OSM France'
++                    )
++                    2 => Array &917 (
++                        'value' => 'osm-de'
++                        'label' => 'OSM Deutschland'
++                    )
++                    3 => Array &918 (
++                        'value' => 'stamen-toner'
++                        'label' => 'Stamen Toner'
++                    )
++                    4 => Array &919 (
++                        'value' => 'stamen-terrain'
++                        'label' => 'Stamen Terrain'
++                    )
++                    5 => Array &920 (
++                        'value' => 'stamen-watercolor'
++                        'label' => 'Stamen Watercolor'
++                    )
++                    6 => Array &921 (
++                        'value' => 'topomap'
++                        'label' => 'Topography'
++                    )
++                    7 => Array &922 (
++                        'value' => 'carto-db'
++                        'label' => 'Carto Light'
++                    )
++                    8 => Array &923 (
++                        'value' => 'carto-dark'
++                        'label' => 'Carto Dark'
++                    )
++                    9 => Array &924 (
++                        'value' => 'esri-world'
++                        'label' => 'Esri World Street'
++                    )
++                    10 => Array &925 (
++                        'value' => 'esri-imagery'
++                        'label' => 'Esri Imagery'
++                    )
++                    11 => Array &926 (
++                        'value' => 'esri-topo'
++                        'label' => 'Esri Topo Map'
++                    )
++                    12 => Array &927 (
++                        'value' => 'mb-streets-v12'
++                        'label' => 'Mapbox Streets'
++                    )
++                    13 => Array &928 (
++                        'value' => 'mb-outdoors-v12'
++                        'label' => 'Mapbox Outdoors'
++                    )
++                    14 => Array &929 (
++                        'value' => 'mb-light-v11'
++                        'label' => 'Mapbox Light'
++                    )
++                    15 => Array &930 (
++                        'value' => 'mb-dark-v11'
++                        'label' => 'Mapbox Dark'
++                    )
++                    16 => Array &931 (
++                        'value' => 'mb-satellite-streets-v12'
++                        'label' => 'Mapbox Satellite Streets'
++                    )
++                )
++            )
++            5 => Array &932 (
++                'key' => 'marker'
++                'label' => 'Show marker'
++                'type' => 'toggle'
++                'default' => true
++            )
++            6 => Array &933 (
++                'key' => 'popup'
++                'label' => 'Marker popup text'
++                'type' => 'textarea'
++                'default' => ''
++            )
++            7 => Array &934 (
++                'key' => 'scrollZoom'
++                'label' => 'Zoom with the mouse wheel'
++                'type' => 'toggle'
++                'default' => false
++            )
++        )
++        'styleGroups' => Array &935 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    55 => Array &936 (
++        'type' => 'google-map'
++        'label' => 'Google Map'
++        'category' => 'widgets'
++        'icon' => 'google-map'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &937 (
++            'address' => 'Bangkok, Thailand'
++            'zoom' => 14
++            'height' => 400
++            'mapType' => 'roadmap'
++            'api' => 'js'
++        )
++        'schema' => Array &938 (
++            0 => Array &939 (
++                'key' => 'address'
++                'label' => 'Address (one per line for several markers)'
++                'type' => 'textarea'
++                'default' => 'Bangkok, Thailand'
++            )
++            1 => Array &940 (
++                'key' => 'zoom'
++                'label' => 'Zoom'
++                'type' => 'number'
++                'default' => 14
++                'min' => 1
++                'max' => 21
++                'step' => 1
++            )
++            2 => Array &941 (
++                'key' => 'height'
++                'label' => 'Height'
++                'type' => 'number'
++                'default' => 400
++                'min' => 150
++                'max' => 1200
++                'step' => 1
++                'unit' => 'px'
++            )
++            3 => Array &942 (
++                'key' => 'mapType'
++                'label' => 'Map type'
++                'type' => 'select'
++                'default' => 'roadmap'
++                'options' => Array &943 (
++                    0 => Array &944 (
++                        'value' => 'roadmap'
++                        'label' => 'Roadmap'
++                    )
++                    1 => Array &945 (
++                        'value' => 'satellite'
++                        'label' => 'Satellite'
++                    )
++                    2 => Array &946 (
++                        'value' => 'hybrid'
++                        'label' => 'Hybrid'
++                    )
++                    3 => Array &947 (
++                        'value' => 'terrain'
++                        'label' => 'Terrain'
++                    )
++                )
++            )
++            4 => Array &948 (
++                'key' => 'api'
++                'label' => 'Google API type'
++                'type' => 'select'
++                'default' => 'js'
++                'options' => Array &949 (
++                    0 => Array &950 (
++                        'value' => 'js'
++                        'label' => 'JS API'
++                    )
++                    1 => Array &951 (
++                        'value' => 'embed'
++                        'label' => 'Embed API'
++                    )
++                    2 => Array &952 (
++                        'value' => 'static'
++                        'label' => 'Static API'
++                    )
++                )
++            )
++        )
++        'styleGroups' => Array &953 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    56 => Array &954 (
++        'type' => 'instagram'
++        'label' => 'Instagram'
++        'category' => 'widgets'
++        'icon' => 'instagram'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &955 (
++            'number' => 6
++            'columns' => 3
++            'gap' => 8
++            'captions' => false
++            'newTab' => true
++        )
++        'schema' => Array &956 (
++            0 => Array &957 (
++                'key' => 'number'
++                'label' => 'Number of posts'
++                'type' => 'number'
++                'default' => 6
++                'min' => 1
++                'max' => 50
++                'step' => 1
++            )
++            1 => Array &958 (
++                'key' => 'columns'
++                'label' => 'Columns'
++                'type' => 'number'
++                'default' => 3
++                'min' => 1
++                'max' => 8
++                'step' => 1
++            )
++            2 => Array &959 (
++                'key' => 'gap'
++                'label' => 'Space between'
++                'type' => 'number'
++                'default' => 8
++                'min' => 0
++                'max' => 60
++                'step' => 1
++                'unit' => 'px'
++            )
++            3 => Array &960 (
++                'key' => 'captions'
++                'label' => 'Show captions on hover'
++                'type' => 'toggle'
++                'default' => false
++            )
++            4 => Array &961 (
++                'key' => 'newTab'
++                'label' => 'Open posts in a new tab'
++                'type' => 'toggle'
++                'default' => true
++            )
++        )
++        'styleGroups' => Array &962 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    57 => Array &963 (
++        'type' => 'portfolio'
++        'label' => 'Portfolio'
++        'category' => 'widgets'
++        'icon' => 'portfolio'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &964 (
++            'categories' => ''
++            'number' => 10
++            'columns' => 3
++            'spacing' => 30
++            'imageSize' => 'full'
++            'textLayout' => 'unboxed'
++            'content' => 'excerpt'
++            'excerptLength' => 10
++            'stripHtml' => true
++            'titleDisplay' => 'all'
++            'align' => 'left'
++            'pagination' => 'pagination'
++        )
++        'schema' => Array &965 (
++            0 => Array &966 (
++                'key' => 'categories'
++                'label' => 'Categories (slugs, comma separated; empty = all)'
++                'type' => 'text'
++                'default' => ''
++            )
++            1 => Array &967 (
++                'key' => 'number'
++                'label' => 'Items per page (-1 = all, 0 = Settings > Reading)'
++                'type' => 'number'
++                'default' => 10
++                'min' => -1
++                'max' => 50
++                'step' => 1
++            )
++            2 => Array &968 (
++                'key' => 'columns'
++                'label' => 'Columns'
++                'type' => 'number'
++                'default' => 3
++                'min' => 1
++                'max' => 6
++                'step' => 1
++            )
++            3 => Array &969 (
++                'key' => 'spacing'
++                'label' => 'Column spacing'
++                'type' => 'number'
++                'default' => 30
++                'min' => 0
++                'max' => 300
++                'step' => 1
++                'unit' => 'px'
++            )
++            4 => Array &970 (
++                'key' => 'imageSize'
++                'label' => 'Featured image size'
++                'type' => 'select'
++                'default' => 'full'
++                'options' => Array &971 (
++                    0 => Array &972 (
++                        'value' => 'cropped'
++                        'label' => 'Fixed'
++                    )
++                    1 => Array &973 (
++                        'value' => 'full'
++                        'label' => 'Auto'
++                    )
++                )
++            )
++            5 => Array &974 (
++                'key' => 'textLayout'
++                'label' => 'Text layout'
++                'type' => 'select'
++                'default' => 'unboxed'
++                'options' => Array &975 (
++                    0 => Array &976 (
++                        'value' => 'no_text'
++                        'label' => 'No Text'
++                    )
++                    1 => Array &977 (
++                        'value' => 'boxed'
++                        'label' => 'Boxed'
++                    )
++                    2 => Array &978 (
++                        'value' => 'unboxed'
++                        'label' => 'Unboxed'
++                    )
++                )
++            )
++            6 => Array &979 (
++                'key' => 'content'
++                'label' => 'Text display'
++                'type' => 'select'
++                'default' => 'excerpt'
++                'options' => Array &980 (
++                    0 => Array &981 (
++                        'value' => 'full_content'
++                        'label' => 'Full Content'
++                    )
++                    1 => Array &982 (
++                        'value' => 'excerpt'
++                        'label' => 'Excerpt'
++                    )
++                    2 => Array &983 (
++                        'value' => 'no_text'
++                        'label' => 'No Text'
++                    )
++                )
++            )
++            7 => Array &984 (
++                'key' => 'excerptLength'
++                'label' => 'Excerpt length (words)'
++                'type' => 'number'
++                'default' => 10
++                'min' => 0
++                'max' => 500
++                'step' => 1
++            )
++            8 => Array &985 (
++                'key' => 'stripHtml'
++                'label' => 'Strip HTML from excerpt'
++                'type' => 'toggle'
++                'default' => true
++            )
++            9 => Array &986 (
++                'key' => 'titleDisplay'
++                'label' => 'Title display'
++                'type' => 'select'
++                'default' => 'all'
++                'options' => Array &987 (
++                    0 => Array &988 (
++                        'value' => 'all'
++                        'label' => 'Title and Categories'
++                    )
++                    1 => Array &989 (
++                        'value' => 'title'
++                        'label' => 'Only Title'
++                    )
++                    2 => Array &990 (
++                        'value' => 'cats'
++                        'label' => 'Only Categories'
++                    )
++                    3 => Array &991 (
++                        'value' => 'none'
++                        'label' => 'None'
++                    )
++                )
++            )
++            10 => Array &992 (
++                'key' => 'align'
++                'label' => 'Text alignment'
++                'type' => 'select'
++                'default' => 'left'
++                'options' => Array &993 (
++                    0 => Array &994 (
++                        'value' => 'left'
++                        'label' => 'Left'
++                    )
++                    1 => Array &995 (
++                        'value' => 'center'
++                        'label' => 'Center'
++                    )
++                    2 => Array &996 (
++                        'value' => 'right'
++                        'label' => 'Right'
++                    )
++                )
++            )
++            11 => Array &997 (
++                'key' => 'pagination'
++                'label' => 'Pagination type'
++                'type' => 'select'
++                'default' => 'pagination'
++                'options' => Array &998 (
++                    0 => Array &999 (
++                        'value' => 'pagination'
++                        'label' => 'Pagination'
++                    )
++                    1 => Array &1000 (
++                        'value' => 'infinite_scroll'
++                        'label' => 'Infinite Scroll'
++                    )
++                    2 => Array &1001 (
++                        'value' => 'load_more_button'
++                        'label' => 'Load More Button'
++                    )
++                    3 => Array &1002 (
++                        'value' => 'none'
++                        'label' => 'None'
++                    )
++                )
++            )
++        )
++        'styleGroups' => Array &1003 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    58 => Array &1004 (
++        'type' => 'stripe-button'
++        'label' => 'Stripe Button'
++        'category' => 'widgets'
++        'icon' => 'stripe-button'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &1005 (
++            'buttonText' => 'Buy now'
++            'product' => 'My product'
++            'amount' => '10'
++            'currency' => 'usd'
++            'quantity' => 1
++            'successUrl' => ''
++            'cancelUrl' => ''
++        )
++        'schema' => Array &1006 (
++            0 => Array &1007 (
++                'key' => 'buttonText'
++                'label' => 'Button text'
++                'type' => 'text'
++                'default' => 'Buy now'
++            )
++            1 => Array &1008 (
++                'key' => 'product'
++                'label' => 'Product name'
++                'type' => 'text'
++                'default' => 'My product'
++            )
++            2 => Array &1009 (
++                'key' => 'amount'
++                'label' => 'Price (for example 19.99)'
++                'type' => 'text'
++                'default' => '10'
++            )
++            3 => Array &1010 (
++                'key' => 'currency'
++                'label' => 'Currency'
++                'type' => 'select'
++                'default' => 'usd'
++                'options' => Array &1011 (
++                    0 => Array &1012 (
++                        'value' => 'usd'
++                        'label' => 'USD'
++                    )
++                    1 => Array &1013 (
++                        'value' => 'eur'
++                        'label' => 'EUR'
++                    )
++                    2 => Array &1014 (
++                        'value' => 'gbp'
++                        'label' => 'GBP'
++                    )
++                    3 => Array &1015 (
++                        'value' => 'thb'
++                        'label' => 'THB'
++                    )
++                    4 => Array &1016 (
++                        'value' => 'aud'
++                        'label' => 'AUD'
++                    )
++                    5 => Array &1017 (
++                        'value' => 'cad'
++                        'label' => 'CAD'
++                    )
++                    6 => Array &1018 (
++                        'value' => 'sgd'
++                        'label' => 'SGD'
++                    )
++                    7 => Array &1019 (
++                        'value' => 'jpy'
++                        'label' => 'JPY'
++                    )
++                    8 => Array &1020 (
++                        'value' => 'chf'
++                        'label' => 'CHF'
++                    )
++                    9 => Array &1021 (
++                        'value' => 'sek'
++                        'label' => 'SEK'
++                    )
++                    10 => Array &1022 (
++                        'value' => 'nzd'
++                        'label' => 'NZD'
++                    )
++                    11 => Array &1023 (
++                        'value' => 'hkd'
++                        'label' => 'HKD'
++                    )
++                    12 => Array &1024 (
++                        'value' => 'myr'
++                        'label' => 'MYR'
++                    )
++                    13 => Array &1025 (
++                        'value' => 'idr'
++                        'label' => 'IDR'
++                    )
++                    14 => Array &1026 (
++                        'value' => 'inr'
++                        'label' => 'INR'
++                    )
++                )
++            )
++            4 => Array &1027 (
++                'key' => 'quantity'
++                'label' => 'Quantity'
++                'type' => 'number'
++                'default' => 1
++                'min' => 1
++                'max' => 100
++                'step' => 1
++            )
++            5 => Array &1028 (
++                'key' => 'successUrl'
++                'label' => 'Page after payment (address)'
++                'type' => 'text'
++                'default' => ''
++            )
++            6 => Array &1029 (
++                'key' => 'cancelUrl'
++                'label' => 'Page if cancelled (address)'
++                'type' => 'text'
++                'default' => ''
++            )
++        )
++        'styleGroups' => Array &1030 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
+ )
+
+/var/www/html/wp-content/plugins/wee-builder/tests/Admin/EditorConfigTest.php:83
+/var/www/html/wp-content/plugins/wee-builder/tests/Admin/EditorConfigTest.php:105
+
+2) EditorConfigTest::test_fixture_comparison_survives_extra_post_types_taxonomies_and_menus
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+             11 => 'textfx'
+         )
+     )
++    38 => Array &592 (
++        'type' => 'alert'
++        'label' => 'Alert'
++        'category' => 'widgets'
++        'icon' => 'alert'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &593 (
++            'kind' => 'general'
++            'text' => 'This is an alert message.'
++            'showIcon' => true
++            'dismiss' => 'boxed'
++        )
++        'schema' => Array &594 (
++            0 => Array &595 (
++                'key' => 'kind'
++                'label' => 'Alert type'
++                'type' => 'select'
++                'default' => 'general'
++                'options' => Array &596 (
++                    0 => Array &597 (
++                        'value' => 'general'
++                        'label' => 'General'
++                    )
++                    1 => Array &598 (
++                        'value' => 'error'
++                        'label' => 'Error'
++                    )
++                    2 => Array &599 (
++                        'value' => 'success'
++                        'label' => 'Success'
++                    )
++                    3 => Array &600 (
++                        'value' => 'notice'
++                        'label' => 'Notice'
++                    )
++                )
++            )
++            1 => Array &601 (
++                'key' => 'text'
++                'label' => 'Message'
++                'type' => 'richtext'
++                'default' => 'This is an alert message.'
++            )
++            2 => Array &602 (
++                'key' => 'showIcon'
++                'label' => 'Show icon'
++                'type' => 'toggle'
++                'default' => true
++            )
++            3 => Array &603 (
++                'key' => 'dismiss'
++                'label' => 'Dismiss button'
++                'type' => 'select'
++                'default' => 'boxed'
++                'options' => Array &604 (
++                    0 => Array &605 (
++                        'value' => 'boxed'
++                        'label' => 'Boxed'
++                    )
++                    1 => Array &606 (
++                        'value' => 'floated'
++                        'label' => 'Floated'
++                    )
++                    2 => Array &607 (
++                        'value' => 'no'
++                        'label' => 'None'
++                    )
++                )
++            )
++        )
++        'styleGroups' => Array &608 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    39 => Array &609 (
++        'type' => 'audio'
++        'label' => 'Audio'
++        'category' => 'widgets'
++        'icon' => 'audio'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &610 (
++            'src' => ''
++            'loop' => false
++            'autoplay' => false
++            'preload' => 'metadata'
++        )
++        'schema' => Array &611 (
++            0 => Array &612 (
++                'key' => 'src'
++                'label' => 'Audio file address (MP3, OGG, WAV)'
++                'type' => 'url'
++                'default' => ''
++            )
++            1 => Array &613 (
++                'key' => 'loop'
++                'label' => 'Loop'
++                'type' => 'toggle'
++                'default' => false
++            )
++            2 => Array &614 (
++                'key' => 'autoplay'
++                'label' => 'Autoplay (most browsers block it with sound)'
++                'type' => 'toggle'
++                'default' => false
++            )
++            3 => Array &615 (
++                'key' => 'preload'
++                'label' => 'Preload'
++                'type' => 'select'
++                'default' => 'metadata'
++                'options' => Array &616 (
++                    0 => Array &617 (
++                        'value' => 'metadata'
++                        'label' => 'Metadata'
++                    )
++                    1 => Array &618 (
++                        'value' => 'auto'
++                        'label' => 'Auto'
++                    )
++                    2 => Array &619 (
++                        'value' => 'none'
++                        'label' => 'None'
++                    )
++                )
++            )
++        )
++        'styleGroups' => Array &620 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    40 => Array &621 (
++        'type' => 'dropcap'
++        'label' => 'Dropcap'
++        'category' => 'widgets'
++        'icon' => 'dropcap'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &622 (
++            'text' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.'
++            'boxed' => false
++            'radius' => 0
++        )
++        'schema' => Array &623 (
++            0 => Array &624 (
++                'key' => 'text'
++                'label' => 'Paragraph'
++                'type' => 'textarea'
++                'default' => 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante.'
++            )
++            1 => Array &625 (
++                'key' => 'boxed'
++                'label' => 'Boxed'
++                'type' => 'toggle'
++                'default' => false
++            )
++            2 => Array &626 (
++                'key' => 'radius'
++                'label' => 'Box corner radius'
++                'type' => 'number'
++                'default' => 0
++                'min' => 0
++                'max' => 50
++                'step' => 1
++                'unit' => 'px'
++            )
++        )
++        'styleGroups' => Array &627 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    41 => Array &628 (
++        'type' => 'person'
++        'label' => 'Person'
++        'category' => 'widgets'
++        'icon' => 'person'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &629 (
++            'image' => Array &630 (
++                'id' => 0
++                'url' => ''
++                'alt' => ''
++            )
++            'name' => 'Jane Doe'
++            'title' => 'Founder'
++            'text' => ''
++            'items' => Array &631 ()
++            'newTab' => true
++            'align' => 'left'
++            'iconPosition' => 'top'
++        )
++        'schema' => Array &632 (
++            0 => Array &633 (
++                'key' => 'image'
++                'label' => 'Picture'
++                'type' => 'image'
++                'default' => Array &634 (
++                    'id' => 0
++                    'url' => ''
++                    'alt' => ''
++                )
++            )
++            1 => Array &635 (
++                'key' => 'name'
++                'label' => 'Name'
++                'type' => 'text'
++                'default' => 'Jane Doe'
++            )
++            2 => Array &636 (
++                'key' => 'title'
++                'label' => 'Title'
++                'type' => 'text'
++                'default' => 'Founder'
++            )
++            3 => Array &637 (
++                'key' => 'text'
++                'label' => 'Text'
++                'type' => 'richtext'
++                'default' => ''
++            )
++            4 => Array &638 (
++                'key' => 'items'
++                'label' => 'Social links'
++                'type' => 'repeater'
++                'default' => Array &639 ()
++                'min' => 0
++                'max' => 20
++                'item_schema' => Array &640 (
++                    0 => Array &641 (
++                        'key' => 'network'
++                        'label' => 'Network'
++                        'type' => 'select'
++                        'default' => 'facebook'
++                        'options' => Array &642 (
++                            0 => Array &643 (
++                                'value' => 'facebook'
++                                'label' => 'Facebook'
++                            )
++                            1 => Array &644 (
++                                'value' => 'x'
++                                'label' => 'X'
++                            )
++                            2 => Array &645 (
++                                'value' => 'instagram'
++                                'label' => 'Instagram'
++                            )
++                            3 => Array &646 (
++                                'value' => 'linkedin'
++                                'label' => 'LinkedIn'
++                            )
++                            4 => Array &647 (
++                                'value' => 'youtube'
++                                'label' => 'YouTube'
++                            )
++                            5 => Array &648 (
++                                'value' => 'tiktok'
++                                'label' => 'TikTok'
++                            )
++                            6 => Array &649 (
++                                'value' => 'github'
++                                'label' => 'GitHub'
++                            )
++                            7 => Array &650 (
++                                'value' => 'pinterest'
++                                'label' => 'Pinterest'
++                            )
++                            8 => Array &651 (
++                                'value' => 'whatsapp'
++                                'label' => 'WhatsApp'
++                            )
++                            9 => Array &652 (
++                                'value' => 'telegram'
++                                'label' => 'Telegram'
++                            )
++                            10 => Array &653 (
++                                'value' => 'email'
++                                'label' => 'E-mail'
++                            )
++                            11 => Array &654 (
++                                'value' => 'rss'
++                                'label' => 'RSS'
++                            )
++                        )
++                    )
++                    1 => Array &655 (
++                        'key' => 'url'
++                        'label' => 'Link'
++                        'type' => 'url'
++                        'default' => ''
++                    )
++                    2 => Array &656 (
++                        'key' => 'label'
++                        'label' => 'Accessible label'
++                        'type' => 'text'
++                        'default' => ''
++                    )
++                )
++                'title_key' => 'network'
++            )
++            5 => Array &657 (
++                'key' => 'newTab'
++                'label' => 'Open social links in a new tab'
++                'type' => 'toggle'
++                'default' => true
++            )
++            6 => Array &658 (
++                'key' => 'align'
++                'label' => 'Content alignment'
++                'type' => 'select'
++                'default' => 'left'
++                'options' => Array &659 (
++                    0 => Array &660 (
++                        'value' => 'left'
++                        'label' => 'Left'
++                    )
++                    1 => Array &661 (
++                        'value' => 'center'
++                        'label' => 'Center'
++                    )
++                    2 => Array &662 (
++                        'value' => 'right'
++                        'label' => 'Right'
++                    )
++                )
++            )
++            7 => Array &663 (
++                'key' => 'iconPosition'
++                'label' => 'Social icon position'
++                'type' => 'select'
++                'default' => 'top'
++                'options' => Array &664 (
++                    0 => Array &665 (
++                        'value' => 'top'
++                        'label' => 'Top'
++                    )
++                    1 => Array &666 (
++                        'value' => 'bottom'
++                        'label' => 'Bottom'
++                    )
++                )
++            )
++        )
++        'styleGroups' => Array &667 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    42 => Array &668 (
++        'type' => 'popover'
++        'label' => 'Popover'
++        'category' => 'widgets'
++        'icon' => 'popover'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &669 (
++            'trigger' => 'Hover me'
++            'title' => 'Popover title'
++            'content' => 'Some helpful text.'
++            'placement' => 'top'
++        )
++        'schema' => Array &670 (
++            0 => Array &671 (
++                'key' => 'trigger'
++                'label' => 'Triggering text'
++                'type' => 'text'
++                'default' => 'Hover me'
++            )
++            1 => Array &672 (
++                'key' => 'title'
++                'label' => 'Popover heading'
++                'type' => 'text'
++                'default' => 'Popover title'
++            )
++            2 => Array &673 (
++                'key' => 'content'
++                'label' => 'Popover text'
++                'type' => 'textarea'
++                'default' => 'Some helpful text.'
++            )
++            3 => Array &674 (
++                'key' => 'placement'
++                'label' => 'Popover position'
++                'type' => 'select'
++                'default' => 'top'
++                'options' => Array &675 (
++                    0 => Array &676 (
++                        'value' => 'top'
++                        'label' => 'Top'
++                    )
++                    1 => Array &677 (
++                        'value' => 'right'
++                        'label' => 'Right'
++                    )
++                    2 => Array &678 (
++                        'value' => 'bottom'
++                        'label' => 'Bottom'
++                    )
++                    3 => Array &679 (
++                        'value' => 'left'
++                        'label' => 'Left'
++                    )
++                )
++            )
++        )
++        'styleGroups' => Array &680 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    43 => Array &681 (
++        'type' => 'section-separator'
++        'label' => 'Section Separator'
++        'category' => 'widgets'
++        'icon' => 'section-separator'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &682 (
++            'shape' => 'triangle'
++            'height' => 40
++            'flip' => false
++        )
++        'schema' => Array &683 (
++            0 => Array &684 (
++                'key' => 'shape'
++                'label' => 'Style'
++                'type' => 'select'
++                'default' => 'triangle'
++                'options' => Array &685 (
++                    0 => Array &686 (
++                        'value' => 'triangle'
++                        'label' => 'Triangle'
++                    )
++                    1 => Array &687 (
++                        'value' => 'big-triangle'
++                        'label' => 'Big triangle'
++                    )
++                    2 => Array &688 (
++                        'value' => 'slant-left'
++                        'label' => 'Slant left'
++                    )
++                    3 => Array &689 (
++                        'value' => 'slant-right'
++                        'label' => 'Slant right'
++                    )
++                    4 => Array &690 (
++                        'value' => 'curved'
++                        'label' => 'Curved'
++                    )
++                    5 => Array &691 (
++                        'value' => 'waves'
++                        'label' => 'Waves'
++                    )
++                )
++            )
++            1 => Array &692 (
++                'key' => 'height'
++                'label' => 'Height'
++                'type' => 'number'
++                'default' => 40
++                'min' => 10
++                'max' => 300
++                'step' => 1
++                'unit' => 'px'
++            )
++            2 => Array &693 (
++                'key' => 'flip'
++                'label' => 'Flip upside down'
++                'type' => 'toggle'
++                'default' => false
++            )
++        )
++        'styleGroups' => Array &694 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    44 => Array &695 (
++        'type' => 'tag-cloud'
++        'label' => 'Tag Cloud'
++        'category' => 'widgets'
++        'icon' => 'tag-cloud'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &696 (
++            'taxonomy' => 'post_tag'
++            'number' => 20
++            'orderby' => 'count'
++            'showCount' => false
++        )
++        'schema' => Array &697 (
++            0 => Array &698 (
++                'key' => 'taxonomy'
++                'label' => 'Taxonomy'
++                'type' => 'select'
++                'default' => 'post_tag'
++                'options' => Array &699 (
++                    0 => Array &700 (
++                        'value' => 'post_tag'
++                        'label' => 'Tags'
++                    )
++                    1 => Array &701 (
++                        'value' => 'category'
++                        'label' => 'Categories'
++                    )
++                )
++            )
++            1 => Array &702 (
++                'key' => 'number'
++                'label' => 'Number of tags'
++                'type' => 'number'
++                'default' => 20
++                'min' => 1
++                'max' => 100
++                'step' => 1
++            )
++            2 => Array &703 (
++                'key' => 'orderby'
++                'label' => 'Order by'
++                'type' => 'select'
++                'default' => 'count'
++                'options' => Array &704 (
++                    0 => Array &705 (
++                        'value' => 'count'
++                        'label' => 'Most used'
++                    )
++                    1 => Array &706 (
++                        'value' => 'name'
++                        'label' => 'Name'
++                    )
++                )
++            )
++            3 => Array &707 (
++                'key' => 'showCount'
++                'label' => 'Show post count'
++                'type' => 'toggle'
++                'default' => false
++            )
++        )
++        'styleGroups' => Array &708 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    45 => Array &709 (
++        'type' => 'tagline-box'
++        'label' => 'Tagline Box'
++        'category' => 'widgets'
++        'icon' => 'tagline-box'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &710 (
++            'title' => 'Ready to get started?'
++            'description' => 'Tell visitors what they get and why it matters.'
++            'buttonText' => 'Get started'
++            'buttonLink' => Array &711 (
++                'url' => ''
++                'target' => ''
++                'rel' => ''
++            )
++            'highlight' => 'left'
++        )
++        'schema' => Array &712 (
++            0 => Array &713 (
++                'key' => 'title'
++                'label' => 'Title'
++                'type' => 'text'
++                'default' => 'Ready to get started?'
++            )
++            1 => Array &714 (
++                'key' => 'description'
++                'label' => 'Description'
++                'type' => 'textarea'
++                'default' => 'Tell visitors what they get and why it matters.'
++            )
++            2 => Array &715 (
++                'key' => 'buttonText'
++                'label' => 'Button text'
++                'type' => 'text'
++                'default' => 'Get started'
++            )
++            3 => Array &716 (
++                'key' => 'buttonLink'
++                'label' => 'Button link'
++                'type' => 'link'
++                'default' => Array &717 (
++                    'url' => ''
++                    'target' => ''
++                    'rel' => ''
++                )
++            )
++            4 => Array &718 (
++                'key' => 'highlight'
++                'label' => 'Highlight border'
++                'type' => 'select'
++                'default' => 'left'
++                'options' => Array &719 (
++                    0 => Array &720 (
++                        'value' => 'none'
++                        'label' => 'None'
++                    )
++                    1 => Array &721 (
++                        'value' => 'left'
++                        'label' => 'Left'
++                    )
++                    2 => Array &722 (
++                        'value' => 'right'
++                        'label' => 'Right'
++                    )
++                    3 => Array &723 (
++                        'value' => 'top'
++                        'label' => 'Top'
++                    )
++                    4 => Array &724 (
++                        'value' => 'bottom'
++                        'label' => 'Bottom'
++                    )
++                )
++            )
++        )
++        'styleGroups' => Array &725 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    46 => Array &726 (
++        'type' => 'counter-circle'
++        'label' => 'Counter Circle'
++        'category' => 'widgets'
++        'icon' => 'counter-circle'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &727 (
++            'value' => 75
++            'label' => ''
++            'title' => ''
++            'size' => 160
++            'thickness' => 8
++            'speed' => 1500
++        )
++        'schema' => Array &728 (
++            0 => Array &729 (
++                'key' => 'value'
++                'label' => 'Filled amount'
++                'type' => 'number'
++                'default' => 75
++                'min' => 0
++                'max' => 100
++                'step' => 1
++                'unit' => '%'
++            )
++            1 => Array &730 (
++                'key' => 'label'
++                'label' => 'Text inside (empty shows the number)'
++                'type' => 'text'
++                'default' => ''
++            )
++            2 => Array &731 (
++                'key' => 'title'
++                'label' => 'Title below'
++                'type' => 'text'
++                'default' => ''
++            )
++            3 => Array &732 (
++                'key' => 'size'
++                'label' => 'Size'
++                'type' => 'number'
++                'default' => 160
++                'min' => 60
++                'max' => 600
++                'step' => 1
++                'unit' => 'px'
++            )
++            4 => Array &733 (
++                'key' => 'thickness'
++                'label' => 'Ring thickness'
++                'type' => 'number'
++                'default' => 8
++                'min' => 1
++                'max' => 40
++                'step' => 1
++                'unit' => 'px'
++            )
++            5 => Array &734 (
++                'key' => 'speed'
++                'label' => 'Animation speed'
++                'type' => 'number'
++                'default' => 1500
++                'min' => 0
++                'max' => 10000
++                'step' => 1
++                'unit' => 'ms'
++            )
++        )
++        'styleGroups' => Array &735 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    47 => Array &736 (
++        'type' => 'faq'
++        'label' => 'FAQ'
++        'category' => 'widgets'
++        'icon' => 'faq'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &737 (
++            'items' => Array &738 (
++                0 => Array &739 (
++                    'question' => 'What is included?'
++                    'answer' => 'Everything you need to get started.'
++                    'category' => 'General'
++                )
++                1 => Array &740 (
++                    'question' => 'Can I change plans later?'
++                    'answer' => 'Yes, at any time.'
++                    'category' => 'Billing'
++                )
++            )
++            'filters' => 'yes'
++            'singleOpen' => true
++            'showImage' => false
++            'schema' => true
++        )
++        'schema' => Array &741 (
++            0 => Array &742 (
++                'key' => 'items'
++                'label' => 'Questions'
++                'type' => 'repeater'
++                'default' => Array &743 (
++                    0 => Array &744 (
++                        'question' => 'What is included?'
++                        'answer' => 'Everything you need to get started.'
++                        'category' => 'General'
++                    )
++                    1 => Array &745 (
++                        'question' => 'Can I change plans later?'
++                        'answer' => 'Yes, at any time.'
++                        'category' => 'Billing'
++                    )
++                )
++                'min' => 0
++                'max' => 60
++                'item_schema' => Array &746 (
++                    0 => Array &747 (
++                        'key' => 'question'
++                        'label' => 'Question'
++                        'type' => 'text'
++                        'default' => ''
++                    )
++                    1 => Array &748 (
++                        'key' => 'answer'
++                        'label' => 'Answer'
++                        'type' => 'richtext'
++                        'default' => ''
++                    )
++                    2 => Array &749 (
++                        'key' => 'category'
++                        'label' => 'Category (for the filters)'
++                        'type' => 'text'
++                        'default' => ''
++                    )
++                    3 => Array &750 (
++                        'key' => 'image'
++                        'label' => 'Picture'
++                        'type' => 'image'
++                        'default' => Array &751 (
++                            'id' => 0
++                            'url' => ''
++                            'alt' => ''
++                        )
++                    )
++                )
++                'title_key' => 'question'
++            )
++            1 => Array &752 (
++                'key' => 'filters'
++                'label' => 'Filters'
++                'type' => 'select'
++                'default' => 'yes'
++                'options' => Array &753 (
++                    0 => Array &754 (
++                        'value' => 'yes'
++                        'label' => 'Show'
++                    )
++                    1 => Array &755 (
++                        'value' => 'yes_without_all'
++                        'label' => 'Show without "All"'
++                    )
++                    2 => Array &756 (
++                        'value' => 'no'
++                        'label' => 'Hide'
++                    )
++                )
++            )
++            2 => Array &757 (
++                'key' => 'singleOpen'
++                'label' => 'Only one open at a time'
++                'type' => 'toggle'
++                'default' => true
++            )
++            3 => Array &758 (
++                'key' => 'showImage'
++                'label' => 'Show pictures'
++                'type' => 'toggle'
++                'default' => false
++            )
++            4 => Array &759 (
++                'key' => 'schema'
++                'label' => 'Add FAQ structured data (search engines)'
++                'type' => 'toggle'
++                'default' => true
++            )
++        )
++        'styleGroups' => Array &760 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    48 => Array &761 (
++        'type' => 'flip-box'
++        'label' => 'Flip Box'
++        'category' => 'widgets'
++        'icon' => 'flip-box'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &762 (
++            'icon' => 'star'
++            'frontTitle' => 'Front side'
++            'frontText' => 'Hover to see the back.'
++            'backTitle' => 'Back side'
++            'backText' => 'More details go here.'
++            'buttonText' => ''
++            'buttonLink' => Array &763 (
++                'url' => ''
++                'target' => ''
++                'rel' => ''
++            )
++            'direction' => 'right'
++            'effect' => 'classic'
++            'minHeight' => 260
++        )
++        'schema' => Array &764 (
++            0 => Array &765 (
++                'key' => 'icon'
++                'label' => 'Front icon'
++                'type' => 'icon'
++                'default' => 'star'
++            )
++            1 => Array &766 (
++                'key' => 'frontTitle'
++                'label' => 'Front heading'
++                'type' => 'text'
++                'default' => 'Front side'
++            )
++            2 => Array &767 (
++                'key' => 'frontText'
++                'label' => 'Front text'
++                'type' => 'textarea'
++                'default' => 'Hover to see the back.'
++            )
++            3 => Array &768 (
++                'key' => 'backTitle'
++                'label' => 'Back heading'
++                'type' => 'text'
++                'default' => 'Back side'
++            )
++            4 => Array &769 (
++                'key' => 'backText'
++                'label' => 'Back text'
++                'type' => 'textarea'
++                'default' => 'More details go here.'
++            )
++            5 => Array &770 (
++                'key' => 'buttonText'
++                'label' => 'Back button text'
++                'type' => 'text'
++                'default' => ''
++            )
++            6 => Array &771 (
++                'key' => 'buttonLink'
++                'label' => 'Back button link'
++                'type' => 'link'
++                'default' => Array &772 (
++                    'url' => ''
++                    'target' => ''
++                    'rel' => ''
++                )
++            )
++            7 => Array &773 (
++                'key' => 'direction'
++                'label' => 'Flip direction'
++                'type' => 'select'
++                'default' => 'right'
++                'options' => Array &774 (
++                    0 => Array &775 (
++                        'value' => 'right'
++                        'label' => 'Flip Right'
++                    )
++                    1 => Array &776 (
++                        'value' => 'left'
++                        'label' => 'Flip Left'
++                    )
++                    2 => Array &777 (
++                        'value' => 'up'
++                        'label' => 'Flip Up'
++                    )
++                    3 => Array &778 (
++                        'value' => 'down'
++                        'label' => 'Flip Down'
++                    )
++                )
++            )
++            8 => Array &779 (
++                'key' => 'effect'
++                'label' => 'Flip effect'
++                'type' => 'select'
++                'default' => 'classic'
++                'options' => Array &780 (
++                    0 => Array &781 (
++                        'value' => 'classic'
++                        'label' => 'Classic'
++                    )
++                    1 => Array &782 (
++                        'value' => '3d'
++                        'label' => '3d'
++                    )
++                )
++            )
++            9 => Array &783 (
++                'key' => 'minHeight'
++                'label' => 'Minimum height'
++                'type' => 'number'
++                'default' => 260
++                'min' => 80
++                'max' => 1000
++                'step' => 1
++                'unit' => 'px'
++            )
++        )
++        'styleGroups' => Array &784 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    49 => Array &785 (
++        'type' => 'gallery'
++        'label' => 'Gallery'
++        'category' => 'widgets'
++        'icon' => 'gallery'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &786 (
++            'items' => Array &787 ()
++            'limit' => -1
++            'moreText' => 'Load More'
++            'layout' => 'grid'
++            'columns' => 3
++            'spacing' => 10
++            'pictureSize' => 'auto'
++            'hover' => 'none'
++            'lightboxText' => 'none'
++        )
++        'schema' => Array &788 (
++            0 => Array &789 (
++                'key' => 'items'
++                'label' => 'Pictures'
++                'type' => 'repeater'
++                'default' => Array &790 ()
++                'min' => 0
++                'max' => 100
++                'item_schema' => Array &791 (
++                    0 => Array &792 (
++                        'key' => 'image'
++                        'label' => 'Picture'
++                        'type' => 'image'
++                        'default' => Array &793 (
++                            'id' => 0
++                            'url' => ''
++                            'alt' => ''
++                        )
++                    )
++                    1 => Array &794 (
++                        'key' => 'title'
++                        'label' => 'Title'
++                        'type' => 'text'
++                        'default' => ''
++                    )
++                    2 => Array &795 (
++                        'key' => 'caption'
++                        'label' => 'Caption'
++                        'type' => 'text'
++                        'default' => ''
++                    )
++                )
++                'title_key' => 'caption'
++            )
++            1 => Array &796 (
++                'key' => 'limit'
++                'label' => 'Number of items (-1 = all)'
++                'type' => 'number'
++                'default' => -1
++                'min' => -1
++                'max' => 100
++                'step' => 1
++            )
++            2 => Array &797 (
++                'key' => 'moreText'
++                'label' => 'Load More button text'
++                'type' => 'text'
++                'default' => 'Load More'
++            )
++            3 => Array &798 (
++                'key' => 'layout'
++                'label' => 'Layout'
++                'type' => 'select'
++                'default' => 'grid'
++                'options' => Array &799 (
++                    0 => Array &800 (
++                        'value' => 'grid'
++                        'label' => 'Grid'
++                    )
++                    1 => Array &801 (
++                        'value' => 'masonry'
++                        'label' => 'Masonry'
++                    )
++                )
++            )
++            4 => Array &802 (
++                'key' => 'columns'
++                'label' => 'Columns'
++                'type' => 'number'
++                'default' => 3
++                'min' => 1
++                'max' => 6
++                'step' => 1
++            )
++            5 => Array &803 (
++                'key' => 'spacing'
++                'label' => 'Column spacing'
++                'type' => 'number'
++                'default' => 10
++                'min' => 0
++                'max' => 300
++                'step' => 1
++                'unit' => 'px'
++            )
++            6 => Array &804 (
++                'key' => 'pictureSize'
++                'label' => 'Picture size'
++                'type' => 'select'
++                'default' => 'auto'
++                'options' => Array &805 (
++                    0 => Array &806 (
++                        'value' => 'auto'
++                        'label' => 'Auto'
++                    )
++                    1 => Array &807 (
++                        'value' => 'fixed'
++                        'label' => 'Fixed'
++                    )
++                )
++            )
++            7 => Array &808 (
++                'key' => 'hover'
++                'label' => 'Hover effect'
++                'type' => 'select'
++                'default' => 'none'
++                'options' => Array &809 (
++                    0 => Array &810 (
++                        'value' => 'none'
++                        'label' => 'None'
++                    )
++                    1 => Array &811 (
++                        'value' => 'zoomin'
++                        'label' => 'Zoom In'
++                    )
++                    2 => Array &812 (
++                        'value' => 'zoomout'
++                        'label' => 'Zoom Out'
++                    )
++                    3 => Array &813 (
++                        'value' => 'liftup'
++                        'label' => 'Lift Up'
++                    )
++                )
++            )
++            8 => Array &814 (
++                'key' => 'lightboxText'
++                'label' => 'Lightbox text'
++                'type' => 'select'
++                'default' => 'none'
++                'options' => Array &815 (
++                    0 => Array &816 (
++                        'value' => 'none'
++                        'label' => 'None'
++                    )
++                    1 => Array &817 (
++                        'value' => 'titles'
++                        'label' => 'Titles'
++                    )
++                    2 => Array &818 (
++                        'value' => 'captions'
++                        'label' => 'Captions'
++                    )
++                    3 => Array &819 (
++                        'value' => 'title_and_caption'
++                        'label' => 'Titles & Captions'
++                    )
++                )
++            )
++        )
++        'styleGroups' => Array &820 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    50 => Array &821 (
++        'type' => 'modal'
++        'label' => 'Modal'
++        'category' => 'widgets'
++        'icon' => 'modal'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &822 (
++            'buttonText' => 'Open'
++            'title' => 'Modal heading'
++            'content' => 'Your content goes here.'
++            'size' => 'small'
++            'closeText' => 'Close'
++        )
++        'schema' => Array &823 (
++            0 => Array &824 (
++                'key' => 'buttonText'
++                'label' => 'Button text'
++                'type' => 'text'
++                'default' => 'Open'
++            )
++            1 => Array &825 (
++                'key' => 'title'
++                'label' => 'Heading'
++                'type' => 'text'
++                'default' => 'Modal heading'
++            )
++            2 => Array &826 (
++                'key' => 'content'
++                'label' => 'Content'
++                'type' => 'richtext'
++                'default' => 'Your content goes here.'
++            )
++            3 => Array &827 (
++                'key' => 'size'
++                'label' => 'Size'
++                'type' => 'select'
++                'default' => 'small'
++                'options' => Array &828 (
++                    0 => Array &829 (
++                        'value' => 'small'
++                        'label' => 'Small'
++                    )
++                    1 => Array &830 (
++                        'value' => 'large'
++                        'label' => 'Large'
++                    )
++                )
++            )
++            4 => Array &831 (
++                'key' => 'closeText'
++                'label' => 'Footer close button text (empty hides it)'
++                'type' => 'text'
++                'default' => 'Close'
++            )
++        )
++        'styleGroups' => Array &832 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    51 => Array &833 (
++        'type' => 'carousel'
++        'label' => 'Carousel'
++        'category' => 'widgets'
++        'icon' => 'carousel'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &834 (
++            'items' => Array &835 ()
++            'columns' => 4
++            'gap' => 20
++            'showTitle' => false
++            'arrows' => true
++            'autoplay' => false
++            'speed' => 2500
++        )
++        'schema' => Array &836 (
++            0 => Array &837 (
++                'key' => 'items'
++                'label' => 'Slides'
++                'type' => 'repeater'
++                'default' => Array &838 ()
++                'min' => 0
++                'max' => 60
++                'item_schema' => Array &839 (
++                    0 => Array &840 (
++                        'key' => 'image'
++                        'label' => 'Picture'
++                        'type' => 'image'
++                        'default' => Array &841 (
++                            'id' => 0
++                            'url' => ''
++                            'alt' => ''
++                        )
++                    )
++                    1 => Array &842 (
++                        'key' => 'title'
++                        'label' => 'Title'
++                        'type' => 'text'
++                        'default' => ''
++                    )
++                    2 => Array &843 (
++                        'key' => 'link'
++                        'label' => 'Link'
++                        'type' => 'url'
++                        'default' => ''
++                    )
++                )
++                'title_key' => 'title'
++            )
++            1 => Array &844 (
++                'key' => 'columns'
++                'label' => 'Visible slides'
++                'type' => 'number'
++                'default' => 4
++                'min' => 1
++                'max' => 6
++                'step' => 1
++            )
++            2 => Array &845 (
++                'key' => 'gap'
++                'label' => 'Space between'
++                'type' => 'number'
++                'default' => 20
++                'min' => 0
++                'max' => 100
++                'step' => 1
++                'unit' => 'px'
++            )
++            3 => Array &846 (
++                'key' => 'showTitle'
++                'label' => 'Show titles'
++                'type' => 'toggle'
++                'default' => false
++            )
++            4 => Array &847 (
++                'key' => 'arrows'
++                'label' => 'Show arrows'
++                'type' => 'toggle'
++                'default' => true
++            )
++            5 => Array &848 (
++                'key' => 'autoplay'
++                'label' => 'Autoplay'
++                'type' => 'toggle'
++                'default' => false
++            )
++            6 => Array &849 (
++                'key' => 'speed'
++                'label' => 'Autoplay speed'
++                'type' => 'number'
++                'default' => 2500
++                'min' => 500
++                'max' => 20000
++                'step' => 1
++                'unit' => 'ms'
++            )
++        )
++        'styleGroups' => Array &850 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    52 => Array &851 (
++        'type' => 'chart'
++        'label' => 'Chart'
++        'category' => 'widgets'
++        'icon' => 'chart'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &852 (
++            'chartType' => 'bar'
++            'title' => ''
++            'labels' => 'Jan, Feb, Mar, Apr, May'
++            'datasets' => Array &853 (
++                0 => Array &854 (
++                    'label' => 'Sales'
++                    'values' => '12, 19, 9, 15, 22'
++                    'color' => ''
++                )
++            )
++            'legend' => 'top'
++            'tooltips' => true
++            'height' => 320
++        )
++        'schema' => Array &855 (
++            0 => Array &856 (
++                'key' => 'chartType'
++                'label' => 'Chart type'
++                'type' => 'select'
++                'default' => 'bar'
++                'options' => Array &857 (
++                    0 => Array &858 (
++                        'value' => 'bar'
++                        'label' => 'Bar'
++                    )
++                    1 => Array &859 (
++                        'value' => 'hbar'
++                        'label' => 'Horizontal bar'
++                    )
++                    2 => Array &860 (
++                        'value' => 'line'
++                        'label' => 'Line'
++                    )
++                    3 => Array &861 (
++                        'value' => 'area'
++                        'label' => 'Area'
++                    )
++                    4 => Array &862 (
++                        'value' => 'pie'
++                        'label' => 'Pie'
++                    )
++                    5 => Array &863 (
++                        'value' => 'doughnut'
++                        'label' => 'Doughnut'
++                    )
++                )
++            )
++            1 => Array &864 (
++                'key' => 'title'
++                'label' => 'Title'
++                'type' => 'text'
++                'default' => ''
++            )
++            2 => Array &865 (
++                'key' => 'labels'
++                'label' => 'Labels (comma separated)'
++                'type' => 'text'
++                'default' => 'Jan, Feb, Mar, Apr, May'
++            )
++            3 => Array &866 (
++                'key' => 'datasets'
++                'label' => 'Data sets'
++                'type' => 'repeater'
++                'default' => Array &867 (
++                    0 => Array &868 (
++                        'label' => 'Sales'
++                        'values' => '12, 19, 9, 15, 22'
++                        'color' => ''
++                    )
++                )
++                'min' => 1
++                'max' => 8
++                'item_schema' => Array &869 (
++                    0 => Array &870 (
++                        'key' => 'label'
++                        'label' => 'Name'
++                        'type' => 'text'
++                        'default' => ''
++                    )
++                    1 => Array &871 (
++                        'key' => 'values'
++                        'label' => 'Values (comma separated)'
++                        'type' => 'text'
++                        'default' => ''
++                    )
++                    2 => Array &872 (
++                        'key' => 'color'
++                        'label' => 'Colour'
++                        'type' => 'color'
++                        'default' => ''
++                    )
++                )
++                'title_key' => 'label'
++            )
++            4 => Array &873 (
++                'key' => 'legend'
++                'label' => 'Legend position'
++                'type' => 'select'
++                'default' => 'top'
++                'options' => Array &874 (
++                    0 => Array &875 (
++                        'value' => 'top'
++                        'label' => 'Top'
++                    )
++                    1 => Array &876 (
++                        'value' => 'right'
++                        'label' => 'Right'
++                    )
++                    2 => Array &877 (
++                        'value' => 'bottom'
++                        'label' => 'Bottom'
++                    )
++                    3 => Array &878 (
++                        'value' => 'left'
++                        'label' => 'Left'
++                    )
++                    4 => Array &879 (
++                        'value' => 'off'
++                        'label' => 'Off'
++                    )
++                )
++            )
++            5 => Array &880 (
++                'key' => 'tooltips'
++                'label' => 'Show tooltips'
++                'type' => 'toggle'
++                'default' => true
++            )
++            6 => Array &881 (
++                'key' => 'height'
++                'label' => 'Height'
++                'type' => 'number'
++                'default' => 320
++                'min' => 150
++                'max' => 900
++                'step' => 1
++                'unit' => 'px'
++            )
++        )
++        'styleGroups' => Array &882 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    53 => Array &883 (
++        'type' => 'user-login'
++        'label' => 'User Login'
++        'category' => 'widgets'
++        'icon' => 'user-login'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &884 (
++            'form' => 'login'
++            'heading' => ''
++            'redirect' => ''
++            'links' => true
++            'align' => 'center'
++            'layout' => 'stacked'
++            'showLabels' => false
++            'showPlaceholders' => true
++            'showRemember' => false
++        )
++        'schema' => Array &885 (
++            0 => Array &886 (
++                'key' => 'form'
++                'label' => 'Form'
++                'type' => 'select'
++                'default' => 'login'
++                'options' => Array &887 (
++                    0 => Array &888 (
++                        'value' => 'login'
++                        'label' => 'Login'
++                    )
++                    1 => Array &889 (
++                        'value' => 'register'
++                        'label' => 'Register'
++                    )
++                    2 => Array &890 (
++                        'value' => 'lost'
++                        'label' => 'Lost password'
++                    )
++                )
++            )
++            1 => Array &891 (
++                'key' => 'heading'
++                'label' => 'Heading'
++                'type' => 'text'
++                'default' => ''
++            )
++            2 => Array &892 (
++                'key' => 'redirect'
++                'label' => 'Redirect after login (address)'
++                'type' => 'text'
++                'default' => ''
++            )
++            3 => Array &893 (
++                'key' => 'links'
++                'label' => 'Show register / lost password links'
++                'type' => 'toggle'
++                'default' => true
++            )
++            4 => Array &894 (
++                'key' => 'align'
++                'label' => 'Text align'
++                'type' => 'select'
++                'default' => 'center'
++                'options' => Array &895 (
++                    0 => Array &896 (
++                        'value' => 'center'
++                        'label' => 'Center'
++                    )
++                    1 => Array &897 (
++                        'value' => 'textflow'
++                        'label' => 'Text Flow'
++                    )
++                )
++            )
++            5 => Array &898 (
++                'key' => 'layout'
++                'label' => 'Field layout'
++                'type' => 'select'
++                'default' => 'stacked'
++                'options' => Array &899 (
++                    0 => Array &900 (
++                        'value' => 'stacked'
++                        'label' => 'Stacked'
++                    )
++                    1 => Array &901 (
++                        'value' => 'floated'
++                        'label' => 'Floated'
++                    )
++                )
++            )
++            6 => Array &902 (
++                'key' => 'showLabels'
++                'label' => 'Show labels'
++                'type' => 'toggle'
++                'default' => false
++            )
++            7 => Array &903 (
++                'key' => 'showPlaceholders'
++                'label' => 'Show placeholders'
++                'type' => 'toggle'
++                'default' => true
++            )
++            8 => Array &904 (
++                'key' => 'showRemember'
++                'label' => 'Show "Remember me"'
++                'type' => 'toggle'
++                'default' => false
++            )
++        )
++        'styleGroups' => Array &905 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    54 => Array &906 (
++        'type' => 'openstreetmap'
++        'label' => 'OpenStreetMap'
++        'category' => 'widgets'
++        'icon' => 'openstreetmap'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &907 (
++            'lat' => '13.7563'
++            'lng' => '100.5018'
++            'zoom' => 13
++            'height' => 400
++            'mapStyle' => 'osm-carto'
++            'marker' => true
++            'popup' => ''
++            'scrollZoom' => false
++        )
++        'schema' => Array &908 (
++            0 => Array &909 (
++                'key' => 'lat'
++                'label' => 'Latitude'
++                'type' => 'text'
++                'default' => '13.7563'
++            )
++            1 => Array &910 (
++                'key' => 'lng'
++                'label' => 'Longitude'
++                'type' => 'text'
++                'default' => '100.5018'
++            )
++            2 => Array &911 (
++                'key' => 'zoom'
++                'label' => 'Zoom'
++                'type' => 'number'
++                'default' => 13
++                'min' => 1
++                'max' => 19
++                'step' => 1
++            )
++            3 => Array &912 (
++                'key' => 'height'
++                'label' => 'Height'
++                'type' => 'number'
++                'default' => 400
++                'min' => 150
++                'max' => 1200
++                'step' => 1
++                'unit' => 'px'
++            )
++            4 => Array &913 (
++                'key' => 'mapStyle'
++                'label' => 'Map style'
++                'type' => 'select'
++                'default' => 'osm-carto'
++                'options' => Array &914 (
++                    0 => Array &915 (
++                        'value' => 'osm-carto'
++                        'label' => 'OSM Carto'
++                    )
++                    1 => Array &916 (
++                        'value' => 'osm-fr'
++                        'label' => 'OSM France'
++                    )
++                    2 => Array &917 (
++                        'value' => 'osm-de'
++                        'label' => 'OSM Deutschland'
++                    )
++                    3 => Array &918 (
++                        'value' => 'stamen-toner'
++                        'label' => 'Stamen Toner'
++                    )
++                    4 => Array &919 (
++                        'value' => 'stamen-terrain'
++                        'label' => 'Stamen Terrain'
++                    )
++                    5 => Array &920 (
++                        'value' => 'stamen-watercolor'
++                        'label' => 'Stamen Watercolor'
++                    )
++                    6 => Array &921 (
++                        'value' => 'topomap'
++                        'label' => 'Topography'
++                    )
++                    7 => Array &922 (
++                        'value' => 'carto-db'
++                        'label' => 'Carto Light'
++                    )
++                    8 => Array &923 (
++                        'value' => 'carto-dark'
++                        'label' => 'Carto Dark'
++                    )
++                    9 => Array &924 (
++                        'value' => 'esri-world'
++                        'label' => 'Esri World Street'
++                    )
++                    10 => Array &925 (
++                        'value' => 'esri-imagery'
++                        'label' => 'Esri Imagery'
++                    )
++                    11 => Array &926 (
++                        'value' => 'esri-topo'
++                        'label' => 'Esri Topo Map'
++                    )
++                    12 => Array &927 (
++                        'value' => 'mb-streets-v12'
++                        'label' => 'Mapbox Streets'
++                    )
++                    13 => Array &928 (
++                        'value' => 'mb-outdoors-v12'
++                        'label' => 'Mapbox Outdoors'
++                    )
++                    14 => Array &929 (
++                        'value' => 'mb-light-v11'
++                        'label' => 'Mapbox Light'
++                    )
++                    15 => Array &930 (
++                        'value' => 'mb-dark-v11'
++                        'label' => 'Mapbox Dark'
++                    )
++                    16 => Array &931 (
++                        'value' => 'mb-satellite-streets-v12'
++                        'label' => 'Mapbox Satellite Streets'
++                    )
++                )
++            )
++            5 => Array &932 (
++                'key' => 'marker'
++                'label' => 'Show marker'
++                'type' => 'toggle'
++                'default' => true
++            )
++            6 => Array &933 (
++                'key' => 'popup'
++                'label' => 'Marker popup text'
++                'type' => 'textarea'
++                'default' => ''
++            )
++            7 => Array &934 (
++                'key' => 'scrollZoom'
++                'label' => 'Zoom with the mouse wheel'
++                'type' => 'toggle'
++                'default' => false
++            )
++        )
++        'styleGroups' => Array &935 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    55 => Array &936 (
++        'type' => 'google-map'
++        'label' => 'Google Map'
++        'category' => 'widgets'
++        'icon' => 'google-map'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &937 (
++            'address' => 'Bangkok, Thailand'
++            'zoom' => 14
++            'height' => 400
++            'mapType' => 'roadmap'
++            'api' => 'js'
++        )
++        'schema' => Array &938 (
++            0 => Array &939 (
++                'key' => 'address'
++                'label' => 'Address (one per line for several markers)'
++                'type' => 'textarea'
++                'default' => 'Bangkok, Thailand'
++            )
++            1 => Array &940 (
++                'key' => 'zoom'
++                'label' => 'Zoom'
++                'type' => 'number'
++                'default' => 14
++                'min' => 1
++                'max' => 21
++                'step' => 1
++            )
++            2 => Array &941 (
++                'key' => 'height'
++                'label' => 'Height'
++                'type' => 'number'
++                'default' => 400
++                'min' => 150
++                'max' => 1200
++                'step' => 1
++                'unit' => 'px'
++            )
++            3 => Array &942 (
++                'key' => 'mapType'
++                'label' => 'Map type'
++                'type' => 'select'
++                'default' => 'roadmap'
++                'options' => Array &943 (
++                    0 => Array &944 (
++                        'value' => 'roadmap'
++                        'label' => 'Roadmap'
++                    )
++                    1 => Array &945 (
++                        'value' => 'satellite'
++                        'label' => 'Satellite'
++                    )
++                    2 => Array &946 (
++                        'value' => 'hybrid'
++                        'label' => 'Hybrid'
++                    )
++                    3 => Array &947 (
++                        'value' => 'terrain'
++                        'label' => 'Terrain'
++                    )
++                )
++            )
++            4 => Array &948 (
++                'key' => 'api'
++                'label' => 'Google API type'
++                'type' => 'select'
++                'default' => 'js'
++                'options' => Array &949 (
++                    0 => Array &950 (
++                        'value' => 'js'
++                        'label' => 'JS API'
++                    )
++                    1 => Array &951 (
++                        'value' => 'embed'
++                        'label' => 'Embed API'
++                    )
++                    2 => Array &952 (
++                        'value' => 'static'
++                        'label' => 'Static API'
++                    )
++                )
++            )
++        )
++        'styleGroups' => Array &953 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    56 => Array &954 (
++        'type' => 'instagram'
++        'label' => 'Instagram'
++        'category' => 'widgets'
++        'icon' => 'instagram'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &955 (
++            'number' => 6
++            'columns' => 3
++            'gap' => 8
++            'captions' => false
++            'newTab' => true
++        )
++        'schema' => Array &956 (
++            0 => Array &957 (
++                'key' => 'number'
++                'label' => 'Number of posts'
++                'type' => 'number'
++                'default' => 6
++                'min' => 1
++                'max' => 50
++                'step' => 1
++            )
++            1 => Array &958 (
++                'key' => 'columns'
++                'label' => 'Columns'
++                'type' => 'number'
++                'default' => 3
++                'min' => 1
++                'max' => 8
++                'step' => 1
++            )
++            2 => Array &959 (
++                'key' => 'gap'
++                'label' => 'Space between'
++                'type' => 'number'
++                'default' => 8
++                'min' => 0
++                'max' => 60
++                'step' => 1
++                'unit' => 'px'
++            )
++            3 => Array &960 (
++                'key' => 'captions'
++                'label' => 'Show captions on hover'
++                'type' => 'toggle'
++                'default' => false
++            )
++            4 => Array &961 (
++                'key' => 'newTab'
++                'label' => 'Open posts in a new tab'
++                'type' => 'toggle'
++                'default' => true
++            )
++        )
++        'styleGroups' => Array &962 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    57 => Array &963 (
++        'type' => 'portfolio'
++        'label' => 'Portfolio'
++        'category' => 'widgets'
++        'icon' => 'portfolio'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &964 (
++            'categories' => ''
++            'number' => 10
++            'columns' => 3
++            'spacing' => 30
++            'imageSize' => 'full'
++            'textLayout' => 'unboxed'
++            'content' => 'excerpt'
++            'excerptLength' => 10
++            'stripHtml' => true
++            'titleDisplay' => 'all'
++            'align' => 'left'
++            'pagination' => 'pagination'
++        )
++        'schema' => Array &965 (
++            0 => Array &966 (
++                'key' => 'categories'
++                'label' => 'Categories (slugs, comma separated; empty = all)'
++                'type' => 'text'
++                'default' => ''
++            )
++            1 => Array &967 (
++                'key' => 'number'
++                'label' => 'Items per page (-1 = all, 0 = Settings > Reading)'
++                'type' => 'number'
++                'default' => 10
++                'min' => -1
++                'max' => 50
++                'step' => 1
++            )
++            2 => Array &968 (
++                'key' => 'columns'
++                'label' => 'Columns'
++                'type' => 'number'
++                'default' => 3
++                'min' => 1
++                'max' => 6
++                'step' => 1
++            )
++            3 => Array &969 (
++                'key' => 'spacing'
++                'label' => 'Column spacing'
++                'type' => 'number'
++                'default' => 30
++                'min' => 0
++                'max' => 300
++                'step' => 1
++                'unit' => 'px'
++            )
++            4 => Array &970 (
++                'key' => 'imageSize'
++                'label' => 'Featured image size'
++                'type' => 'select'
++                'default' => 'full'
++                'options' => Array &971 (
++                    0 => Array &972 (
++                        'value' => 'cropped'
++                        'label' => 'Fixed'
++                    )
++                    1 => Array &973 (
++                        'value' => 'full'
++                        'label' => 'Auto'
++                    )
++                )
++            )
++            5 => Array &974 (
++                'key' => 'textLayout'
++                'label' => 'Text layout'
++                'type' => 'select'
++                'default' => 'unboxed'
++                'options' => Array &975 (
++                    0 => Array &976 (
++                        'value' => 'no_text'
++                        'label' => 'No Text'
++                    )
++                    1 => Array &977 (
++                        'value' => 'boxed'
++                        'label' => 'Boxed'
++                    )
++                    2 => Array &978 (
++                        'value' => 'unboxed'
++                        'label' => 'Unboxed'
++                    )
++                )
++            )
++            6 => Array &979 (
++                'key' => 'content'
++                'label' => 'Text display'
++                'type' => 'select'
++                'default' => 'excerpt'
++                'options' => Array &980 (
++                    0 => Array &981 (
++                        'value' => 'full_content'
++                        'label' => 'Full Content'
++                    )
++                    1 => Array &982 (
++                        'value' => 'excerpt'
++                        'label' => 'Excerpt'
++                    )
++                    2 => Array &983 (
++                        'value' => 'no_text'
++                        'label' => 'No Text'
++                    )
++                )
++            )
++            7 => Array &984 (
++                'key' => 'excerptLength'
++                'label' => 'Excerpt length (words)'
++                'type' => 'number'
++                'default' => 10
++                'min' => 0
++                'max' => 500
++                'step' => 1
++            )
++            8 => Array &985 (
++                'key' => 'stripHtml'
++                'label' => 'Strip HTML from excerpt'
++                'type' => 'toggle'
++                'default' => true
++            )
++            9 => Array &986 (
++                'key' => 'titleDisplay'
++                'label' => 'Title display'
++                'type' => 'select'
++                'default' => 'all'
++                'options' => Array &987 (
++                    0 => Array &988 (
++                        'value' => 'all'
++                        'label' => 'Title and Categories'
++                    )
++                    1 => Array &989 (
++                        'value' => 'title'
++                        'label' => 'Only Title'
++                    )
++                    2 => Array &990 (
++                        'value' => 'cats'
++                        'label' => 'Only Categories'
++                    )
++                    3 => Array &991 (
++                        'value' => 'none'
++                        'label' => 'None'
++                    )
++                )
++            )
++            10 => Array &992 (
++                'key' => 'align'
++                'label' => 'Text alignment'
++                'type' => 'select'
++                'default' => 'left'
++                'options' => Array &993 (
++                    0 => Array &994 (
++                        'value' => 'left'
++                        'label' => 'Left'
++                    )
++                    1 => Array &995 (
++                        'value' => 'center'
++                        'label' => 'Center'
++                    )
++                    2 => Array &996 (
++                        'value' => 'right'
++                        'label' => 'Right'
++                    )
++                )
++            )
++            11 => Array &997 (
++                'key' => 'pagination'
++                'label' => 'Pagination type'
++                'type' => 'select'
++                'default' => 'pagination'
++                'options' => Array &998 (
++                    0 => Array &999 (
++                        'value' => 'pagination'
++                        'label' => 'Pagination'
++                    )
++                    1 => Array &1000 (
++                        'value' => 'infinite_scroll'
++                        'label' => 'Infinite Scroll'
++                    )
++                    2 => Array &1001 (
++                        'value' => 'load_more_button'
++                        'label' => 'Load More Button'
++                    )
++                    3 => Array &1002 (
++                        'value' => 'none'
++                        'label' => 'None'
++                    )
++                )
++            )
++        )
++        'styleGroups' => Array &1003 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
++    58 => Array &1004 (
++        'type' => 'stripe-button'
++        'label' => 'Stripe Button'
++        'category' => 'widgets'
++        'icon' => 'stripe-button'
++        'allowedChildren' => null
++        'explicitParentOnly' => false
++        'childWrapper' => null
++        'defaults' => Array &1005 (
++            'buttonText' => 'Buy now'
++            'product' => 'My product'
++            'amount' => '10'
++            'currency' => 'usd'
++            'quantity' => 1
++            'successUrl' => ''
++            'cancelUrl' => ''
++        )
++        'schema' => Array &1006 (
++            0 => Array &1007 (
++                'key' => 'buttonText'
++                'label' => 'Button text'
++                'type' => 'text'
++                'default' => 'Buy now'
++            )
++            1 => Array &1008 (
++                'key' => 'product'
++                'label' => 'Product name'
++                'type' => 'text'
++                'default' => 'My product'
++            )
++            2 => Array &1009 (
++                'key' => 'amount'
++                'label' => 'Price (for example 19.99)'
++                'type' => 'text'
++                'default' => '10'
++            )
++            3 => Array &1010 (
++                'key' => 'currency'
++                'label' => 'Currency'
++                'type' => 'select'
++                'default' => 'usd'
++                'options' => Array &1011 (
++                    0 => Array &1012 (
++                        'value' => 'usd'
++                        'label' => 'USD'
++                    )
++                    1 => Array &1013 (
++                        'value' => 'eur'
++                        'label' => 'EUR'
++                    )
++                    2 => Array &1014 (
++                        'value' => 'gbp'
++                        'label' => 'GBP'
++                    )
++                    3 => Array &1015 (
++                        'value' => 'thb'
++                        'label' => 'THB'
++                    )
++                    4 => Array &1016 (
++                        'value' => 'aud'
++                        'label' => 'AUD'
++                    )
++                    5 => Array &1017 (
++                        'value' => 'cad'
++                        'label' => 'CAD'
++                    )
++                    6 => Array &1018 (
++                        'value' => 'sgd'
++                        'label' => 'SGD'
++                    )
++                    7 => Array &1019 (
++                        'value' => 'jpy'
++                        'label' => 'JPY'
++                    )
++                    8 => Array &1020 (
++                        'value' => 'chf'
++                        'label' => 'CHF'
++                    )
++                    9 => Array &1021 (
++                        'value' => 'sek'
++                        'label' => 'SEK'
++                    )
++                    10 => Array &1022 (
++                        'value' => 'nzd'
++                        'label' => 'NZD'
++                    )
++                    11 => Array &1023 (
++                        'value' => 'hkd'
++                        'label' => 'HKD'
++                    )
++                    12 => Array &1024 (
++                        'value' => 'myr'
++                        'label' => 'MYR'
++                    )
++                    13 => Array &1025 (
++                        'value' => 'idr'
++                        'label' => 'IDR'
++                    )
++                    14 => Array &1026 (
++                        'value' => 'inr'
++                        'label' => 'INR'
++                    )
++                )
++            )
++            4 => Array &1027 (
++                'key' => 'quantity'
++                'label' => 'Quantity'
++                'type' => 'number'
++                'default' => 1
++                'min' => 1
++                'max' => 100
++                'step' => 1
++            )
++            5 => Array &1028 (
++                'key' => 'successUrl'
++                'label' => 'Page after payment (address)'
++                'type' => 'text'
++                'default' => ''
++            )
++            6 => Array &1029 (
++                'key' => 'cancelUrl'
++                'label' => 'Page if cancelled (address)'
++                'type' => 'text'
++                'default' => ''
++            )
++        )
++        'styleGroups' => Array &1030 (
++            0 => 'spacing'
++            1 => 'typography'
++            2 => 'color'
++            3 => 'background'
++            4 => 'border'
++            5 => 'align'
++            6 => 'size'
++            7 => 'position'
++            8 => 'transform'
++            9 => 'effects'
++            10 => 'shadow'
++            11 => 'textfx'
++        )
++    )
+ )
+
+/var/www/html/wp-content/plugins/wee-builder/tests/Admin/EditorConfigTest.php:83
+/var/www/html/wp-content/plugins/wee-builder/tests/Admin/EditorConfigTest.php:121
+
+3) ElementsRegistryTest::test_core_elements_are_registered_on_the_action
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+     35 => 'scroll-progress'
+     36 => 'custom-cursor'
+     37 => 'color-scheme-toggle'
++    38 => 'alert'
++    39 => 'audio'
++    40 => 'dropcap'
++    41 => 'person'
++    42 => 'popover'
++    43 => 'section-separator'
++    44 => 'tag-cloud'
++    45 => 'tagline-box'
++    46 => 'counter-circle'
++    47 => 'faq'
++    48 => 'flip-box'
++    49 => 'gallery'
++    50 => 'modal'
++    51 => 'carousel'
++    52 => 'chart'
++    53 => 'user-login'
++    54 => 'openstreetmap'
++    55 => 'google-map'
++    56 => 'instagram'
++    57 => 'portfolio'
++    58 => 'stripe-button'
+ )
+
+/var/www/html/wp-content/plugins/wee-builder/tests/ElementsRegistryTest.php:23
+
+4) HierarchyParityTest::test_fixture_elements_match_the_registry
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 (
+     0 => 'accordion'
+-    1 => 'announcement-bar'
+-    2 => 'badge'
+-    3 => 'before-after'
+-    4 => 'browser-frame'
+-    5 => 'button'
+-    6 => 'code-block'
+-    7 => 'color-scheme-toggle'
+-    8 => 'column'
+-    9 => 'container'
+-    10 => 'countdown'
+-    11 => 'counter'
+-    12 => 'custom-cursor'
+-    13 => 'data-table'
+-    14 => 'divider'
+-    15 => 'heading'
+-    16 => 'icon'
+-    17 => 'icon-box'
+-    18 => 'icon-list'
+-    19 => 'image'
+-    20 => 'image-box'
+-    21 => 'marquee'
+-    22 => 'nav-menu'
+-    23 => 'posts-grid'
+-    24 => 'pricing-plan'
+-    25 => 'pricing-toggle'
+-    26 => 'progress-bar'
+-    27 => 'scroll-progress'
+-    28 => 'search'
+-    29 => 'share-buttons'
+-    30 => 'site-logo'
+-    31 => 'social-icons'
+-    32 => 'spacer'
+-    33 => 'tabs'
+-    34 => 'testimonial'
+-    35 => 'text'
+-    36 => 'timeline'
+-    37 => 'video'
++    1 => 'alert'
++    2 => 'announcement-bar'
++    3 => 'audio'
++    4 => 'badge'
++    5 => 'before-after'
++    6 => 'browser-frame'
++    7 => 'button'
++    8 => 'carousel'
++    9 => 'chart'
++    10 => 'code-block'
++    11 => 'color-scheme-toggle'
++    12 => 'column'
++    13 => 'container'
++    14 => 'countdown'
++    15 => 'counter'
++    16 => 'counter-circle'
++    17 => 'custom-cursor'
++    18 => 'data-table'
++    19 => 'divider'
++    20 => 'dropcap'
++    21 => 'faq'
++    22 => 'flip-box'
++    23 => 'gallery'
++    24 => 'google-map'
++    25 => 'heading'
++    26 => 'icon'
++    27 => 'icon-box'
++    28 => 'icon-list'
++    29 => 'image'
++    30 => 'image-box'
++    31 => 'instagram'
++    32 => 'marquee'
++    33 => 'modal'
++    34 => 'nav-menu'
++    35 => 'openstreetmap'
++    36 => 'person'
++    37 => 'popover'
++    38 => 'portfolio'
++    39 => 'posts-grid'
++    40 => 'pricing-plan'
++    41 => 'pricing-toggle'
++    42 => 'progress-bar'
++    43 => 'scroll-progress'
++    44 => 'search'
++    45 => 'section-separator'
++    46 => 'share-buttons'
++    47 => 'site-logo'
++    48 => 'social-icons'
++    49 => 'spacer'
++    50 => 'stripe-button'
++    51 => 'tabs'
++    52 => 'tag-cloud'
++    53 => 'tagline-box'
++    54 => 'testimonial'
++    55 => 'text'
++    56 => 'timeline'
++    57 => 'user-login'
++    58 => 'video'
+ )
+
+/var/www/html/wp-content/plugins/wee-builder/tests/Model/HierarchyParityTest.php:34
+
+5) GlobalStylesControllerTest::test_get_returns_data_theme_and_defaults
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 (
+     0 => 'data'
+     1 => 'theme'
+-    2 => 'defaults'
+-    3 => 'hasPrevious'
+-    4 => 'hasNext'
++    2 => 'managed'
++    3 => 'managedLabels'
++    4 => 'defaults'
++    5 => 'hasPrevious'
++    6 => 'hasNext'
+ )
+
+/var/www/html/wp-content/plugins/wee-builder/tests/Rest/GlobalStylesControllerTest.php:48
+
+FAILURES!
+Tests: 421, Assertions: 4555, Failures: 5.
+✖ Command failed with exit code 1
+Command failed with exit code 1

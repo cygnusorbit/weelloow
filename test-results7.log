@@ -1,0 +1,45 @@
+== Mon Dec  7 16:29:23 +07 2026
+WordPress is already installed.
+Success: Rewrite structure set.
+Success: Rewrite rules flushed.
+Success: Updated the constant 'FS_METHOD' in the 'wp-config.php' file with the value 'direct'.
+Success: Updated the constant 'WP_DEBUG' in the 'wp-config.php' file with the raw value 'true'.
+Success: Updated the constant 'SCRIPT_DEBUG' in the 'wp-config.php' file with the raw value 'true'.
+Success: Updated the constant 'WP_ENVIRONMENT_TYPE' in the 'wp-config.php' file with the value 'local'.
+Success: Updated the constant 'WP_PHP_BINARY' in the 'wp-config.php' file with the value 'php'.
+Success: Updated the constant 'WP_TESTS_EMAIL' in the 'wp-config.php' file with the value 'admin@example.org'.
+Success: Updated the constant 'WP_TESTS_TITLE' in the 'wp-config.php' file with the value 'Test Blog'.
+Success: Updated the constant 'WP_TESTS_DOMAIN' in the 'wp-config.php' file with the value 'localhost:8860'.
+Success: Updated the constant 'WP_SITEURL' in the 'wp-config.php' file with the value 'http://localhost:8860'.
+Success: Updated the constant 'WP_HOME' in the 'wp-config.php' file with the value 'http://localhost:8860'.
+Success: Plugin already activated.
+Success: Plugin already activated.
+ Container d58cb795b5316950c703abf095b4775a-mysql-1 Running 
+ Container d58cb795b5316950c703abf095b4775a-wordpress-1 Running 
+ Container d58cb795b5316950c703abf095b4775a-mysql-1 Waiting 
+ Container d58cb795b5316950c703abf095b4775a-mysql-1 Healthy 
+ Container d58cb795b5316950c703abf095b4775a-cli-run-1e53b2155807 Creating 
+ Container d58cb795b5316950c703abf095b4775a-cli-run-1e53b2155807 Created 
+Warning: Plugin 'wee-builder' is already active.
+Warning: Plugin 'wee-builder-pro' is already active.
+[07-Dec-2026 09:30:34 UTC] PHP Fatal error:  Cannot redeclare WC() (previously declared in /var/www/html/wp-content/plugins/woocommerce/woocommerce.php:55) in /var/www/html/wp-content/plugins/woocommerce.latest-stable/woocommerce.php on line 55
+Fatal error: Cannot redeclare WC() (previously declared in /var/www/html/wp-content/plugins/woocommerce/woocommerce.php:55) in /var/www/html/wp-content/plugins/woocommerce.latest-stable/woocommerce.php on line 55
+== ps
+8860 http 000
+== CORE (wee-builder)
+npm notice run weelloow@1.0.0 npx
+npm notice run 'wp-env' run tests-cli --env-cwd=wp-content/plugins/wee-builder vendor/bin/phpunit
+ℹ Starting 'vendor/bin/phpunit' on the tests-cli container. 
+
+service "tests-cli" is not running
+✖ Command failed with exit code 1
+Command failed with exit code 1
+== PRO (wee-builder-pro)
+npm notice run weelloow@1.0.0 npx
+npm notice run 'wp-env' run tests-cli --env-cwd=wp-content/plugins/wee-builder-pro env WEE_BUILDER_CORE_FILE=../wee-builder/wee-builder.php vendor/bin/phpunit
+ℹ Starting 'env WEE_BUILDER_CORE_FILE=../wee-builder/wee-builder.php vendor/bin/phpunit' on the tests-cli container. 
+
+service "tests-cli" is not running
+✖ Command failed with exit code 1
+Command failed with exit code 1
+== finished Mon Dec  7 16:30:55 +07 2026

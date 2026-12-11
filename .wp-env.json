@@ -3,10 +3,21 @@
 	"phpVersion": "8.1",
 	"port": 8860,
 	"testsPort": 8861,
-	"plugins": [ "../wee-builder", "../wee-builder-pro" ],
-	"themes": [ "." ],
+	"plugins": [
+		"../wee-builder",
+		"../wee-builder-pro",
+		"../wee-white-label",
+		"../wee-core",
+		"https://downloads.wordpress.org/plugin/woocommerce.latest-stable.zip"
+	],
+	"themes": [
+		"."
+	],
 	"config": {
 		"WP_DEBUG": true,
 		"SCRIPT_DEBUG": true
+	},
+	"mappings": {
+		"wp-content/mu-plugins": "./.wp-env-support/mu-plugins"
 	}
 }

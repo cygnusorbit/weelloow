@@ -1,0 +1,36 @@
+1eaba09009885f6ccba269510ba2c030-cli-1 | Up 29 hours | 
+1eaba09009885f6ccba269510ba2c030-tests-cli-1 | Up 29 hours | 
+1eaba09009885f6ccba269510ba2c030-tests-wordpress-1 | Up 29 hours | 0.0.0.0:8896->80/tcp, [::]:8896->80/tcp
+1eaba09009885f6ccba269510ba2c030-wordpress-1 | Up 29 hours | 0.0.0.0:8895->80/tcp, [::]:8895->80/tcp
+wp-env-docuknow-d653d6d9-cli-1 | Up 41 hours | 
+wp-env-docuknow-d653d6d9-wordpress-1 | Up 41 hours | 0.0.0.0:8870->80/tcp, [::]:8870->80/tcp
+wp-env-keylion-8c76f13e-cli-1 | Up 3 days | 
+wp-env-keylion-8c76f13e-wordpress-1 | Up 3 days | 0.0.0.0:8890->80/tcp, [::]:8890->80/tcp
+wp-env-affigato-7d73821f-cli-1 | Up 3 days | 
+wp-env-affigato-7d73821f-tests-cli-1 | Up 3 days | 
+wp-env-affigato-7d73821f-tests-wordpress-1 | Up 3 days | 0.0.0.0:8889->80/tcp, [::]:8889->80/tcp
+wp-env-affigato-7d73821f-wordpress-1 | Up 3 days | 0.0.0.0:8888->80/tcp, [::]:8888->80/tcp
+wp-env-zappoppop-5bb7bf2a-cli-1 | Up 4 days | 
+wp-env-zappoppop-5bb7bf2a-wordpress-1 | Up 4 days | 0.0.0.0:8880->80/tcp, [::]:8880->80/tcp
+wp-env-zpp-check-9500313b-cli-1 | Exited (255) 2 weeks ago | 
+wp-env-zpp-check-9500313b-tests-cli-1 | Exited (255) 2 weeks ago | 
+wp-env-zpp-check-9500313b-tests-wordpress-1 | Exited (255) 2 weeks ago | 0.0.0.0:8891->80/tcp
+wp-env-zpp-check-9500313b-wordpress-1 | Exited (255) 2 weeks ago | 0.0.0.0:8890->80/tcp
+wp-env-wppoppop-4e9d81a7-tests-cli-1 | Exited (255) 2 weeks ago | 
+wp-env-wppoppop-4e9d81a7-cli-1 | Exited (255) 2 weeks ago | 
+wp-env-wppoppop-4e9d81a7-wordpress-1 | Exited (255) 2 weeks ago | 0.0.0.0:8888->80/tcp
+wp-env-wppoppop-4e9d81a7-tests-wordpress-1 | Exited (255) 2 weeks ago | 0.0.0.0:8889->80/tcp
+--- 1eaba09009885f6ccba269510ba2c030-cli-1
+/Users/eddielee/.wp-env/1eaba09009885f6ccba269510ba2c030/WordPress-PHPUnit/tests/phpunit -> /wordpress-phpunit
+/Users/eddielee/.wp-env/1eaba09009885f6ccba269510ba2c030/WordPress -> /var/www/html
+--- 1eaba09009885f6ccba269510ba2c030-tests-cli-1
+/Users/eddielee/.wp-env/1eaba09009885f6ccba269510ba2c030/tests-WordPress-PHPUnit/tests/phpunit -> /wordpress-phpunit
+/Users/eddielee/.wp-env/1eaba09009885f6ccba269510ba2c030/tests-WordPress -> /var/www/html
+--- 1eaba09009885f6ccba269510ba2c030-tests-wordpress-1
+/Users/eddielee/.wp-env/1eaba09009885f6ccba269510ba2c030/tests-WordPress-PHPUnit/tests/phpunit -> /wordpress-phpunit
+/Users/eddielee/.wp-env/1eaba09009885f6ccba269510ba2c030/tests-WordPress -> /var/www/html
+--- 1eaba09009885f6ccba269510ba2c030-wordpress-1
+/host_mnt/Users/eddielee/.wp-env/1eaba09009885f6ccba269510ba2c030/WordPress-PHPUnit/tests/phpunit -> /wordpress-phpunit
+/host_mnt/Users/eddielee/.wp-env/1eaba09009885f6ccba269510ba2c030/WordPress -> /var/www/html
+--- 1eaba09009885f6ccba269510ba2c030-tests-mysql-1
+--- 1eaba09009885f6ccba269510ba2c030-mysql-1

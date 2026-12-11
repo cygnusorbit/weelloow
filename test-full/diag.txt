@@ -1,0 +1,20 @@
+npm notice run weelloow@1.0.0 npx
+npm notice run 'wp-env' run tests-cli --env-cwd=wp-content/plugins/wee-builder-pro env WEE_BUILDER_CORE_FILE=../wee-builder/wee-builder.php vendor/bin/phpunit --filter TmpDiagTest
+ℹ Starting 'env WEE_BUILDER_CORE_FILE=../wee-builder/wee-builder.php vendor/bin/phpunit --filter TmpDiagTest' on the tests-cli container. 
+
+Installing...
+Running as single site... To run multisite, use -c tests/phpunit/multisite.xml
+Not running ajax tests. To execute these, use --group ajax.
+Not running ms-files tests. To execute these, use --group ms-files.
+Not running external-http tests. To execute these, use --group external-http.
+PHPUnit 9.6.39 by Sebastian Bergmann and contributors.
+
+
+DIAG ok=false err=["Invalid address:  (From): wordpress@localhost"] phpmailer=MockPHPMailer pre_wp_mail=false active=[]
+.                                                                   1 / 1 (100%)
+
+Time: 00:00.047, Memory: 44.50 MB
+
+OK (1 test, 1 assertion)
+✔ Ran `env WEE_BUILDER_CORE_FILE=../wee-builder/wee-builder.php vendor/bin/phpunit --filter TmpDiagTest` in 'tests-cli'. (in 7s 89ms)
+done

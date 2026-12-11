@@ -1,0 +1,97 @@
+PASS src/editor/canvas/canvasExtensions.test.js
+PASS src/editor/store/reducer.test.js
+PASS src/editor/store/reducer.edit.test.js
+PASS src/editor/canvas/interactions.test.js
+PASS src/editor/canvas/p4a-scripts.test.js
+PASS src/editor/support/clipboard.test.js
+PASS src/editor/ui/Canvas.test.js
+PASS src/editor/ui/fields/OverlayField.test.js
+PASS src/editor/store/reducer.bulk.test.js
+PASS src/editor/canvas/canvasScript.test.js
+PASS src/editor/canvas/p5-inline-link.test.js
+PASS src/editor/globalStyles/store.test.js
+PASS src/editor/canvas/p6-widgets.test.js
+PASS src/editor/style/layers.test.js
+PASS src/editor/canvas/p4b-scripts.test.js
+PASS src/editor/ui/fields/fields.test.js (5.208 s)
+PASS src/editor/model/dropTarget.test.js
+PASS src/editor/store/shortcuts.p3.test.js
+PASS src/editor/support/safeHref.test.js
+PASS src/editor/store/autosave.test.js
+PASS src/editor/ui/fields/p4a-fields.test.js (5.618 s)
+PASS src/editor/ui/settings/DocumentSettings.test.js
+PASS src/editor/model/placement.test.js
+PASS src/editor/style/compile.test.js
+PASS src/editor/dnd/dragSession.test.js
+PASS src/editor/ui/p3-ui.test.js (5.998 s)
+PASS src/editor/model/resizeColumns.test.js
+PASS src/editor/model/selection.test.js
+PASS src/editor/ui/settings/DynamicBinding.test.js
+PASS src/editor/support/p4b-support.test.js
+PASS src/editor/templates/store.test.js
+PASS src/editor/canvas/CanvasBridge.test.js
+PASS src/editor/ui/TopBar.test.js
+PASS src/editor/model/tree.test.js
+PASS src/editor/ui/LinkDialog.test.js
+PASS src/editor/support/p4a-support.test.js
+PASS src/editor/ui/panels.test.js
+PASS src/editor/canvas/frameScale.test.js
+PASS src/editor/dnd/autoScroll.test.js
+PASS src/editor/EditorApp.test.js
+PASS src/editor/store/saver.test.js
+PASS src/editor/style/columnCss.test.js
+PASS src/editor/ui/Navigator.test.js
+PASS src/editor/style/overlays.test.js
+PASS src/editor/style/color.test.js
+PASS src/editor/canvas/CanvasBridge.p3.test.js
+PASS src/editor/templates/model.test.js
+PASS src/editor/globalStyles/model.test.js
+PASS src/editor/ui/fields/Dropdown.test.js
+PASS src/editor/support/config.test.js
+PASS src/editor/store/shortcuts.test.js
+PASS src/editor/ui/fields/ColorField.test.js
+PASS src/editor/ui/SlideToggle.test.js
+PASS src/editor/ui/fields/SidesField.test.js
+PASS src/editor/EditorApp.p3.test.js
+PASS src/editor/ui/templates/templates.test.js (7.41 s)
+PASS src/editor/model/layoutPresets.test.js
+PASS src/editor/canvas/renderScheduler.test.js
+PASS src/editor/support/api.test.js
+PASS src/editor/test-utils/mocks-hygiene.test.js
+PASS src/editor/icons/lucide.test.js
+PASS src/editor/support/config.fixture.test.js
+PASS src/editor/dnd/pointerDrag.test.js
+PASS src/editor/ui/settings/InteractionsEditor.test.js
+PASS assets/interactions.test.js
+PASS src/editor/ui/fields/TransformSettings.test.js
+PASS src/editor/model/hierarchy.test.js
+PASS src/editor/support/cleanUrl.test.js
+PASS src/editor/style/sides.test.js
+PASS src/editor/ui/fields/ChooseMore.test.js
+PASS src/editor/style/classes.test.js
+PASS src/editor/store/history.test.js
+PASS src/editor/ui/InteractionsPanel.test.js
+PASS src/editor/support/safeHref.fixture.test.js
+PASS src/editor/support/richtext.test.js
+PASS src/editor/ui/no-checkbox.test.js
+PASS src/editor/support/p3-support.test.js
+PASS src/editor/icons/element-icons.test.js
+PASS src/editor/globalStyles/customFonts.test.js
+PASS src/editor/model/repeater.test.js
+PASS src/editor/style/origin.test.js
+PASS src/editor/ui/fields/PercentField.test.js
+PASS src/editor/ui/fields/GlobalSwatches.labels.test.js
+PASS src/editor/model/interactions.test.js
+PASS src/editor/icons/ui-icons.test.js
+PASS src/editor/EditorApp.p6.test.js
+PASS src/editor/ui/settings/ContentTab.section.test.js
+PASS src/editor/support/api.render.test.js
+PASS src/editor/support/ids.test.js
+PASS src/editor/icons/extra-element-icons.test.js
+PASS src/editor/ui/fields/StrokeField.test.js
+
+Test Suites: 91 passed, 91 total
+Tests:       1156 passed, 1156 total
+Snapshots:   0 total
+Time:        11.341 s
+Ran all test suites.

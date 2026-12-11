@@ -1,0 +1,72 @@
+== Mon Dec  7 16:26:06 +07 2026
+ Container d58cb795b5316950c703abf095b4775a-cli-run-2b743f403c2d Creating 
+ Container d58cb795b5316950c703abf095b4775a-tests-cli-run-ffec27eae8ff Created 
+ Container d58cb795b5316950c703abf095b4775a-cli-run-2b743f403c2d Created 
+WordPress is already installed.
+WordPress is already installed.
+Success: Rewrite structure set.
+[07-Dec-2026 09:26:47 UTC] PHP Fatal error:  Allowed memory size of 134217728 bytes exhausted (tried to allocate 20480 bytes) in /var/www/html/wp-includes/blocks/blocks-json.php on line 3
+Fatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 20480 bytes) in /var/www/html/wp-includes/blocks/blocks-json.php on line 3
+Error: There has been a critical error on this website.Learn more about troubleshooting WordPress. There has been a critical error on this website.
+Success: Rewrite rules flushed.
+Success: Updated the constant 'FS_METHOD' in the 'wp-config.php' file with the value 'direct'.
+Success: Updated the constant 'WP_DEBUG' in the 'wp-config.php' file with the raw value 'false'.
+Success: Updated the constant 'SCRIPT_DEBUG' in the 'wp-config.php' file with the raw value 'false'.
+Success: Updated the constant 'WP_ENVIRONMENT_TYPE' in the 'wp-config.php' file with the value 'local'.
+Success: Updated the constant 'WP_PHP_BINARY' in the 'wp-config.php' file with the value 'php'.
+Success: Updated the constant 'WP_TESTS_EMAIL' in the 'wp-config.php' file with the value 'admin@example.org'.
+Success: Updated the constant 'WP_TESTS_TITLE' in the 'wp-config.php' file with the value 'Test Blog'.
+Success: Updated the constant 'WP_TESTS_DOMAIN' in the 'wp-config.php' file with the value 'localhost:8861'.
+Success: Updated the constant 'WP_SITEURL' in the 'wp-config.php' file with the value 'http://localhost:8861'.
+Success: Updated the constant 'WP_HOME' in the 'wp-config.php' file with the value 'http://localhost:8861'.
+Warning: Plugin 'wee-builder' is already active.
+Success: Plugin already activated.
+Success: Plugin already activated.
+Warning: Plugin 'wee-builder-pro' is already active.
+Success: Plugin already activated.
+Warning: Plugin 'woocommerce.latest-stable' is already active.
+ℹ Found WordPress 7.1.5 in /Users/eddielee/.wp-env/d58cb795b5316950c703abf095b4775a/WordPress/wp-includes/version.php.
+ℹ Running the following setup commands on the development instance:
+ - set -eo pipefail
+ - [ -f /var/www/html/wp-cli.yml ] || (
+		exec > /var/www/html/wp-cli.yml
+		echo "apache_modules:"
+		echo "  - mod_rewrite"
+	)
+ - wp core install --url="http://localhost:8860" --title="weelloow" --admin_user=admin --admin_password=password --admin_email=wordpress@example.com --skip-email
+ - wp rewrite structure '/%year%/%monthnum%/%day%/%postname%/' --hard
+ - wp config set FS_METHOD "direct" --anchor="define( 'WP_DEBUG',"
+ - wp config set WP_DEBUG true --anchor="define( 'WP_DEBUG'," --raw
+ - wp config set SCRIPT_DEBUG true --anchor="define( 'WP_DEBUG'," --raw
+ - wp config set WP_ENVIRONMENT_TYPE "local" --anchor="define( 'WP_DEBUG',"
+ - wp config set WP_PHP_BINARY "php" --anchor="define( 'WP_DEBUG',"
+ - wp config set WP_TESTS_EMAIL "admin@example.org" --anchor="define( 'WP_DEBUG',"
+ - wp config set WP_TESTS_TITLE "Test Blog" --anchor="define( 'WP_DEBUG',"
+ - wp config set WP_TESTS_DOMAIN "localhost:8860" --anchor="define( 'WP_DEBUG',"
+ - wp config set WP_SITEURL "http://localhost:8860" --anchor="define( 'WP_DEBUG',"
+ - wp config set WP_HOME "http://localhost:8860" --anchor="define( 'WP_DEBUG',"
+ - wp plugin activate wee-builder
+ - wp plugin activate wee-builder-pro
+ - wp plugin activate woocommerce.latest-stable
+ Container d58cb795b5316950c703abf095b4775a-wordpress-1 Running 
+ Container d58cb795b5316950c703abf095b4775a-mysql-1 Running 
+ Container d58cb795b5316950c703abf095b4775a-mysql-1 Waiting 
+ Container d58cb795b5316950c703abf095b4775a-mysql-1 Healthy 
+ Container d58cb795b5316950c703abf095b4775a-cli-run-a93a69bacf42 Creating 
+ Container d58cb795b5316950c703abf095b4775a-cli-run-a93a69bacf42 Created 
+WordPress is already installed.
+[07-Dec-2026 09:26:57 UTC] PHP Fatal error:  Allowed memory size of 134217728 bytes exhausted (tried to allocate 20480 bytes) in /var/www/html/wp-includes/blocks/blocks-json.php on line 3
+Fatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 20480 bytes) in /var/www/html/wp-includes/blocks/blocks-json.php on line 3
+Error: There has been a critical error on this website.Learn more about troubleshooting WordPress. There has been a critical error on this website.
+✖ Error while running docker compose command.
+WordPress is already installed.
+ Container d58cb795b5316950c703abf095b4775a-wordpress-1 Running 
+ Container d58cb795b5316950c703abf095b4775a-mysql-1 Running 
+ Container d58cb795b5316950c703abf095b4775a-mysql-1 Waiting 
+ Container d58cb795b5316950c703abf095b4775a-mysql-1 Healthy 
+ Container d58cb795b5316950c703abf095b4775a-cli-run-a93a69bacf42 Creating 
+ Container d58cb795b5316950c703abf095b4775a-cli-run-a93a69bacf42 Created 
+[07-Dec-2026 09:26:57 UTC] PHP Fatal error:  Allowed memory size of 134217728 bytes exhausted (tried to allocate 20480 bytes) in /var/www/html/wp-includes/blocks/blocks-json.php on line 3
+Fatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 20480 bytes) in /var/www/html/wp-includes/blocks/blocks-json.php on line 3
+Error: There has been a critical error on this website.Learn more about troubleshooting WordPress. There has been a critical error on this website.
+== ps

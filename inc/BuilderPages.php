@@ -1,0 +1,61 @@
+<?php
+/**
+ * Builder pages: no page title and no content column, so a Wee-Builder
+ * design (for example an imported kit) fills the page as designed.
+ *
+ * Off switch for developers: add_filter( 'weelloow_builder_page_frame', '__return_false' );
+ *
+ * @package Weelloow
+ */
+
+namespace Weelloow;
+
+defined( 'ABSPATH' ) || exit;
+
+final class BuilderPages {
+
+	public static function register(): void {
+		add_filter( 'render_block', array( self::class, 'drop_title' ), 10, 2 );
+		add_filter( 'body_class', array( self::class, 'body_class' ) );
+		add_action( 'wp_head', array( self::class, 'print_css' ), 20 );
+	}
+
+	/** True on a singular page or post that is built with Wee-Builder. */
+	public static function active(): bool {
+		if ( ! is_singular() || ! apply_filters( 'weelloow_builder_page_frame', true ) ) {
+			return false;
+		}
+		$id = get_queried_object_id();
+		return $id > 0 && '' !== (string) get_post_meta( $id, '_wee_enabled', true ) && '0' !== (string) get_post_meta( $id, '_wee_enabled', true );
+	}
+
+	public static function drop_title( $html, $block ) {
+		if ( is_array( $block ) && 'core/post-title' === ( $block['blockName'] ?? '' ) && self::active() ) {
+			return '';
+		}
+		return $html;
+	}
+
+	public static function body_class( $classes ) {
+		if ( self::active() ) {
+			$classes[] = 'weelloow-builder-page';
+		}
+		return $classes;
+	}
+
+	public static function print_css(): void {
+		if ( ! self::active() ) {
+			return;
+		}
+		echo '<style id="weelloow-builder-page">'
+			. 'body.weelloow-builder-page main.wp-block-group{max-width:none;margin:0;padding:0}'
+			. 'body.weelloow-builder-page main>.entry-content,body.weelloow-builder-page .entry-content>.wee-builder{max-width:none;margin:0;padding:0}'
+			. 'body.weelloow-builder-page{padding-left:0;padding-right:0;background:var(--wee-color-bg,#fff);color:var(--wee-color-text,inherit);font-family:var(--wee-font-body,inherit)}'
+			. 'body.weelloow-builder-page :is(h1,h2,h3,h4,h5,h6){font-family:var(--wee-font-heading,inherit)}'
+			. 'body.weelloow-builder-page :is(.wee-site-logo__link,.wee-nav-menu__list a){color:inherit;text-decoration:none}'
+			. 'body.weelloow-builder-page :is(header,footer) a{text-decoration:none}'
+			. '</style>' . "\n";
+	}
+}
+
+BuilderPages::register();

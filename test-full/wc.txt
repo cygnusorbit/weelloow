@@ -1,0 +1,316 @@
+ℹ Starting 'env WEE_BUILDER_CORE_FILE=../wee-builder/wee-builder.php vendor/bin/phpunit' on the tests-cli container. 
+
+Installing...
+Running as single site... To run multisite, use -c tests/phpunit/multisite.xml
+Not running ajax tests. To execute these, use --group ajax.
+Not running ms-files tests. To execute these, use --group ms-files.
+Not running external-http tests. To execute these, use --group external-http.
+Not running html-api-html5lib-tests tests. To execute these, use --group html-api-html5lib-tests.
+Not running ms-required tests. To execute these, use --group ms-required.
+PHPUnit 9.6.39 by Sebastian Bergmann and contributors.
+
+...................F.F....F.........F...F...........F..........  63 / 227 ( 27%)
+............F...................EF.............FFF............. 126 / 227 ( 55%)
+.....F...F.F...F.......F........................FFF......FF...F 189 / 227 ( 83%)
+F........F.................E......FF.F                          227 / 227 (100%)
+
+Time: 00:17.750, Memory: 88.50 MB
+
+There were 2 errors:
+
+1) MaintenanceAuthPerfTest::test_performance_switches
+Error: Undefined constant "WeeCore\Options\Parity\GLOB_BRACE"
+
+/var/www/html/wp-content/plugins/wee-core/includes/Options/Parity/Perf.php:307
+/var/www/html/wp-content/plugins/wee-core/tests/Options/MaintenanceAuthPerfTest.php:94
+
+2) TransferTest::test_export_link_needs_the_secret
+Cannot modify header information - headers already sent by (output started at /wordpress-phpunit/includes/bootstrap.php:294)
+
+/var/www/html/wp-content/plugins/wee-core/includes/Options/Transfer.php:104
+/var/www/html/wp-content/plugins/wee-core/tests/Options/TransferTest.php:44
+
+--
+
+There were 27 failures:
+
+1) BuilderElementsDTest::test_groups_after
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+     3 => 'faq'
+     4 => 'flip-box'
+     5 => 'gallery'
+-    6 => 'icon'
++    6 => 'google-map'
+ )
+
+/var/www/html/wp-content/plugins/wee-core/tests/Options/BuilderElementsDTest.php:23
+
+2) BuilderElementsTest::test_groups_follow_avada_order
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 (
+-    0 => 'posts-grid'
+-    1 => 'button'
+-    2 => 'icon-list'
+-    3 => 'column'
+-    4 => 'container'
++    0 => 'alert'
++    1 => 'animations'
++    2 => 'audio'
++    3 => 'posts-grid'
++    4 => 'button'
+ )
+
+/var/www/html/wp-content/plugins/wee-core/tests/Options/BuilderElementsTest.php:23
+
+3) ExtensionsTest::test_defaults_survive_their_sanitizer
+extras.ex_more default changes when sanitized
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-' [...]'
++'[...]'
+
+/var/www/html/wp-content/plugins/wee-core/tests/Options/ExtensionsTest.php:36
+
+4) ExtrasTest::test_css_and_totop
+Unexpected deprecation notice for the_block_template_skip_link.
+Function the_block_template_skip_link is deprecated since version 6.4.0! Use wp_enqueue_block_template_skip_link() instead.
+Failed asserting that an array is empty.
+
+/wordpress-phpunit/includes/abstract-testcase.php:957
+/wordpress-phpunit/includes/abstract-testcase.php:997
+/var/www/html/wp-content/plugins/wee-core/vendor/yoast/phpunit-polyfills/src/TestCases/TestCasePHPUnitGte8.php:90
+
+5) FeaturesTest::test_other_blocks_are_left_alone
+Failed asserting that false is not false.
+
+/var/www/html/wp-content/plugins/wee-core/tests/Options/FeaturesTest.php:50
+
+6) FieldTypesTest::test_html_textarea_removes_scripts
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'<b>hi</b>alert(1)'
++'<b>hi</b>'
+
+/var/www/html/wp-content/plugins/wee-core/tests/Options/FieldTypesTest.php:31
+
+7) HookSweepTest::test_no_toggle_is_dead
+the same settings must give the same snapshot, otherwise this check proves nothing
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+     'hooks' => 1208
+     'ctx' => Array &1 (
+         'list' => '<p>x</p>'
+-        'extras' => '<figure class="wp-block-post-featured-image weelloow-featured weelloow-ro weelloow-ro--left weelloow-ro--circle"><span class="weelloow-ph" role="img" aria-label="Sweep post"><svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true"><path fill="currentColor" d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 13.5l2.5 3 3.5-4.5 4.5 6H5l3.5-4.5z"/></svg></span><div class="weelloow-ro__layer"><a class="weelloow-ro__cover" href="http://localhost:8861/?p=14" tabindex="-1" aria-hidden="true"></a><div class="weelloow-ro__inner"><div class="weelloow-ro__icons"><a class="weelloow-ro__icon weelloow-ro__link" href="http://localhost:8861/?p=14" aria-label="Sweep post"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a1 1 0 1 1 1.4 1.4L12 13.4a1 1 0 0 1-1.4 0zM8.5 18.4a3.5 3.5 0 0 1-2.5-6l2.1-2.1a1 1 0 1 1 1.4 1.4L7.4 13.8a1.5 1.5 0 0 0 2.1 2.1l2.1-2.1a1 1 0 1 1 1.4 1.4L11 17.4a3.5 3.5 0 0 1-2.5 1zm7.5-4.7a1 1 0 0 1-.7-1.7l2.1-2.1a1.5 1.5 0 0 0-2.1-2.1l-2.1 2.1a1 1 0 1 1-1.4-1.4L13.9 6.4a3.5 3.5 0 0 1 4.9 4.9l-2.1 2.1a1 1 0 0 1-.7.3z"/></svg></a></div><h4 class="weelloow-ro__title"><a href="http://localhost:8861/?p=14">Sweep post</a></h4><div class="weelloow-ro__cats"><a href="http://localhost:8861/?cat=1" rel="tag">Uncategorized</a></div></div></div></figure> &hellip; <a class="weelloow-more" href="http://localhost:8861/?p=15">Read More</a>'
++        'extras' => '<figure class="wp-block-post-featured-image weelloow-featured weelloow-ro weelloow-ro--left weelloow-ro--circle"><img width="1" height="1" src="http://localhost:8861/wp-content/uploads/a.jpg" class="attachment-large size-large wp-post-image" alt="" decoding="async" /><div class="weelloow-ro__layer"><a class="weelloow-ro__cover" href="http://localhost:8861/?p=14" tabindex="-1" aria-hidden="true"></a><div class="weelloow-ro__inner"><div class="weelloow-ro__icons"><a class="weelloow-ro__icon weelloow-ro__link" href="http://localhost:8861/?p=14" aria-label="Sweep post"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a1 1 0 1 1 1.4 1.4L12 13.4a1 1 0 0 1-1.4 0zM8.5 18.4a3.5 3.5 0 0 1-2.5-6l2.1-2.1a1 1 0 1 1 1.4 1.4L7.4 13.8a1.5 1.5 0 0 0 2.1 2.1l2.1-2.1a1 1 0 1 1 1.4 1.4L11 17.4a3.5 3.5 0 0 1-2.5 1zm7.5-4.7a1 1 0 0 1-.7-1.7l2.1-2.1a1.5 1.5 0 0 0-2.1-2.1l-2.1 2.1a1 1 0 1 1-1.4-1.4L13.9 6.4a3.5 3.5 0 0 1 4.9 4.9l-2.1 2.1a1 1 0 0 1-.7.3z"/></svg></a><a class="weelloow-ro__icon weelloow-ro__zoom" href="http://localhost:8861/wp-content/uploads/a.jpg" data-weelloow-zoom aria-label="View larger image"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 3a7 7 0 0 1 5.6 11.2l4.6 4.6a1 1 0 0 1-1.4 1.4l-4.6-4.6A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a1 1 0 0 1 1 1v1h1a1 1 0 1 1 0 2h-1v1a1 1 0 1 1-2 0v-1H8a1 1 0 1 1 0-2h1V8a1 1 0 0 1 1-1z"/></svg></a></div><h4 class="weelloow-ro__title"><a href="http://localhost:8861/?p=14">Sweep post</a></h4><div class="weelloow-ro__cats"><a href="http://localhost:8861/?cat=1" rel="tag">Uncategorized</a></div></div></div></figure> &hellip; <a class="weelloow-more" href="http://localhost:8861/?p=15">Read More</a>'
+         'home' => '<div class="weelloow-topbar"><div class="weelloow-topbar__inner"></div></div><header class="wp-block-template-part"></header><ul class="weelloow-social weelloow-social--hdr is-boxed weelloow-social--tip-bottom"><li><a class="weelloow-social__link weelloow-social__link--facebook" href="https://facebook.test/weelloow" aria-label="Facebook" style="--ws-brand:#3b5998" target="_blank" rel="noopener noreferrer nofollow">f</a></li></ul><footer class="wp-block-template-part"></footer><div class="weelloow-copyright">© 2026 Test Blog</div><ul class="weelloow-social weelloow-social--ftr is-boxed weelloow-social--tip-top"><li><a class="weelloow-social__link weelloow-social__link--facebook" href="https://facebook.test/weelloow" aria-label="Facebook" style="--ws-brand:#3b5998" target="_blank" rel="noopener noreferrer nofollow">f</a></li></ul><p class="weelloow-privacy-link"><a href="http://localhost:8861/?page_id=20">Privacy policy</a></p><title>Test Blog</title>\n
+ <meta name='robots' content='max-image-preview:large' />\n
+ <link rel='dns-prefetch' href='//localhost' />\n
+@@ @@
+             0 => 'post'
+             1 => 'page'
+         )
+-        'search_r' => '<figure class="wp-block-post-featured-image weelloow-featured weelloow-ro weelloow-ro--left weelloow-ro--circle"><span class="weelloow-ph" role="img" aria-label="Sweep post"><svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true"><path fill="currentColor" d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 13.5l2.5 3 3.5-4.5 4.5 6H5l3.5-4.5z"/></svg></span><div class="weelloow-ro__layer"><a class="weelloow-ro__cover" href="http://localhost:8861/?p=14" tabindex="-1" aria-hidden="true"></a><div class="weelloow-ro__inner"><div class="weelloow-ro__icons"><a class="weelloow-ro__icon weelloow-ro__link" href="http://localhost:8861/?p=14" aria-label="Sweep post"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a1 1 0 1 1 1.4 1.4L12 13.4a1 1 0 0 1-1.4 0zM8.5 18.4a3.5 3.5 0 0 1-2.5-6l2.1-2.1a1 1 0 1 1 1.4 1.4L7.4 13.8a1.5 1.5 0 0 0 2.1 2.1l2.1-2.1a1 1 0 1 1 1.4 1.4L11 17.4a3.5 3.5 0 0 1-2.5 1zm7.5-4.7a1 1 0 0 1-.7-1.7l2.1-2.1a1.5 1.5 0 0 0-2.1-2.1l-2.1 2.1a1 1 0 1 1-1.4-1.4L13.9 6.4a3.5 3.5 0 0 1 4.9 4.9l-2.1 2.1a1 1 0 0 1-.7.3z"/></svg></a></div><h4 class="weelloow-ro__title"><a href="http://localhost:8861/?p=14">Sweep post</a></h4><div class="weelloow-ro__cats"><a href="http://localhost:8861/?cat=1" rel="tag">Uncategorized</a></div></div></div></figure><h2>t</h2><div class="weelloow-meta"><span class="wp-block-post-author-name weelloow-meta__author">By <a href="http://localhost:8861/?author=5">Sweep Author</a></span><span class="weelloow-meta__sep" aria-hidden="true">|</span><span class="wp-block-post-date weelloow-meta__date"><time datetime="2026-12-11T15:11:40+00:00">December 11, 2026</time></span><span class="weelloow-meta__sep" aria-hidden="true">|</span><span class="wp-block-post-terms taxonomy-category weelloow-meta__cats"><a href="http://localhost:8861/?cat=1" rel="category">Uncategorized</a></span></div><p>x</p><p class="weelloow-more-link"><a class="weelloow-more" href="http://localhost:8861/?p=14">Read More</a></p>'
++        'search_r' => '<figure class="wp-block-post-featured-image weelloow-featured weelloow-ro weelloow-ro--left weelloow-ro--circle"><img width="1" height="1" src="http://localhost:8861/wp-content/uploads/a.jpg" class="attachment-large size-large wp-post-image" alt="" decoding="async" /><div class="weelloow-ro__layer"><a class="weelloow-ro__cover" href="http://localhost:8861/?p=14" tabindex="-1" aria-hidden="true"></a><div class="weelloow-ro__inner"><div class="weelloow-ro__icons"><a class="weelloow-ro__icon weelloow-ro__link" href="http://localhost:8861/?p=14" aria-label="Sweep post"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a1 1 0 1 1 1.4 1.4L12 13.4a1 1 0 0 1-1.4 0zM8.5 18.4a3.5 3.5 0 0 1-2.5-6l2.1-2.1a1 1 0 1 1 1.4 1.4L7.4 13.8a1.5 1.5 0 0 0 2.1 2.1l2.1-2.1a1 1 0 1 1 1.4 1.4L11 17.4a3.5 3.5 0 0 1-2.5 1zm7.5-4.7a1 1 0 0 1-.7-1.7l2.1-2.1a1.5 1.5 0 0 0-2.1-2.1l-2.1 2.1a1 1 0 1 1-1.4-1.4L13.9 6.4a3.5 3.5 0 0 1 4.9 4.9l-2.1 2.1a1 1 0 0 1-.7.3z"/></svg></a><a class="weelloow-ro__icon weelloow-ro__zoom" href="http://localhost:8861/wp-content/uploads/a.jpg" data-weelloow-zoom aria-label="View larger image"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 3a7 7 0 0 1 5.6 11.2l4.6 4.6a1 1 0 0 1-1.4 1.4l-4.6-4.6A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a1 1 0 0 1 1 1v1h1a1 1 0 1 1 0 2h-1v1a1 1 0 1 1-2 0v-1H8a1 1 0 1 1 0-2h1V8a1 1 0 0 1 1-1z"/></svg></a></div><h4 class="weelloow-ro__title"><a href="http://localhost:8861/?p=14">Sweep post</a></h4><div class="weelloow-ro__cats"><a href="http://localhost:8861/?cat=1" rel="tag">Uncategorized</a></div></div></div></figure><h2>t</h2><div class="weelloow-meta"><span class="wp-block-post-author-name weelloow-meta__author">By <a href="http://localhost:8861/?author=5">Sweep Author</a></span><span class="weelloow-meta__sep" aria-hidden="true">|</span><span class="wp-block-post-date weelloow-meta__date"><time datetime="2026-12-11T15:11:40+00:00">December 11, 2026</time></span><span class="weelloow-meta__sep" aria-hidden="true">|</span><span class="wp-block-post-terms taxonomy-category weelloow-meta__cats"><a href="http://localhost:8861/?cat=1" rel="category">Uncategorized</a></span></div><p>x</p><p class="weelloow-more-link"><a class="weelloow-more" href="http://localhost:8861/?p=14">Read More</a></p>'
+         'pf_list' => '<p>x</p>'
+         'portfolio' => '<p>Project body.</p>\n
+ <nav class="weelloow-postnav" aria-label="Project navigation"><a rel="prev" href="http://localhost:8861/?weelloow_portfolio=first-project">&larr; First project</a><a rel="next" href="http://localhost:8861/?weelloow_portfolio=last-project">Last project &rarr;</a></nav>'
+
+/var/www/html/wp-content/plugins/wee-core/tests/Options/HookSweepTest.php:342
+
+8) OutputTest::test_widths_and_colours_reach_the_css_variables
+Failed asserting that ':root{--weelloow-site-width:1100px;--wp--style--global--wide-size:1100px;--wp--style--global--content-size:680px;--weelloow-side-padding:24px}body{padding-left:var(--weelloow-side-padding);padding-right:var(--weelloow-side-padding)}.wp-site-blocks>main{padding-top:0px;padding-bottom:0px}@media (max-width:1024px){body{padding-left:24px;padding-right:24px}}@media (max-width:767px){body{padding-left:16px;padding-right:16px}}@media (min-width:782px){.wp-block-columns:not(.is-not-stacked-on-mobile){flex-wrap:nowrap}.wp-block-columns:not(.is-not-stacked-on-mobile)>.wp-block-column{flex-basis:0;flex-grow:1}}@media (max-width:781px){.wp-block-columns:not(.is-not-stacked-on-mobile){flex-wrap:wrap}.wp-block-columns:not(.is-not-stacked-on-mobile)>.wp-block-column{flex-basis:100%!important}}@media(max-width:640px){.weelloow-hide-small{display:none!important}}@media(min-width:641px) and (max-width:1024px){.weelloow-hide-medium{display:none!important}}@media(min-width:1025px){.weelloow-hide-large{display:none!important}}img,video,iframe{max-width:100%;height:auto}@media(min-width:1025px){.weelloow-hide-desktop{display:none!important}}@media(max-width:640px){.weelloow-hide-mobile{display:none!important}}:root{--wp--preset--color--primary:#ff6600;--wp--preset--color--secondary:#0f172a;--wp--preset--color--foreground:#1e293b;--wp--preset--color--background:#ffffff;--weelloow-color-primary:#ff6600;--weelloow-color-secondary:#0f172a;--weelloow-color-accent:#e65054;--weelloow-color-text:#1e293b;--weelloow-color-background:#ffffff}header.wp-block-template-part .is-layout-flex{justify-content:space-between;align-items:center}header.wp-block-template-part{background-repeat:no-repeat;padding-top:16px;padding-bottom:16px}.weelloow-hdr-tagline{font-size:16px}header.wp-block-template-part.is-shrunk .wp-block-navigation{gap:35px}header.wp-block-template-part.is-shrunk .wp-block-navigation a{font-size:14px}.wp-block-navigation .wp-block-navigation__submenu-container{transition:opacity .25s ease,visibility .25s ease}body.weelloow-menu-flyout .wp-block-navigation__responsive-container.is-menu-open{width:360px;box-shadow:-8px 0 32px rgba(0,0,0,.18)}.weelloow-topbar{background:#111827;color:#ffffff;font-size:13px;padding-block:6px}@media(max-width:640px){.weelloow-topbar{display:none}}.weelloow-logo{display:inline-block}.weelloow-logo img{display:block;width:180px;max-width:100%;height:auto}:root{--weelloow-bc-sep:"/"}@media(max-width:640px){.weelloow-breadcrumbs,.weelloow-crumbbar{display:none}}.weelloow-sliding__inner{padding-top:24px;padding-right:24px;padding-bottom:24px;padding-left:24px;text-align:left}.weelloow-sliding__toggle{margin-left:auto;margin-right:0}footer.wp-block-template-part{text-align:left}.weelloow-copyright{text-align:left;padding:0 0 16px}footer.wp-block-template-part{background-repeat:no-repeat;background-position:center center;padding-top:32px;padding-bottom:32px}@media(max-width:640px){footer.wp-block-template-part .wp-block-columns{grid-template-columns:1fr}}.wp-site-blocks>main{background-repeat:no-repeat}@media(max-width:640px){body{background-attachment:scroll}}body{font-size:16px;line-height:1.6}h1,h2,h3,h4,h5,h6{line-height:1.2}h1{font-size:2em}h2{font-size:1.5em}h3{font-size:1.17em}h4{font-size:1em}h5{font-size:0.83em}h6{font-size:0.67em}.wp-element-button,.wp-block-button__link,.wee-button{text-decoration:none!important}a:where(:not(.wp-element-button)){text-decoration-line:underline;text-decoration-style:solid}a:where(:not(.wp-element-button)):hover{text-decoration-line:underline;text-decoration-style:solid}body.blog .wp-block-post-template{list-style:none;padding-left:0}body.blog .wp-block-post-template>li+li{margin-top:50px}body.archive:not(.post-type-archive-weelloow_portfolio):not(.tax-weelloow_portfolio_cat) .wp-block-post-template{list-style:none;padding-left:0}body.archive:not(.post-type-archive-weelloow_portfolio):not(.tax-weelloow_portfolio_cat) .wp-block-post-template>li+li{margin-top:50px}body.post-type-archive-weelloow_portfolio .wp-block-post-template,body.tax-weelloow_portfolio_cat .wp-block-post-template{list-style:none;padding-left:0}body.post-type-archive-weelloow_portfolio .wp-block-post-template,body.tax-weelloow_portfolio_cat .wp-block-post-template{display:-ms-grid!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;-webkit-box-align:start;-ms-flex-align:start;align-items:start}body.post-type-archive-weelloow_portfolio .wp-block-post-template>li,body.tax-weelloow_portfolio_cat .wp-block-post-template>li{margin:0!important}@media(max-width:781px){body.post-type-archive-weelloow_portfolio .wp-block-post-template,body.tax-weelloow_portfolio_cat .wp-block-post-template{grid-template-columns:1fr}}body.post-type-archive-weelloow_portfolio .wp-block-post-template>li,body.tax-weelloow_portfolio_cat .wp-block-post-template>li{text-align:left}body.post-type-archive-weelloow_portfolio .wp-block-post-featured-image img,body.tax-weelloow_portfolio_cat .wp-block-post-featured-image img{aspect-ratio:auto!important;height:auto}body.single-weelloow_portfolio .wp-block-comments,body.single-weelloow_portfolio .wp-block-post-comments-form{display:none}.weelloow-social--hdr{--ws-font:16px;--ws-radius:4px;--ws-pad:8px}.weelloow-social--ftr{--ws-font:16px;--ws-radius:4px;--ws-pad:8px}.weelloow-social--share{--ws-font:16px;--ws-radius:4px;--ws-pad:8px}:root{--weelloow-slider-height:420px;--weelloow-slider-speed:500ms;--weelloow-slider-radius:0px}.weelloow-slider--no-video-dots:has(.weelloow-slider__slide.is-active.is-video) .weelloow-slider__dots{display:none}.weelloow-slider--elastic{width:100%;max-width:100%;margin-left:auto;margin-right:auto}.weelloow-slider--elastic .weelloow-slider__slide img,.weelloow-slider--elastic .weelloow-slider__slide video{height:400px;width:100%;-o-object-fit:cover;object-fit:cover}.weelloow-slider--elastic{--el-thumb:150px}.weelloow-lb.lb3{--lb-op:0.85;--lb-blur:0px;--lb-open:200ms;--lb-icon:18px;--lb-icon-n:18;--lb-gap:6px;--lb-bradius:50px;--lb-arrow:28px;--lb-arrow-n:28;--lb-aradius:50px;--lb-thumb:64px;--lb-thumb-n:64;--lb-tradius:6px;--lb-vw:1280px;--lb-vh:720px;--lb-vratio:1280/720;}.lb3 .weelloow-lb__title{font-weight:600;font-size:15px}.lb3 .weelloow-lb__desc{font-size:14px}.weelloow-rc-badge .grecaptcha-badge{position:static!important;box-shadow:0 0 4px rgba(0,0,0,.2)!important;margin:8px 0}.weelloow-map iframe{display:block;width:100%;border:0 solid transparent;filter:grayscale(var(--wm-gray,0)) saturate(var(--wm-sat,1)) sepia(var(--wm-sepia,0)) contrast(var(--wm-contrast,1)) brightness(var(--wm-bright,1)) invert(var(--wm-invert,0))}.weelloow-map__link{margin:6px 0 0;font-size:.85em}.weelloow-map{width:100%;max-width:100%}.weelloow-map iframe,.weelloow-gmap{display:block;width:100%;height:415px}.weelloow-gmap{border:0 solid transparent}.weelloow-gmap__info{max-width:240px;font-size:13px;line-height:1.5}.weelloow-gmap__info--custom{padding:8px 12px;border-radius:4px}body.search .wp-block-post-template{list-style:none;padding-left:0}body.search .wp-block-post-template>li+li{margin-top:50px}.weelloow-live{max-height:250px}.weelloow-cookie--v2 .weelloow-cookie__settings{max-width:50%}.weelloow-cookie--v2 .weelloow-cc--columns .weelloow-cc__body{gap:30px}.weelloow-cookie--v2 .weelloow-cc__desc{font-size:0.85em}.weelloow-cookie--v2 .weelloow-cc__item.is-necessary{opacity:0.7}.weelloow-cookie--v2 .weelloow-cc--tabs .weelloow-cc__tab,.weelloow-cookie--v2 .weelloow-cc--tabs .weelloow-cc__body{border-width:1px}.weelloow-cookie--v2 .weelloow-cc--tabs .weelloow-cc__body{padding:20px 20px 20px 20px}.weelloow-cookie--v2{padding:15px 30px 15px 30px}.weelloow-cc__title{font-size:13px}.wp-block-query-pagination a,.wp-block-query-pagination .page-numbers{border-style:solid;border-width:1px}.avatar{border-radius:50%}.weelloow-rel{--rel-cols:4;--rel-gap:48px}.weelloow-ro{--ro-bg:linear-gradient(to bottom,rgba(0,0,0,.35),rgba(0,0,0,.6));--ro-el:#ffffff;--ro-icon:#333333;--ro-size:15px;--ro-ms:250ms;--ro-op:1}.wp-block-query-pagination a,.wp-block-query-pagination .page-numbers{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:30px;height:30px;padding:0 4px}.wp-block-query-pagination a,.wp-block-query-pagination .page-numbers{border-radius:0px}body.blog .wp-block-post-template>li .weelloow-meta,body.archive .wp-block-post-template>li .weelloow-meta,body.search .wp-block-post-template>li .weelloow-meta,body.post-type-archive-weelloow_portfolio .wp-block-post-template>li .weelloow-meta,body.tax-weelloow_portfolio_cat .wp-block-post-template>li .weelloow-meta{margin-top:16px;padding-top:12px;border-top:3px double rgba(128,128,128,.35)}.weelloow-totop{--tt-bottom:75px;--tt-side:30px;--tt-radius:6px;--tt-bg:#333333;--tt-bg-h:#333333;--tt-fg:#ffffff;--tt-fg-h:#ffffff}@media(max-width:800px){.weelloow-totop{display:none!important}}@media(max-width:800px){.weelloow-totop__text{display:none}}.wp-block-query-pagination{font-size:13px}button,[role=button],.wp-element-button{cursor:pointer}.weelloow-top{width:44px}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}.wp-site-blocks select:not([multiple]){-webkit-appearance:none;-moz-appearance:none;appearance:none;padding-right:2.2em;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath fill=%27%23777%27 d=%27M7 10l5 5 5-5z%27/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .5em center;background-size:1.2em}:focus:not(:focus-visible){outline:none}@media(min-width:1025px){.wee-hidden-desktop{display:none!important}}@media(min-width:768px) and (max-width:1024px){.wee-hidden-tablet{display:none!important}}@media(max-width:767px){.wee-hidden-mobile{display:none!important}}:where(.wee-icon){transition:color .3s,background-color .3s,border-color .3s}:root{--wee-alert-border-size:1px;--wee-audio-border-size:0px;--wee-person-border-size:0px;--wee-sep-border-size:1px;--wee-alert-align:center;--wee-audio-scheme:light;}:root{--wee-flip-radius:6px;--wee-flip-border-size:1px;--wee-flip-speed:0.8s;--wee-gal-border-size:0px;}:where(.wee-faq) .wee-faq__icon{box-sizing:content-box;padding:.35em;border-radius:3px;background-color:#333;color:#fff}:where(.wee-faq) .wee-faq__icon::before,:where(.wee-faq) .wee-faq__icon::after{left:.35em;width:calc(100% - .7em)}:where(.wee-countdown){background-repeat:no-repeat;background-position:center center}' contains ":hover{color:#112233}".
+
+/var/www/html/wp-content/plugins/wee-core/tests/Options/OutputTest.php:33
+
+9) ParityATest::test_side_header_writes_css_and_body_class
+Failed asserting that ':root{--weelloow-site-width:1200px;--wp--style--global--wide-size:1200px;--wp--style--global--content-size:720px;--weelloow-side-padding:24px}body{padding-left:var(--weelloow-side-padding);padding-right:var(--weelloow-side-padding)}.wp-site-blocks>main{padding-top:0px;padding-bottom:0px}@media (max-width:1024px){body{padding-left:24px;padding-right:24px}}@media (max-width:767px){body{padding-left:16px;padding-right:16px}}@media (min-width:782px){.wp-block-columns:not(.is-not-stacked-on-mobile){flex-wrap:nowrap}.wp-block-columns:not(.is-not-stacked-on-mobile)>.wp-block-column{flex-basis:0;flex-grow:1}}@media (max-width:781px){.wp-block-columns:not(.is-not-stacked-on-mobile){flex-wrap:wrap}.wp-block-columns:not(.is-not-stacked-on-mobile)>.wp-block-column{flex-basis:100%!important}}@media(max-width:640px){.weelloow-hide-small{display:none!important}}@media(min-width:641px) and (max-width:1024px){.weelloow-hide-medium{display:none!important}}@media(min-width:1025px){.weelloow-hide-large{display:none!important}}img,video,iframe{max-width:100%;height:auto}@media(min-width:1025px){.weelloow-hide-desktop{display:none!important}}@media(max-width:640px){.weelloow-hide-mobile{display:none!important}}:root{--wp--preset--color--primary:#2b59ff;--wp--preset--color--secondary:#0f172a;--wp--preset--color--foreground:#1e293b;--wp--preset--color--background:#ffffff;--weelloow-color-primary:#2b59ff;--weelloow-color-secondary:#0f172a;--weelloow-color-accent:#e65054;--weelloow-color-text:#1e293b;--weelloow-color-background:#ffffff}header.wp-block-template-part .is-layout-flex{justify-content:space-between;align-items:center}:root{--weelloow-side-header:280px}@media(min-width:783px){header.wp-block-template-part{position:fixed;top:0;bottom:0;left:0;width:var(--weelloow-side-header);overflow-y:auto;z-index:99}.wp-site-blocks{padding-left:var(--weelloow-side-header)}header.wp-block-template-part .is-layout-flex{flex-direction:column;align-items:flex-start}}header.wp-block-template-part{background-repeat:no-repeat;padding-top:16px;padding-bottom:16px}.weelloow-hdr-tagline{font-size:16px}header.wp-block-template-part.is-shrunk .wp-block-navigation{gap:35px}header.wp-block-template-part.is-shrunk .wp-block-navigation a{font-size:14px}.wp-block-navigation .wp-block-navigation__submenu-container{transition:opacity .25s ease,visibility .25s ease}body.weelloow-menu-flyout .wp-block-navigation__responsive-container.is-menu-open{width:360px;box-shadow:-8px 0 32px rgba(0,0,0,.18)}.weelloow-topbar{background:#111827;color:#ffffff;font-size:13px;padding-block:6px}@media(max-width:640px){.weelloow-topbar{display:none}}.weelloow-logo{display:inline-block}.weelloow-logo img{display:block;width:180px;max-width:100%;height:auto}:root{--weelloow-bc-sep:"/"}@media(max-width:640px){.weelloow-breadcrumbs,.weelloow-crumbbar{display:none}}.weelloow-sliding__inner{padding-top:24px;padding-right:24px;padding-bottom:24px;padding-left:24px;text-align:left}.weelloow-sliding__toggle{margin-left:auto;margin-right:0}footer.wp-block-template-part{text-align:left}.weelloow-copyright{text-align:left;padding:0 0 16px}footer.wp-block-template-part{background-repeat:no-repeat;background-position:center center;padding-top:32px;padding-bottom:32px}@media(max-width:640px){footer.wp-block-template-part .wp-block-columns{grid-template-columns:1fr}}.wp-site-blocks>main{background-repeat:no-repeat}@media(max-width:640px){body{background-attachment:scroll}}body{font-size:16px;line-height:1.6}h1,h2,h3,h4,h5,h6{line-height:1.2}h1{font-size:2em}h2{font-size:1.5em}h3{font-size:1.17em}h4{font-size:1em}h5{font-size:0.83em}h6{font-size:0.67em}.wp-element-button,.wp-block-button__link,.wee-button{text-decoration:none!important}a:where(:not(.wp-element-button)){text-decoration-line:underline;text-decoration-style:solid}a:where(:not(.wp-element-button)):hover{text-decoration-line:underline;text-decoration-style:solid}body.blog .wp-block-post-template{list-style:none;padding-left:0}body.blog .wp-block-post-template>li+li{margin-top:50px}body.archive:not(.post-type-archive-weelloow_portfolio):not(.tax-weelloow_portfolio_cat) .wp-block-post-template{list-style:none;padding-left:0}body.archive:not(.post-type-archive-weelloow_portfolio):not(.tax-weelloow_portfolio_cat) .wp-block-post-template>li+li{margin-top:50px}body.post-type-archive-weelloow_portfolio .wp-block-post-template,body.tax-weelloow_portfolio_cat .wp-block-post-template{list-style:none;padding-left:0}body.post-type-archive-weelloow_portfolio .wp-block-post-template,body.tax-weelloow_portfolio_cat .wp-block-post-template{display:-ms-grid!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;-webkit-box-align:start;-ms-flex-align:start;align-items:start}body.post-type-archive-weelloow_portfolio .wp-block-post-template>li,body.tax-weelloow_portfolio_cat .wp-block-post-template>li{margin:0!important}@media(max-width:781px){body.post-type-archive-weelloow_portfolio .wp-block-post-template,body.tax-weelloow_portfolio_cat .wp-block-post-template{grid-template-columns:1fr}}body.post-type-archive-weelloow_portfolio .wp-block-post-template>li,body.tax-weelloow_portfolio_cat .wp-block-post-template>li{text-align:left}body.post-type-archive-weelloow_portfolio .wp-block-post-featured-image img,body.tax-weelloow_portfolio_cat .wp-block-post-featured-image img{aspect-ratio:auto!important;height:auto}body.single-weelloow_portfolio .wp-block-comments,body.single-weelloow_portfolio .wp-block-post-comments-form{display:none}.weelloow-social--hdr{--ws-font:16px;--ws-radius:4px;--ws-pad:8px}.weelloow-social--ftr{--ws-font:16px;--ws-radius:4px;--ws-pad:8px}.weelloow-social--share{--ws-font:16px;--ws-radius:4px;--ws-pad:8px}:root{--weelloow-slider-height:420px;--weelloow-slider-speed:500ms;--weelloow-slider-radius:0px}.weelloow-slider--no-video-dots:has(.weelloow-slider__slide.is-active.is-video) .weelloow-slider__dots{display:none}.weelloow-slider--elastic{width:100%;max-width:100%;margin-left:auto;margin-right:auto}.weelloow-slider--elastic .weelloow-slider__slide img,.weelloow-slider--elastic .weelloow-slider__slide video{height:400px;width:100%;-o-object-fit:cover;object-fit:cover}.weelloow-slider--elastic{--el-thumb:150px}.weelloow-lb.lb3{--lb-op:0.85;--lb-blur:0px;--lb-open:200ms;--lb-icon:18px;--lb-icon-n:18;--lb-gap:6px;--lb-bradius:50px;--lb-arrow:28px;--lb-arrow-n:28;--lb-aradius:50px;--lb-thumb:64px;--lb-thumb-n:64;--lb-tradius:6px;--lb-vw:1280px;--lb-vh:720px;--lb-vratio:1280/720;}.lb3 .weelloow-lb__title{font-weight:600;font-size:15px}.lb3 .weelloow-lb__desc{font-size:14px}.weelloow-rc-badge .grecaptcha-badge{position:static!important;box-shadow:0 0 4px rgba(0,0,0,.2)!important;margin:8px 0}.weelloow-map iframe{display:block;width:100%;border:0 solid transparent;filter:grayscale(var(--wm-gray,0)) saturate(var(--wm-sat,1)) sepia(var(--wm-sepia,0)) contrast(var(--wm-contrast,1)) brightness(var(--wm-bright,1)) invert(var(--wm-invert,0))}.weelloow-map__link{margin:6px 0 0;font-size:.85em}.weelloow-map{width:100%;max-width:100%}.weelloow-map iframe,.weelloow-gmap{display:block;width:100%;height:415px}.weelloow-gmap{border:0 solid transparent}.weelloow-gmap__info{max-width:240px;font-size:13px;line-height:1.5}.weelloow-gmap__info--custom{padding:8px 12px;border-radius:4px}body.search .wp-block-post-template{list-style:none;padding-left:0}body.search .wp-block-post-template>li+li{margin-top:50px}.weelloow-live{max-height:250px}.weelloow-cookie--v2 .weelloow-cookie__settings{max-width:50%}.weelloow-cookie--v2 .weelloow-cc--columns .weelloow-cc__body{gap:30px}.weelloow-cookie--v2 .weelloow-cc__desc{font-size:0.85em}.weelloow-cookie--v2 .weelloow-cc__item.is-necessary{opacity:0.7}.weelloow-cookie--v2 .weelloow-cc--tabs .weelloow-cc__tab,.weelloow-cookie--v2 .weelloow-cc--tabs .weelloow-cc__body{border-width:1px}.weelloow-cookie--v2 .weelloow-cc--tabs .weelloow-cc__body{padding:20px 20px 20px 20px}.weelloow-cookie--v2{padding:15px 30px 15px 30px}.weelloow-cc__title{font-size:13px}.wp-block-query-pagination a,.wp-block-query-pagination .page-numbers{border-style:solid;border-width:1px}.avatar{border-radius:50%}.weelloow-rel{--rel-cols:4;--rel-gap:48px}.weelloow-ro{--ro-bg:linear-gradient(to bottom,rgba(0,0,0,.35),rgba(0,0,0,.6));--ro-el:#ffffff;--ro-icon:#333333;--ro-size:15px;--ro-ms:250ms;--ro-op:1}.wp-block-query-pagination a,.wp-block-query-pagination .page-numbers{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:30px;height:30px;padding:0 4px}.wp-block-query-pagination a,.wp-block-query-pagination .page-numbers{border-radius:0px}body.blog .wp-block-post-template>li .weelloow-meta,body.archive .wp-block-post-template>li .weelloow-meta,body.search .wp-block-post-template>li .weelloow-meta,body.post-type-archive-weelloow_portfolio .wp-block-post-template>li .weelloow-meta,body.tax-weelloow_portfolio_cat .wp-block-post-template>li .weelloow-meta{margin-top:16px;padding-top:12px;border-top:3px double rgba(128,128,128,.35)}.weelloow-totop{--tt-bottom:75px;--tt-side:30px;--tt-radius:6px;--tt-bg:#333333;--tt-bg-h:#333333;--tt-fg:#ffffff;--tt-fg-h:#ffffff}@media(max-width:800px){.weelloow-totop{display:none!important}}@media(max-width:800px){.weelloow-totop__text{display:none}}.wp-block-query-pagination{font-size:13px}button,[role=button],.wp-element-button{cursor:pointer}.weelloow-top{width:44px}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}.wp-site-blocks select:not([multiple]){-webkit-appearance:none;-moz-appearance:none;appearance:none;padding-right:2.2em;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath fill=%27%23777%27 d=%27M7 10l5 5 5-5z%27/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .5em center;background-size:1.2em}:focus:not(:focus-visible){outline:none}@media(min-width:1025px){.wee-hidden-desktop{display:none!important}}@media(min-width:768px) and (max-width:1024px){.wee-hidden-tablet{display:none!important}}@media(max-width:767px){.wee-hidden-mobile{display:none!important}}:where(.wee-icon){transition:color .3s,background-color .3s,border-color .3s}:root{--wee-alert-border-size:1px;--wee-audio-border-size:0px;--wee-person-border-size:0px;--wee-sep-border-size:1px;--wee-alert-align:center;--wee-audio-scheme:light;}:root{--wee-flip-radius:6px;--wee-flip-border-size:1px;--wee-flip-speed:0.8s;--wee-gal-border-size:0px;}:where(.wee-faq) .wee-faq__icon{box-sizing:content-box;padding:.35em;border-radius:3px;background-color:#333;color:#fff}:where(.wee-faq) .wee-faq__icon::before,:where(.wee-faq) .wee-faq__icon::after{left:.35em;width:calc(100% - .7em)}:where(.wee-countdown){background-repeat:no-repeat;background-position:center center}' contains "--weelloow-side-header:300px".
+
+/var/www/html/wp-content/plugins/wee-core/tests/Options/ParityATest.php:75
+
+10) ParityATest::test_header_slots_render_contact_tagline_banner
+Failed asserting that '<header class="wp-block-template-part"><div class="weelloow-hdr-slots weelloow-hdr-slots--bar"><div class="weelloow-hdr-slot weelloow-hdr-slot--left"><a class="weelloow-hdr-phone" href="tel:+15550100">+1 555 0100</a><a class="weelloow-hdr-email" href="mailto:&#104;&#105;&#064;&#101;&#120;ampl&#101;.&#099;om">&#104;&#105;&#064;e&#120;am&#112;&#108;&#101;&#046;c&#111;m</a></div></div><div class="weelloow-hdr-slots weelloow-hdr-slots--below"><div class="weelloow-hdr-slot weelloow-hdr-slot--below"><div class="weelloow-hdr-banner"><b>Sale</b></div></div></div></header>' contains "Built to last".
+
+/var/www/html/wp-content/plugins/wee-core/tests/Options/ParityATest.php:89
+
+11) ParityATest::test_empty_slots_add_nothing
+Failed asserting that '<header class="wp-block-template-part"><div class="weelloow-hdr-slots weelloow-hdr-slots--below"><div class="weelloow-hdr-slot weelloow-hdr-slot--below"><form role="search" method="get" class="weelloow-search-form" action="http://localhost:8861/"><label class="screen-reader-text" for="weelloow-s-1">Search</label><input type="search" id="weelloow-s-1" name="s" placeholder="Search"><button type="submit">Search</button></form></div></div></header>' does not contain "weelloow-hdr-slot".
+
+/var/www/html/wp-content/plugins/wee-core/tests/Options/ParityATest.php:98
+
+12) ParityCTest::test_phase_c_fields_load
+lightbox.thumbs missing
+Failed asserting that an array has the key 'thumbs'.
+
+/var/www/html/wp-content/plugins/wee-core/tests/Options/ParityCTest.php:47
+
+13) ParityCTest::test_custom_social_icons_and_nofollow
+Failed asserting that '<ul class="weelloow-social weelloow-social--hdr is-plain weelloow-social--tip-bottom"><li><a class="weelloow-social__link weelloow-social__link--custom" href="https://example.test/sub" aria-label="Substack" target="_blank" rel="noopener noreferrer">SU</a></li><li><a class="weelloow-social__link weelloow-social__link--facebook" href="https://facebook.test/x" aria-label="Facebook" style="--ws-brand:#3b5998" target="_blank" rel="noopener noreferrer">f</a></li></ul>' contains "noopener noreferrer nofollow".
+
+/var/www/html/wp-content/plugins/wee-core/tests/Options/ParityCTest.php:91
+
+14) ParityCTest::test_excerpt_symbol_and_length
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-' >>'
++' &hellip; <a class="weelloow-more" href="">Read More</a>'
+
+/var/www/html/wp-content/plugins/wee-core/tests/Options/ParityCTest.php:111
+
+15) ParityDTest::test_phase_d_fields_load
+authpages.login_page missing
+Failed asserting that an array has the key 'login_page'.
+
+/var/www/html/wp-content/plugins/wee-core/tests/Options/ParityDTest.php:54
+
+16) ParityDTest::test_maintenance_open_paths_and_roles
+Failed asserting that true is false.
+
+/var/www/html/wp-content/plugins/wee-core/tests/Options/ParityDTest.php:152
+
+17) PrivacyTest::test_bar_reaches_the_footer_and_script_options
+Unexpected deprecation notice for the_block_template_skip_link.
+Function the_block_template_skip_link is deprecated since version 6.4.0! Use wp_enqueue_block_template_skip_link() instead.
+Failed asserting that an array is empty.
+
+/wordpress-phpunit/includes/abstract-testcase.php:957
+/wordpress-phpunit/includes/abstract-testcase.php:997
+/var/www/html/wp-content/plugins/wee-core/vendor/yoast/phpunit-polyfills/src/TestCases/TestCasePHPUnitGte8.php:90
+
+18) RegistryTest::test_built_in_sections_load_in_order
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+     0 => 'layout'
+     1 => 'responsive'
+     2 => 'colors'
+-    3 => 'typography'
+-    4 => 'header'
+-    5 => 'menu'
+-    6 => 'logo'
+-    7 => 'titlebar'
+-    8 => 'breadcrumbs'
+-    9 => 'sliding'
+-    10 => 'footer'
+-    11 => 'background'
++    3 => 'header'
++    4 => 'menu'
++    5 => 'logo'
++    6 => 'titlebar'
++    7 => 'breadcrumbs'
++    8 => 'sliding'
++    9 => 'footer'
++    10 => 'background'
++    11 => 'typography'
+     12 => 'blog'
+     13 => 'portfolio'
+     14 => 'social'
+     15 => 'slideshows'
+-    16 => 'lightbox'
+-    17 => 'forms'
+-    18 => 'contact'
+-    19 => 'search'
+-    20 => 'privacy'
+-    21 => 'extras'
+-    22 => 'advanced'
+-    23 => 'maintenance'
+-    24 => 'authpages'
+-    25 => 'performance'
+-    26 => 'customcss'
+-    27 => 'builder'
+-    28 => 'importexport'
++    16 => 'elastic'
++    17 => 'lightbox'
++    18 => 'forms'
++    19 => 'contact'
++    20 => 'search'
++    21 => 'privacy'
++    22 => 'extras'
++    23 => 'advanced'
++    24 => 'maintenance'
++    25 => 'authpages'
++    26 => 'performance'
++    27 => 'customcss'
++    28 => 'builder'
++    29 => 'importexport'
+ )
+
+/var/www/html/wp-content/plugins/wee-core/tests/Options/RegistryTest.php:26
+
+19) RegistryTest::test_every_field_is_complete_and_its_default_is_valid
+colors.custom_palette type
+Failed asserting that an array contains 'palette'.
+
+/var/www/html/wp-content/plugins/wee-core/tests/Options/RegistryTest.php:35
+
+20) SectionBehaviourTest::test_related_posts_and_share_links_appear_under_a_single_post
+Failed asserting that '<p>Body</p>\n
+<div class="weelloow-meta"><span class="wp-block-post-author-name weelloow-meta__author">By <a href="http://localhost:8861/?author=0"></a></span><span class="weelloow-meta__sep" aria-hidden="true">|</span><span class="wp-block-post-date weelloow-meta__date"><time datetime="2026-12-11T15:11:50+00:00">December 11, 2026</time></span><span class="weelloow-meta__sep" aria-hidden="true">|</span><span class="wp-block-post-terms taxonomy-category weelloow-meta__cats"><a href="http://localhost:8861/?cat=7" rel="category">Term 0000080</a></span><span class="weelloow-meta__sep" aria-hidden="true">|</span><span class="wp-block-post-comments-count weelloow-meta__comments"><a href="http://localhost:8861/?p=46#respond">0 Comments</a></span></div><div class="weelloow-share"><h2 class="weelloow-share__tagline">Pass it on</h2><ul class="weelloow-social weelloow-social--share is-plain weelloow-social--tip-top"><li><a class="weelloow-social__link weelloow-social__link--facebook" href="https://www.facebook.com/sharer/sharer.php?u=http%3A%2F%2Flocalhost%3A8861%2F%3Fp%3D46" aria-label="Facebook" style="--ws-brand:#3b5998" target="_blank" rel="noopener noreferrer">f</a></li><li><a class="weelloow-social__link weelloow-social__link--twitter" href="https://x.com/intent/post?url=http%3A%2F%2Flocalhost%3A8861%2F%3Fp%3D46&#038;text=One" aria-label="X" style="--ws-brand:#000000" target="_blank" rel="noopener noreferrer">X</a></li><li><a class="weelloow-social__link weelloow-social__link--linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=http%3A%2F%2Flocalhost%3A8861%2F%3Fp%3D46" aria-label="LinkedIn" style="--ws-brand:#0077b5" target="_blank" rel="noopener noreferrer">in</a></li><li><a class="weelloow-social__link weelloow-social__link--email" href="mailto:?subject=One&#038;body=http%3A%2F%2Flocalhost%3A8861%2F%3Fp%3D46" aria-label="Email" style="--ws-brand:#000000">@</a></li></ul></div><aside class="weelloow-related weelloow-rel weelloow-rel--cropped weelloow-rel--rollover" data-rel="{&quot;autoplay&quot;:false,&quot;speed&quot;:2500,&quot;drag&quot;:false,&quot;step&quot;:0}"><h2>More like this</h2><div class="weelloow-rel__wrap"><ul class="weelloow-rel__track"><li class="weelloow-rel__item"><a class="weelloow-rel__img" href="http://localhost:8861/?p=47"><span class="weelloow-ph" aria-hidden="true"></span><span class="weelloow-rel__over"><span>Two</span></span></a></li></ul></div></aside>' contains ">Two</a>".
+
+/var/www/html/wp-content/plugins/wee-core/tests/Options/SectionBehaviourTest.php:146
+
+21) SectionBehaviourTest::test_portfolio_registers_its_post_type_only_when_enabled
+Failed asserting that false is true.
+
+/var/www/html/wp-content/plugins/wee-core/tests/Options/SectionBehaviourTest.php:157
+
+22) SectionBehaviourTest::test_lightbox_only_sends_its_options_when_enabled
+Failed asserting that an array does not have the key 'lightbox'.
+
+/var/www/html/wp-content/plugins/wee-core/tests/Options/SectionBehaviourTest.php:204
+
+23) SectionBehaviourTest::test_extras_send_script_options_and_mark_external_links
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 (
+     'smooth' => true
+     'progress' => true
++    'totop' => true
++    'topDown' => true
++    'topRing' => false
++    'topIcon' => 'arrow'
++    'topAt' => 300.0
+ )
+
+/var/www/html/wp-content/plugins/wee-core/tests/Options/SectionBehaviourTest.php:217
+
+24) SectionBehaviourTest::test_maintenance_blocks_visitors_but_not_admins_or_allowed_ips
+Failed asserting that false is true.
+
+/var/www/html/wp-content/plugins/wee-core/tests/Options/SectionBehaviourTest.php:342
+
+25) ViewCountTest::test_visitors_are_counted
+Failed asserting that 2 is identical to 1.
+
+/var/www/html/wp-content/plugins/wee-core/tests/Options/ViewCountTest.php:73
+
+26) ViewCountTest::test_editors_are_skipped_only_when_asked
+Failed asserting that 1 is identical to 0.
+
+/var/www/html/wp-content/plugins/wee-core/tests/Options/ViewCountTest.php:77
+
+27) ViewCountTest::test_unique_mode_counts_a_visitor_once
+Failed asserting that 2 is identical to 1.
+
+/var/www/html/wp-content/plugins/wee-core/tests/Options/ViewCountTest.php:87
+
+ERRORS!
+Tests: 227, Assertions: 4795, Errors: 2, Failures: 27.
+✖ Command failed with exit code 2
+Command failed with exit code 2

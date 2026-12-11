@@ -1,0 +1,60 @@
+== started Mon Dec  7 16:20:15 +07 2026
+== wp-env start
+npm notice run weelloow@1.0.0 npx
+npm notice run 'wp-env' start --update
+⚠ Warning: wp-env starts both development and tests environments by default.
+This behavior is deprecated and will be removed in a future version.
+To avoid this warning, add "testsEnvironment": false to your .wp-env.json.
+The "env", "testsPort", and "testsEnvironment" options are also deprecated.
+Use the --config option with a separate config file for test environments instead.
+
+- Reading configuration.
+✖ Error while running docker compose command.
+WordPress is already installed.
+ Container d58cb795b5316950c703abf095b4775a-mysql-1 Running 
+ Container d58cb795b5316950c703abf095b4775a-wordpress-1 Running 
+ Container d58cb795b5316950c703abf095b4775a-mysql-1 Waiting 
+ Container d58cb795b5316950c703abf095b4775a-mysql-1 Healthy 
+ Container d58cb795b5316950c703abf095b4775a-cli-run-33219a5fc709 Creating 
+ Container d58cb795b5316950c703abf095b4775a-cli-run-33219a5fc709 Created 
+[07-Dec-2026 09:21:16 UTC] PHP Fatal error:  Allowed memory size of 134217728 bytes exhausted (tried to allocate 20480 bytes) in /var/www/html/wp-includes/blocks/blocks-json.php on line 3
+Fatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 20480 bytes) in /var/www/html/wp-includes/blocks/blocks-json.php on line 3
+Error: There has been a critical error on this website.Learn more about troubleshooting WordPress. There has been a critical error on this website.
+
+1eaba09009885f6ccba269510ba2c030-cli-1 Up 29 hours
+1eaba09009885f6ccba269510ba2c030-tests-cli-1 Up 29 hours
+1eaba09009885f6ccba269510ba2c030-tests-wordpress-1 Up 29 hours
+1eaba09009885f6ccba269510ba2c030-wordpress-1 Up 29 hours
+1eaba09009885f6ccba269510ba2c030-tests-mysql-1 Up 29 hours
+1eaba09009885f6ccba269510ba2c030-mysql-1 Up 29 hours
+wp-env-docuknow-d653d6d9-cli-1 Up 41 hours
+wp-env-docuknow-d653d6d9-wordpress-1 Up 41 hours
+wp-env-docuknow-d653d6d9-mysql-1 Up 41 hours (healthy)
+wp-env-keylion-8c76f13e-cli-1 Up 3 days
+wp-env-keylion-8c76f13e-wordpress-1 Up 3 days
+wp-env-keylion-8c76f13e-mysql-1 Up 3 days (healthy)
+wp-env-affigato-7d73821f-cli-1 Up 3 days
+wp-env-affigato-7d73821f-tests-cli-1 Up 3 days
+wp-env-affigato-7d73821f-tests-wordpress-1 Up 3 days
+wp-env-affigato-7d73821f-wordpress-1 Up 3 days
+wp-env-affigato-7d73821f-mysql-1 Up 3 days (healthy)
+wp-env-affigato-7d73821f-tests-mysql-1 Up 3 days (healthy)
+wp-env-zappoppop-5bb7bf2a-cli-1 Up 4 days
+wp-env-zappoppop-5bb7bf2a-wordpress-1 Up 4 days
+== CORE (wee-builder)
+npm notice run weelloow@1.0.0 npx
+npm notice run 'wp-env' run tests-cli --env-cwd=wp-content/plugins/wee-builder vendor/bin/phpunit
+ℹ Starting 'vendor/bin/phpunit' on the tests-cli container. 
+
+service "tests-cli" is not running
+✖ Command failed with exit code 1
+Command failed with exit code 1
+== PRO (wee-builder-pro)
+npm notice run weelloow@1.0.0 npx
+npm notice run 'wp-env' run tests-cli --env-cwd=wp-content/plugins/wee-builder-pro env WEE_BUILDER_CORE_FILE=../wee-builder/wee-builder.php vendor/bin/phpunit
+ℹ Starting 'env WEE_BUILDER_CORE_FILE=../wee-builder/wee-builder.php vendor/bin/phpunit' on the tests-cli container. 
+
+service "tests-cli" is not running
+✖ Command failed with exit code 1
+Command failed with exit code 1
+== finished Mon Dec  7 16:21:36 +07 2026

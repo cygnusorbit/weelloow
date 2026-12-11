@@ -1,0 +1,6 @@
+npm notice run weelloow@1.0.0 npx
+npm notice run 'wp-env' run tests-cli wp eval-file wp-content/plugins/wee-builder/tests/tmp-gen.php
+ℹ Starting 'wp eval-file wp-content/plugins/wee-builder/tests/tmp-gen.php' on the tests-cli container. 
+
+✔ Ran `wp eval-file wp-content/plugins/wee-builder/tests/tmp-gen.php` in 'tests-cli'. (in 6s 12ms)
+done
