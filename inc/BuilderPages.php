@@ -22,7 +22,14 @@ final class BuilderPages {
 
 	/** True on a singular page or post that is built with Wee-Builder. */
 	public static function active(): bool {
-		if ( ! is_singular() || ! apply_filters( 'weelloow_builder_page_frame', true ) ) {
+		if ( ! apply_filters( 'weelloow_builder_page_frame', true ) ) {
+			return false;
+		}
+		/* wee-patch-395 / 475: a Wee-Builder Pro template (single, archive, search, 404) takes the same frame as a built page, so the page background follows the site colours in light and dark. */
+		if ( class_exists( '\\WeeBuilderPro\\Frontend\\PageTemplates' ) && \WeeBuilderPro\Frontend\PageTemplates::active() > 0 ) {
+			return true;
+		}
+		if ( ! is_singular() ) {
 			return false;
 		}
 		$id = get_queried_object_id();
@@ -49,9 +56,10 @@ final class BuilderPages {
 		}
 		echo '<style id="weelloow-builder-page">'
 			. 'body.weelloow-builder-page main.wp-block-group{max-width:none;margin:0;padding:0}'
+			. 'body.weelloow-builder-page main.wee-pro-body{margin:0;padding:0;max-width:none}'
 			. 'body.weelloow-builder-page main>.entry-content,body.weelloow-builder-page .entry-content>.wee-builder{max-width:none;margin:0;padding:0}'
 			. 'body.weelloow-builder-page{padding-left:0;padding-right:0;background:var(--wee-color-bg,#fff);color:var(--wee-color-text,inherit);font-family:var(--wee-font-body,inherit)}'
-			. 'body.weelloow-builder-page :is(h1,h2,h3,h4,h5,h6){font-family:var(--wee-font-heading,inherit)}'
+			. ':where(body.weelloow-builder-page) :where(h1,h2,h3,h4,h5,h6){font-family:var(--wee-font-heading,inherit)}'
 			. 'body.weelloow-builder-page :is(.wee-site-logo__link,.wee-nav-menu__list a){color:inherit;text-decoration:none}'
 			. 'body.weelloow-builder-page :is(header,footer) a{text-decoration:none}'
 			. '</style>' . "\n";

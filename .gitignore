@@ -7,3 +7,17 @@
 .DS_Store
 .patch-backups/
 __pycache__
+
+# --- clean push (patch 928) ---
+._*
+*.pyc
+*.bak
+*.orig
+*.rej
+*.tmp
+*.log
+.env
+.idea/
+.vscode/
+*.swp
+/test-full/

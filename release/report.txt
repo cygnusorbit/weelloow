@@ -1,16 +1,16 @@
 build-free: wrote dist/wee-builder.zip
-built /Users/eddielee/Desktop/weelloow/release/wee-builder-pro.zip (101 files)
-built /Users/eddielee/Desktop/weelloow/release/wee-white-label.zip (5 files)
-built /Users/eddielee/Desktop/weelloow/release/wee-core.zip (358 files)
-built /Users/eddielee/Desktop/weelloow/release/weelloow.zip (14 files)
-ok    wee-builder version 1.0.0 (header, constant, readme agree)
+built /sessions/rcw-01reskkqskaqkr5hzuzditg1/Desktop/weelloow/release/wee-builder-pro.zip (137 files)
+built /sessions/rcw-01reskkqskaqkr5hzuzditg1/Desktop/weelloow/release/wee-white-label.zip (8 files)
+built /sessions/rcw-01reskkqskaqkr5hzuzditg1/Desktop/weelloow/release/wee-core.zip (166 files)
+built /sessions/rcw-01reskkqskaqkr5hzuzditg1/Desktop/weelloow/release/weelloow.zip (14 files)
+ok    wee-builder version 1.0.4 (header, constant, readme agree)
 ok    wee-builder has no dev files
 ok    free zip has no Pro code (guard passed)
-ok    wee-builder-pro version 0.1.0 (header, constant, readme agree)
+ok    wee-builder-pro version 1.0.4 (header, constant, readme agree)
 ok    wee-builder-pro has no dev files
-ok    wee-white-label version 0.1.0 (header, constant, readme agree)
+ok    wee-white-label version 1.0.4 (header, constant, readme agree)
 ok    wee-white-label has no dev files
-ok    wee-core version 0.1.0 (header, constant, readme agree)
+ok    wee-core version 1.0.4 (header, constant, readme agree)
 ok    wee-core has no dev files
 ok    weelloow.zip present
 RESULT: all guards passed

@@ -3,7 +3,7 @@ Contributors: cygnusorbit
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.0.1
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,17 @@ WeellooW is part of the WeellooW family: WeellooW (theme), Wee-Builder (builder)
 2. Activate it in the WordPress admin.
 
 == Changelog ==
+
+= 1.0.4 =
+* Recon capture script (scripts/recon/extract.js): clipped and closed-details content skipped, auto-centred margins, scrolling-row detection and natural image size.
+
+= 1.0.3 =
+* Theme matches the Pop starter kit at desktop, tablet and mobile; slider cards read the Active slide colours.
+* Per-page header and footer template choice in Page Options.
+
+= 1.0.2 =
+* Pop kit now matches the reference site 1:1 at desktop, tablet and mobile (home, pricing and features pages).
+* Header navigation links keep their own padding and line height.
 
 = 1.0.1 =
 * Builder elements wiring

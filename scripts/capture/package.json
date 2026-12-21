@@ -1,0 +1,7 @@
+{
+  "name": "wee-capture",
+  "private": true,
+  "type": "module",
+  "description": "wee-patch-442: capture a site for cloning (screenshots, computed styles).",
+  "dependencies": { "playwright": "^1.49.0" }
+}

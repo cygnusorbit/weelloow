@@ -14,7 +14,7 @@ DESK = os.path.expanduser('~/Desktop')
 OUT = os.path.join(DESK, 'weelloow', 'release')
 SKIP_DIRS = {'.git', '.github', 'node_modules', 'vendor', 'tests', 'dist', 'bin', 'release', '.retired', '.patch-backups',
              'test-full', '.wp-env-support', 'scripts', '__pycache__', '.phpunit.cache'}
-SKIP_FILES = re.compile(r'(^\.DS_Store$|^\.gitignore$|^\.gitattributes$|^\.distignore$|^\.wp-env\.json$|^composer\.(json|lock)$|^package(-lock)?\.json$|^phpunit.*\.xml(\.dist)?$|\.zip$|\.log$|^\.phpunit\.result\.cache$|^webpack\.config\.js$|^jest\.config\.js$)')
+SKIP_FILES = re.compile(r'(^\.DS_Store$|^\.gitignore$|^\.gitattributes$|^\.distignore$|^\.wp-env\.json$|^composer\.(json|lock)$|^package(-lock)?\.json$|^phpunit.*\.xml(\.dist)?$|\.zip$|\.log$|\.bak$|^\.phpunit\.result\.cache$|^webpack\.config\.js$|^jest\.config\.js$)')
 report, failed = [], False
 
 
@@ -85,7 +85,7 @@ def check():
             fail('%s.zip is missing' % slug); continue
         files = files_of(path)
         version_of(files, slug, main, const)
-        bad = [n for n in files if re.search(r'/(\.git|node_modules|tests|vendor|\.github)/|\.DS_Store$|\.log$|composer\.(json|lock)$', n)]
+        bad = [n for n in files if re.search(r'/(\.git|node_modules|tests|vendor|\.github)/|\.DS_Store$|\.log$|\.bak$|composer\.(json|lock)$', n)]
         say(('FAIL  ' if bad else 'ok    ') + '%s has no dev files%s' % (slug, (': ' + ', '.join(bad[:5])) if bad else ''))
         failed_now = bool(bad)
         if failed_now:

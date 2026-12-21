@@ -1,6 +1,6 @@
 #!/bin/bash
 cd "$HOME/Desktop/weelloow" || exit 1
-OUT="$HOME/Desktop/weelloow/test-full"; mkdir -p "$OUT"; rm -f "$OUT/done.txt"
+OUT="$HOME/Desktop/weelloow/.patch-backups/test-full"; mkdir -p "$OUT"; rm -f "$OUT/done.txt"
 npx wp-env start > "$OUT/start.txt" 2>&1
 for d in wee-builder wee-builder-pro wee-white-label wee-core; do
   ( cd "$HOME/Desktop/$d" && composer update --no-interaction --no-progress > "$OUT/composer-$d.txt" 2>&1 )

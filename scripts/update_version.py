@@ -128,7 +128,7 @@ print(f"\n=== [{LABEL}] RUNNING REPOSITORY PIPELINE ===")
 gi = repo_dir / ".gitignore"
 existing = gi.read_text(encoding="utf-8") if gi.exists() else ""
 have = {l.strip().strip("/") for l in existing.splitlines()}
-missing = [e for e in (".DS_Store", ".patch-backups", "node_modules", "__pycache__", "*.zip") if e not in have]
+missing = [e for e in (".DS_Store", ".patch-backups", "node_modules", "__pycache__", "*.zip", "*.bak", "*.orig", "*.log") if e not in have]
 if missing:
     gi.write_text(existing.rstrip("\n") + ("\n" if existing else "") + "\n".join(
         (e + "/" if e in (".patch-backups", "node_modules") else e) for e in missing) + "\n", encoding="utf-8")
@@ -146,6 +146,13 @@ elif current.stdout.strip() != REPO_URL:
     print(f"[OK] origin updated -> {REPO_URL}")
 
 run_git(["branch", "-M", "main"])
+# patch 928: anything already tracked that the ignore rules now cover leaves the index (files stay on disk).
+_ign = run_git(["ls-files", "-ci", "--exclude-standard", "-z"], allow_fail=True).stdout.split("\0")
+_ign = [f for f in _ign if f]
+if _ign:
+    for _i in range(0, len(_ign), 200):
+        run_git(["rm", "--cached", "-q", "--"] + _ign[_i:_i + 200])
+    print(f"[OK] untracked {len(_ign)} ignored file(s) (kept on disk)")
 run_git(["add", "-A"])
 print("[OK] git add -A")
 
