@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WEELLOOW_VERSION', '1.0.4' );
+define( 'WEELLOOW_VERSION', '1.0.5' );
 
 require_once get_template_directory() . '/inc/PluginPrompt.php';
 require_once get_template_directory() . '/inc/BuilderPages.php';
@@ -16,6 +16,9 @@ require_once get_template_directory() . '/inc/BuilderPages.php';
  * Declare Wee-Builder integration. Harmless when the plugin is not installed.
  */
 function weelloow_setup(): void {
+	// HTML5 markup for core output (search form, comment form and list, gallery, caption, style and script tags).
+	add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' ) );
+
 	add_theme_support(
 		'wee-builder',
 		array(

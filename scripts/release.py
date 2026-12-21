@@ -1,21 +1,43 @@
 #!/usr/bin/env python3
 """Build the release zips and run the guards.
 
-    python3 ~/Desktop/weelloow/scripts/release.py          # build + check, report in release/report.txt
-    python3 ~/Desktop/weelloow/scripts/release.py --check  # only check the zips already in release/
+    python3 ~/Desktop/weelloow/scripts/release.py          # build + check, report in wee-zip/report.txt
+    python3 ~/Desktop/weelloow/scripts/release.py --check  # only check the zips already in wee-zip/
 
+Zips are named <slug>-<version>.zip (the folder inside keeps the plain slug); older zips are archived.
 Builds: wee-builder.zip (free, via the plugin's bin/build-free.sh), wee-builder-pro.zip, wee-white-label.zip,
 weelloow.zip (theme). Guards: no Pro code or name in the free zip, no dev files in any zip, the version in the
 plugin header, constant and readme agree, every PHP file has no stray BOM. Exit code 1 when a guard fails.
 """
-import os, re, subprocess, sys, zipfile
+import os, re, shutil, subprocess, sys, zipfile
 
 DESK = os.path.expanduser('~/Desktop')
-OUT = os.path.join(DESK, 'weelloow', 'release')
+OUT = os.path.join(DESK, 'wee-zip')
 SKIP_DIRS = {'.git', '.github', 'node_modules', 'vendor', 'tests', 'dist', 'bin', 'release', '.retired', '.patch-backups',
              'test-full', '.wp-env-support', 'scripts', '__pycache__', '.phpunit.cache'}
 SKIP_FILES = re.compile(r'(^\.DS_Store$|^\.gitignore$|^\.gitattributes$|^\.distignore$|^\.wp-env\.json$|^composer\.(json|lock)$|^package(-lock)?\.json$|^phpunit.*\.xml(\.dist)?$|\.zip$|\.log$|\.bak$|^\.phpunit\.result\.cache$|^webpack\.config\.js$|^jest\.config\.js$)')
 report, failed = [], False
+MAINS = {'wee-builder': 'wee-builder.php', 'wee-builder-pro': 'wee-builder-pro.php', 'wee-white-label': 'wee-white-label.php', 'wee-core': 'wee-core.php', 'weelloow': 'style.css'}
+
+
+def pkg_version(slug):
+    head = open(os.path.join(DESK, slug, MAINS[slug]), encoding='utf-8', errors='replace').read(4000)
+    m = re.search(r'^\s*\*?\s*Version:\s*([\w.\-]+)', head, re.M)
+    return m.group(1) if m else 'unknown'
+
+
+def zip_path(slug):
+    return os.path.join(OUT, '%s-%s.zip' % (slug, pkg_version(slug)))
+
+
+def archive_old():
+    keep = {os.path.basename(zip_path(s)) for s in MAINS}
+    arch = os.path.join(DESK, 'weelloow', '.patch-backups', 'archive', 'release')
+    for f in sorted(os.listdir(OUT)):
+        if f not in keep and re.match(r'^(%s)(-[\w.]+)?\.zip$' % '|'.join(map(re.escape, MAINS)), f):
+            os.makedirs(arch, exist_ok=True)
+            shutil.move(os.path.join(OUT, f), os.path.join(arch, f))
+            say('archived old zip ' + f)
 
 
 def say(line):
@@ -29,7 +51,7 @@ def fail(line):
 
 
 def make_zip(slug, src, extra_skip_dirs=()):
-    path = os.path.join(OUT, slug + '.zip')
+    path = zip_path(slug)
     if os.path.exists(path):
         os.remove(path)
     n = 0
@@ -53,7 +75,7 @@ def build():
     if r.returncode:
         fail('free zip build failed')
     else:
-        os.replace(os.path.join(DESK, 'wee-builder/dist/wee-builder.zip'), os.path.join(OUT, 'wee-builder.zip'))
+        os.replace(os.path.join(DESK, 'wee-builder/dist/wee-builder.zip'), zip_path('wee-builder'))
     make_zip('wee-builder-pro', os.path.join(DESK, 'wee-builder-pro'))
     make_zip('wee-white-label', os.path.join(DESK, 'wee-white-label'))
     make_zip('wee-core', os.path.join(DESK, 'wee-core'))
@@ -80,9 +102,9 @@ def version_of(files, slug, main_php, const):
 
 def check():
     for slug, main, const in (('wee-builder', 'wee-builder.php', 'WEE_BUILDER_VERSION'), ('wee-builder-pro', 'wee-builder-pro.php', 'WEE_BUILDER_PRO_VERSION'), ('wee-white-label', 'wee-white-label.php', 'WEE_WHITE_LABEL_VERSION'), ('wee-core', 'wee-core.php', 'WEE_CORE_VERSION')):
-        path = os.path.join(OUT, slug + '.zip')
+        path = zip_path(slug)
         if not os.path.exists(path):
-            fail('%s.zip is missing' % slug); continue
+            fail('%s is missing' % os.path.basename(path)); continue
         files = files_of(path)
         version_of(files, slug, main, const)
         bad = [n for n in files if re.search(r'/(\.git|node_modules|tests|vendor|\.github)/|\.DS_Store$|\.log$|\.bak$|composer\.(json|lock)$', n)]
@@ -101,14 +123,15 @@ def check():
             else:
                 say('ok    free zip has no Pro code (guard passed)')
     for slug in ('weelloow',):
-        path = os.path.join(OUT, slug + '.zip')
-        say(('ok    ' if os.path.exists(path) else 'warn  ') + slug + '.zip ' + ('present' if os.path.exists(path) else 'missing'))
+        path = zip_path(slug)
+        say(('ok    ' if os.path.exists(path) else 'warn  ') + os.path.basename(path) + ' ' + ('present' if os.path.exists(path) else 'missing'))
 
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     if '--check' not in sys.argv:
         build()
+        archive_old()
     check()
     open(os.path.join(OUT, 'report.txt'), 'w').write('\n'.join(report) + '\n')
     say('RESULT: ' + ('FAILED' if failed else 'all guards passed'))

@@ -9,6 +9,7 @@ npx wp-env run tests-cli --env-cwd=wp-content/plugins/wee-builder vendor/bin/php
 npx wp-env run tests-cli --env-cwd=wp-content/plugins/wee-builder-pro env WEE_BUILDER_CORE_FILE=../wee-builder/wee-builder.php vendor/bin/phpunit > "$OUT/pro.txt" 2>&1
 npx wp-env run tests-cli --env-cwd=wp-content/plugins/wee-white-label env WEE_BUILDER_CORE_FILE=../wee-builder/wee-builder.php vendor/bin/phpunit > "$OUT/wl.txt" 2>&1
 npx wp-env run tests-cli --env-cwd=wp-content/plugins/wee-core env WEE_BUILDER_CORE_FILE=../wee-builder/wee-builder.php vendor/bin/phpunit > "$OUT/wc.txt" 2>&1
-( cd "$HOME/Desktop/wee-builder" && npx wp-scripts test-unit-js > "$OUT/jest.txt" 2>&1 )
+{ node -v; ls -d "$HOME/node_modules" "$HOME/Desktop/node_modules" 2>&1; } > "$OUT/jest-env.txt"
+( cd "$HOME/Desktop/wee-builder" && NODE_PATH="$HOME/Desktop/weelloow/node_modules" node "$HOME/Desktop/weelloow/node_modules/.bin/wp-scripts" test-unit-js > "$OUT/jest.txt" 2>&1 )
 python3 "$HOME/Desktop/weelloow/scripts/release.py" > "$OUT/release.txt" 2>&1
 echo done > "$OUT/done.txt"

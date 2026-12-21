@@ -3,7 +3,7 @@ Contributors: cygnusorbit
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,10 @@ WeellooW is part of the WeellooW family: WeellooW (theme), Wee-Builder (builder)
 2. Activate it in the WordPress admin.
 
 == Changelog ==
+
+= 1.0.5 =
+* Theme declares HTML5 markup support (search form, comment form and list, gallery, caption, style and script tags), so core output uses current markup.
+* Release zips are named with the version and saved in ~/Desktop/wee-zip (scripts/release.py).
 
 = 1.0.4 =
 * Recon capture script (scripts/recon/extract.js): clipped and closed-details content skipped, auto-centred margins, scrolling-row detection and natural image size.
