@@ -3,7 +3,7 @@ Contributors: cygnusorbit
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,11 @@ WeellooW is part of the WeellooW family: WeellooW (theme), Wee-Builder (builder)
 2. Activate it in the WordPress admin.
 
 == Changelog ==
+
+= 1.0.6 =
+* Mobile Menu typography box in Options (font, variant, size, line height, letter spacing, text transform, colour).
+* Options Save bars match Avada (top and bottom).
+* Audit command (scripts/audit.command): checks repo versions, stray files, patch numbers and changelogs, every WeellooW admin screen and its links, and that the editor shows the same page as the front end for each template.
 
 = 1.0.5 =
 * Theme declares HTML5 markup support (search form, comment form and list, gallery, caption, style and script tags), so core output uses current markup.

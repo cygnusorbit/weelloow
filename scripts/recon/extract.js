@@ -53,6 +53,13 @@
 			put('flexWrap', cs.flexWrap !== 'nowrap' ? cs.flexWrap : '');
 			put('gap', px(cs.columnGap) || px(cs.rowGap));
 		}
+		if (cs.display === 'grid' || cs.display === 'inline-grid') {
+			s.display = 'grid';
+			const tr = cs.gridTemplateColumns.split(/\s+/).filter((x) => /px$/.test(x)).map(parseFloat);
+			if (tr.length) s.gridTemplateColumns = tr.every((x) => Math.abs(x - tr[0]) < 1.5) ? 'repeat(' + tr.length + ', minmax(0, 1fr))' : tr.map((x) => Math.round(x) + 'fr').join(' ');
+			const rg = px(cs.rowGap); const cg = px(cs.columnGap);
+			put('gap', rg && cg && rg !== cg ? rg + ' ' + cg : (rg || cg));
+		}
 		// Horizontal scroller / slider: keep it a nowrap scroll row.
 		if (/^(auto|scroll)$/.test(cs.overflowX) && (cs.display === 'flex' || cs.display === 'inline-flex') && cs.flexDirection.indexOf('row') === 0) {
 			s.overflow = cs.overflowX === cs.overflowY ? cs.overflowX : cs.overflowX + ' ' + cs.overflowY; s.flexWrap = 'nowrap';
@@ -61,17 +68,29 @@
 		put('minHeight', px(cs.minHeight));
 		return s;
 	};
+	// A link or button that looks like a button: filled or bordered, padded, short label.
+	const isBtn = (e, c) => (e.tagName === 'A' || e.tagName === 'BUTTON') && e.textContent.trim().length > 0 && e.textContent.trim().length < 40 && (!clear(c.backgroundColor) || parseFloat(c.borderTopWidth) > 0) && parseFloat(c.paddingLeft) >= 8 && ![...e.children].some((ch) => /^(DIV|P|H[1-6]|UL|OL|SECTION|ARTICLE)$/.test(ch.tagName) || /^(block|flex|grid|list-item|table)$/.test(getComputedStyle(ch).display));
 	const kindOf = (el, cs, kids) => {
 		const t = el.tagName;
+		if (t.toLowerCase() === 'svg' && el.getBoundingClientRect().width >= 10 && el.getBoundingClientRect().width <= 120) return 'icon';
+		// glyph icon: an <i> or fa-/icon- classed element with no text of its own, drawn by an icon font
+		if (!el.textContent.trim() && (t === 'I' || /(^|\s)(fa[a-z]?(-|\s|$)|icon-|bi-|dashicons)/.test(String((el.className && el.className.baseVal) || el.className || ''))) && el.getBoundingClientRect().width >= 8 && el.getBoundingClientRect().width <= 120 && el.getBoundingClientRect().height >= 8) return 'icon';
 		if (/^H[1-6]$/.test(t) && el.textContent.trim()) return 'heading';
 		if (t === 'IMG') return 'image';
-		if ((t === 'A' || t === 'BUTTON') && el.textContent.trim().length > 0 && el.textContent.trim().length < 40 && (!clear(cs.backgroundColor) || parseFloat(cs.borderTopWidth) > 0) && parseFloat(cs.paddingLeft) >= 8) return 'button';
-		const onlyInline = kids.length > 0 && [...el.children].every((c) => INLINE.has(c.tagName));
+		if (isBtn(el, cs)) return 'button';
+		const onlyInline = kids.length > 0 && [...el.children].every((c) => INLINE.has(c.tagName) && !/^(block|flex|grid|list-item|table)/.test(getComputedStyle(c).display)) && ![...el.children].some((c) => isBtn(c, getComputedStyle(c))); // a row of buttons is a box, not text
 		if (el.textContent.trim() && (el.children.length === 0 || onlyInline) && !['SECTION', 'MAIN', 'ARTICLE', 'NAV', 'HEADER', 'FOOTER', 'UL', 'OL'].includes(t)) return 'text';
 		return 'box';
 	};
+	const kidsOf = (el) => { if (!el.shadowRoot) return [...el.children]; const out = [];
+		[...el.shadowRoot.children].forEach((c) => { if (c.tagName === 'SLOT') out.push(...c.assignedElements({ flatten: true })); else if (!/^(STYLE|LINK|SCRIPT)$/.test(c.tagName)) out.push(c); });
+		if (!out.length) return [...el.children]; return out; };
 	const walk = (el, path, pcs) => {
 		if (SKIP.has(el.tagName)) return null;
+		if (!el.__lw) { el.__lw = 1; const ke = [...el.children]; const loose = [...el.childNodes].filter((x) => x.nodeType === 3 && x.nodeValue.trim());
+			if (loose.length && ke.length && ke.some((c) => !INLINE.has(c.tagName)) && ke.every((c) => /^inline/.test(getComputedStyle(c).display))) {
+				loose.forEach((x) => { const sp = document.createElement('span'); x.parentNode.replaceChild(sp, x); sp.appendChild(x); }); el.setAttribute('data-lw', '1');
+				[...el.children].forEach((c) => { const sv = c.firstElementChild; if (/^(BUTTON|A|SPAN)$/.test(c.tagName) && !c.textContent.trim() && c.children.length === 1 && sv.tagName.toLowerCase() === 'svg') c.replaceWith(sv); }); } }
 		const cs = getComputedStyle(el); const r = el.getBoundingClientRect();
 		// WordPress chrome and overlays are not page content: admin bar, skip links, screen-reader text, dialogs, fixed widgets.
 		const cls = String((el.className && el.className.baseVal) || el.className || '');
@@ -83,15 +102,26 @@
 		if ((cs.overflowY !== 'visible' || cs.overflowX !== 'visible') && r.height < 2 && el.children.length) return null;
 		const n = { p: path, tag: el.tagName.toLowerCase(), hid: cs.display === 'none' || cs.visibility === 'hidden' ? 1 : 0, r: [Math.round(r.x + scrollX), Math.round(r.y + scrollY), Math.round(r.width), Math.round(r.height)], d: cs.display };
 		const k = kindOf(el, cs, [...el.childNodes]);
-		n.k = k; n.s = style(el, cs, k === 'box' ? pcs : null); // leaves keep their full typography
+		n.k = k; n.s = style(el, cs, k === 'box' ? pcs : null);
+		if (k === 'box' && el.getAttribute('data-lw')) Object.assign(n.s, { display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }); // leaves keep their full typography
+		// fixed-height button: no vertical padding, one line, taller than its text: the height lives in line-height
+		if (k === 'button' && parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) === 0 && r.height > parseFloat(cs.fontSize) * 1.8 && r.height < parseFloat(cs.fontSize) * 5) n.s.lineHeight = Math.round(r.height) + 'px';
 		if (k !== 'box' && !n.s.margin) n.s.margin = { top: '0px', right: '0px', bottom: '0px', left: '0px' }; // explicit zero: no builder default margins
 		if (k === 'heading') { n.t = el.textContent.trim().replace(/\s+/g, ' '); n.lv = el.tagName[1]; const a = el.querySelector('a'); if (a) n.href = a.getAttribute('href'); }
 		else if (k === 'text') { n.h = clean(el); }
-		else if (k === 'button') { n.t = el.textContent.trim().replace(/\s+/g, ' '); n.href = el.getAttribute('href') || '#'; }
+		else if (k === 'button') { n.t = el.textContent.trim().replace(/\s+/g, ' '); n.href = el.getAttribute('href') || '#';
+			const bi = el.querySelector('svg[data-icon], svg[class*="fa-"], i[class*="fa-"]');
+			if (bi) { const fc = String((bi.className && bi.className.baseVal) || bi.className || '');
+			const fn = bi.getAttribute('data-icon') || (fc.split(/\s+/).filter((x) => /^fa-/.test(x) && !/^fa-(classic|sharp|sharp-duotone|light|thin|regular|solid|duotone|brands|lg|xs|sm|xl|2xl|fw|spin|beat|fade|swap-opacity|[1-9]x|rotate-.*|flip-.*|pull-.*|border|inverse|stack.*)$/.test(x)).map((x) => x.slice(3))[0] || '');
+			if (fn) { n.ic = fn; n.iv = (/fa-(thin|light|regular|solid|duotone|brands)/.exec(fc) || [])[1] || ({ fas: 'solid', far: 'regular', fab: 'brands', fal: 'light', fat: 'thin', fad: 'duotone' })[bi.getAttribute('data-prefix')] || ''; } } }
+		else if (k === 'icon') { n.sz = Math.round(Math.max(r.width, r.height)); n.col = cs.color;
+			const fc = String((el.className && el.className.baseVal) || el.className || '');
+			const fn = el.getAttribute('data-icon') || (fc.split(/\s+/).filter((x) => /^fa-/.test(x) && !/^fa-(classic|sharp|sharp-duotone|light|thin|regular|solid|duotone|brands|lg|xs|sm|xl|2xl|fw|spin|beat|fade|swap-opacity|[1-9]x|rotate-.*|flip-.*|pull-.*|border|inverse|stack.*)$/.test(x)).map((x) => x.slice(3))[0] || '');
+			if (fn) { n.ic = fn; n.iv = (/fa-(thin|light|regular|solid|duotone|brands)/.exec(fc) || [])[1] || ({ fas: 'solid', far: 'regular', fab: 'brands', fal: 'light', fat: 'thin', fad: 'duotone' })[el.getAttribute('data-prefix')] || ''; } }
 		else if (k === 'image') { n.src = el.currentSrc || el.src; n.alt = el.alt || ''; n.nw = el.naturalWidth || 0; n.nh = el.naturalHeight || 0; }
 		else {
 			n.c = [];
-			[...el.children].forEach((ch, i) => { const w = walk(ch, path + '.' + i, cs); if (w) n.c.push(w); });
+			kidsOf(el).forEach((ch, i) => { const w = walk(ch, path + '.' + i, cs); if (w) n.c.push(w); });
 			if (!n.c.length && el.tagName === 'SVG') return null;
 			if (!n.c.length && !n.s.backgroundImage && clear(cs.backgroundColor) && !Object.keys(n.s).some((x) => /^border/.test(x))) return null;
 		}
