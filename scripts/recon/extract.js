@@ -10,8 +10,23 @@
 	const clear = (c) => !c || c === 'rgba(0, 0, 0, 0)' || c === 'transparent';
 	const family = (f) => (f || '').split(',')[0].replace(/["']/g, '').trim();
 	const INLINE = new Set(['A', 'SPAN', 'STRONG', 'B', 'EM', 'I', 'BR', 'SMALL', 'U', 'MARK', 'CODE', 'SUP', 'SUB', 'ABBR']);
+	// 1108: drops screen-reader-only descendants (absolute and about 1px, or clipped) from a clone of el.
+	const stripSr = (el, c) => {
+		const live = [...el.querySelectorAll('*')];
+		const twin = [...c.querySelectorAll('*')];
+		live.forEach((n, i) => {
+			const cs = getComputedStyle(n);
+			const r = n.getBoundingClientRect();
+			const abs = cs.position === 'absolute' || cs.position === 'fixed';
+			if (abs && ((r.width <= 2 && r.height <= 2) || (cs.clip && cs.clip !== 'auto' && cs.clip !== 'rect(auto, auto, auto, auto)') || (cs.clipPath && cs.clipPath !== 'none' && r.width <= 2))) twin[i].setAttribute('data-wee-sr', '1');
+		});
+		c.querySelectorAll('[data-wee-sr]').forEach((n) => n.remove());
+		return c;
+	};
+	const plain = (el) => stripSr(el, el.cloneNode(true)).textContent.trim().replace(/\s+/g, ' ');
 	const clean = (el) => {
 		const c = el.cloneNode(true);
+		stripSr(el, c);
 		c.querySelectorAll('*').forEach((n) => { [...n.attributes].forEach((a) => { if (!(n.tagName === 'A' && a.name === 'href')) n.removeAttribute(a.name); }); });
 		return c.innerHTML.trim();
 	};
@@ -26,6 +41,8 @@
 		put('letterSpacing', px(cs.letterSpacing) !== px(pcs && pcs.letterSpacing) ? px(cs.letterSpacing) : '');
 		put('textAlign', cs.textAlign !== (pcs && pcs.textAlign) && cs.textAlign !== 'start' ? cs.textAlign : '');
 		put('textTransform', cs.textTransform !== 'none' && cs.textTransform !== (pcs && pcs.textTransform) ? cs.textTransform : '');
+		put('whiteSpace', (cs.whiteSpace === 'nowrap' || cs.whiteSpace === 'pre-wrap') && cs.whiteSpace !== (pcs && pcs.whiteSpace) ? cs.whiteSpace : ''); // 1123
+		put('overflowWrap', (cs.overflowWrap === 'anywhere' || cs.overflowWrap === 'break-word') && cs.overflowWrap !== (pcs && pcs.overflowWrap) ? cs.overflowWrap : ''); // 1123
 		if (!clear(cs.backgroundColor)) s.backgroundColor = cs.backgroundColor;
 		if (cs.backgroundImage && cs.backgroundImage !== 'none') s.backgroundImage = cs.backgroundImage;
 		const pad = box4(sides(cs, 'padding')); if (pad) s.padding = pad;
@@ -37,7 +54,9 @@
 				const pc = getComputedStyle(par);
 				const pw = par.clientWidth - parseFloat(pc.paddingLeft) - parseFloat(pc.paddingRight);
 				const w = el.getBoundingClientRect().width; const ml = parseFloat(cs.marginLeft); const mr = parseFloat(cs.marginRight);
-				if (ml > 0 && Math.abs(ml - mr) < 1 && Math.abs(pw - w - ml - mr) < 2 && cs.display !== 'inline') { mar.left = 'auto'; mar.right = 'auto'; }
+				const pcr = par.getBoundingClientRect(); // 1137: flex item pushed to the row end by margin-left:auto.
+				if (/flex/.test(pc.display) && !/column/.test(pc.flexDirection) && ml > 8 && mr < 1 && Math.abs(el.getBoundingClientRect().right - (pcr.right - parseFloat(pc.paddingRight) - parseFloat(pc.borderRightWidth))) < 2) mar.left = 'auto';
+				else if (ml > 0 && Math.abs(ml - mr) < 1 && Math.abs(pw - w - ml - mr) < 2 && cs.display !== 'inline') { mar.left = 'auto'; mar.right = 'auto'; if (cs.maxWidth === 'none' && w < pw - 2 && w > 0) s.maxWidth = Math.round(w) + 'px'; } // 1126: keep the centred width.
 				else if (ml + mr > 0 && ml >= 0 && mr >= 0 && Math.abs(pw - w - ml - mr) < 2 && el.tagName !== 'IMG') s.width = 'calc(100% - ' + (ml + mr) + 'px)';
 			}
 			s.margin = mar;
@@ -64,12 +83,41 @@
 		if (/^(auto|scroll)$/.test(cs.overflowX) && (cs.display === 'flex' || cs.display === 'inline-flex') && cs.flexDirection.indexOf('row') === 0) {
 			s.overflow = cs.overflowX === cs.overflowY ? cs.overflowX : cs.overflowX + ' ' + cs.overflowY; s.flexWrap = 'nowrap';
 		}
+		// 1163: a box that clips sideways while something inside sticks out keeps the clip.
+		if (/^(hidden|clip)$/.test(cs.overflowX) && !s.overflow && el.children.length) {
+			const bb = el.getBoundingClientRect();
+			if ([...el.querySelectorAll('*')].some((c) => { const b = c.getBoundingClientRect(); return b.width > 0 && (b.left < bb.left - 2 || b.right > bb.right + 2); })) s.overflow = 'hidden';
+		}
 		put('maxWidth', cs.maxWidth !== 'none' ? cs.maxWidth : '');
 		put('minHeight', px(cs.minHeight));
+		if (pcs && /grid/.test(pcs.display) && cs.aspectRatio && cs.aspectRatio !== 'auto') put('minHeight', Math.round(el.getBoundingClientRect().height) + 'px'); // 1135: an aspect-ratio grid cell keeps its measured height.
+		if (!el.children.length && !(el.textContent || '').trim() && !/^(IMG|SVG|HR|BR|INPUT|PICTURE|CANVAS|VIDEO|IFRAME|TEXTAREA|SELECT|SOURCE)$/.test(el.tagName) && !/^inline(?!-)/.test(cs.display) && !parseFloat(cs.minHeight) && cs.position !== 'absolute' && cs.position !== 'fixed') { const eh = Math.round(el.getBoundingClientRect().height); if (eh >= 8) put('minHeight', eh + 'px'); } // 1153: not for absolute or fixed layers. 1144: an empty box keeps the height its own CSS gave it.
+		{ const md = [...el.children].find((c) => /^(VIDEO|CANVAS|IFRAME)$/.test(c.tagName) && getComputedStyle(c).position !== 'absolute' && c.getBoundingClientRect().height >= 8); if (md && !parseFloat(cs.minHeight) && !s.minHeight) put('minHeight', Math.round(md.getBoundingClientRect().height) + 'px'); } // 1156: a skipped video, canvas or iframe leaves its height behind.
+		if (el.children.length && cs.position !== 'absolute' && cs.position !== 'fixed' && !s.minHeight && !parseFloat(cs.minHeight) && [...el.children].every((c) => /^(absolute|fixed)$/.test(getComputedStyle(c).position) || getComputedStyle(c).display === 'none') && el.getBoundingClientRect().height >= 8) put('minHeight', Math.round(el.getBoundingClientRect().height) + 'px'); // 1159: no in-flow content, the box keeps the height it had.
+		{ const bb = el.getBoundingClientRect(); const filled = !clear(cs.backgroundColor) || parseFloat(cs.borderTopWidth) > 0; if (el.children.length && filled && bb.width >= 24 && bb.width <= 120 && Math.abs(bb.width - bb.height) <= 2 && /flex/.test(cs.display) && !el.textContent.trim() && !s.minHeight) { put('width', Math.round(bb.width) + 'px'); put('minHeight', Math.round(bb.height) + 'px'); put('flexShrink', '0'); } } // 1161: a square badge keeps its CSS size.
+		// /*1090*/ absolute boxes inside a card leave the flow: record where they sit in the card.
+		const card = (e) => { const b = e.getBoundingClientRect(); return b.width < innerWidth * 0.9 && b.height < 700; };
+		if (cs.position === 'absolute' && el.parentElement) {
+			let op = el.parentElement; while (op && op !== document.body && getComputedStyle(op).position === 'static') op = op.parentElement;
+			const layer = !el.children.length && !(el.textContent || '').trim(); // 1154: an empty decorative layer, any size of parent.
+			if (op && op !== document.body && op !== document.documentElement && (card(op) || layer)) {
+				const r = el.getBoundingClientRect(); const o = op.getBoundingClientRect(); const ops = getComputedStyle(op);
+				s.position = 'absolute';
+				if (layer) { s.width = Math.round(r.width) + 'px'; s.height = Math.round(r.height) + 'px'; s.pointerEvents = 'none'; } // 1154
+				s.top = Math.round(r.top - o.top - parseFloat(ops.borderTopWidth)) + 'px';
+				s.left = Math.round(r.left - o.left - parseFloat(ops.borderLeftWidth)) + 'px';
+			}
+		} else if (cs.position === 'relative' && (card(el) || [...el.querySelectorAll('*')].some((c) => !c.children.length && !(c.textContent || '').trim() && getComputedStyle(c).position === 'absolute')) && [...el.querySelectorAll('*')].some((c) => getComputedStyle(c).position === 'absolute')) { // 1154: a parent of decorative layers.
+			s.position = 'relative';
+			const pr = el.getBoundingClientRect(); // 1155: a layer that leaves its parent is clipped there.
+			if ([...el.querySelectorAll('*')].some((c) => { if (c.children.length || (c.textContent || '').trim() || getComputedStyle(c).position !== 'absolute') return false; const b = c.getBoundingClientRect(); return b.left < pr.left - 1 || b.right > pr.right + 1; })) s.overflow = 'hidden';
+		}
 		return s;
 	};
 	// A link or button that looks like a button: filled or bordered, padded, short label.
-	const isBtn = (e, c) => (e.tagName === 'A' || e.tagName === 'BUTTON') && e.textContent.trim().length > 0 && e.textContent.trim().length < 40 && (!clear(c.backgroundColor) || parseFloat(c.borderTopWidth) > 0) && parseFloat(c.paddingLeft) >= 8 && ![...e.children].some((ch) => /^(DIV|P|H[1-6]|UL|OL|SECTION|ARTICLE)$/.test(ch.tagName) || /^(block|flex|grid|list-item|table)$/.test(getComputedStyle(ch).display));
+	const isBtn = (e, c) => (e.tagName === 'A' || e.tagName === 'BUTTON') && e.textContent.trim().length > 0 && e.textContent.trim().length < 40 && (!clear(c.backgroundColor) || parseFloat(c.borderTopWidth) > 0) && parseFloat(c.paddingLeft) >= 8 && ![...e.children].some((ch) => /^(DIV|P|H[1-6]|UL|OL|SECTION|ARTICLE)$/.test(ch.tagName) || (/^(block|flex|grid|list-item|table)$/.test(getComputedStyle(ch).display) && ch.tagName.toLowerCase() !== 'svg' && ch.tagName !== 'I')); // 1109: an icon is blockified inside a flex link.
+	// 1113: a short link whose only element child is one Font Awesome svg, itself or as the only child of el.
+	const linkIcon = (el) => { const a = el.tagName === 'A' ? el : (el.children.length === 1 && el.children[0].tagName === 'A' ? el.children[0] : null); if (!a) return false; const t = a.textContent.trim(); return t.length > 0 && t.length < 40 && a.children.length === 1 && a.children[0].tagName.toLowerCase() === 'svg' && !!a.children[0].getAttribute('data-icon'); };
 	const kindOf = (el, cs, kids) => {
 		const t = el.tagName;
 		if (t.toLowerCase() === 'svg' && el.getBoundingClientRect().width >= 10 && el.getBoundingClientRect().width <= 120) return 'icon';
@@ -78,7 +126,7 @@
 		if (/^H[1-6]$/.test(t) && el.textContent.trim()) return 'heading';
 		if (t === 'IMG') return 'image';
 		if (isBtn(el, cs)) return 'button';
-		const onlyInline = kids.length > 0 && [...el.children].every((c) => INLINE.has(c.tagName) && !/^(block|flex|grid|list-item|table)/.test(getComputedStyle(c).display)) && ![...el.children].some((c) => isBtn(c, getComputedStyle(c))); // a row of buttons is a box, not text
+		const onlyInline = kids.length > 0 && [...el.children].every((c) => INLINE.has(c.tagName) && !/^(block|flex|grid|list-item|table)/.test(getComputedStyle(c).display)) && ![...el.children].some((c) => isBtn(c, getComputedStyle(c))) && !linkIcon(el); // a row of buttons is a box, not text; 1113: so is a link that ends in an icon
 		if (el.textContent.trim() && (el.children.length === 0 || onlyInline) && !['SECTION', 'MAIN', 'ARTICLE', 'NAV', 'HEADER', 'FOOTER', 'UL', 'OL'].includes(t)) return 'text';
 		return 'box';
 	};
@@ -88,7 +136,7 @@
 	const walk = (el, path, pcs) => {
 		if (SKIP.has(el.tagName)) return null;
 		if (!el.__lw) { el.__lw = 1; const ke = [...el.children]; const loose = [...el.childNodes].filter((x) => x.nodeType === 3 && x.nodeValue.trim());
-			if (loose.length && ke.length && ke.some((c) => !INLINE.has(c.tagName)) && ke.every((c) => /^inline/.test(getComputedStyle(c).display))) {
+			if (loose.length && ke.length && ke.some((c) => !INLINE.has(c.tagName) || getComputedStyle(c).position === 'absolute') && ke.every((c) => /^inline/.test(getComputedStyle(c).display) || getComputedStyle(c).position === 'absolute')) { // 1136: bare text beside an absolutely placed bullet icon.
 				loose.forEach((x) => { const sp = document.createElement('span'); x.parentNode.replaceChild(sp, x); sp.appendChild(x); }); el.setAttribute('data-lw', '1');
 				[...el.children].forEach((c) => { const sv = c.firstElementChild; if (/^(BUTTON|A|SPAN)$/.test(c.tagName) && !c.textContent.trim() && c.children.length === 1 && sv.tagName.toLowerCase() === 'svg') c.replaceWith(sv); }); } }
 		const cs = getComputedStyle(el); const r = el.getBoundingClientRect();
@@ -103,13 +151,15 @@
 		const n = { p: path, tag: el.tagName.toLowerCase(), hid: cs.display === 'none' || cs.visibility === 'hidden' ? 1 : 0, r: [Math.round(r.x + scrollX), Math.round(r.y + scrollY), Math.round(r.width), Math.round(r.height)], d: cs.display };
 		const k = kindOf(el, cs, [...el.childNodes]);
 		n.k = k; n.s = style(el, cs, k === 'box' ? pcs : null);
-		if (k === 'box' && el.getAttribute('data-lw')) Object.assign(n.s, { display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }); // leaves keep their full typography
+		if (k === 'box' && el.tagName === 'A') n.href = el.getAttribute('href') || ''; // 1107: link box keeps its target.
+		if (k === 'box' && el.getAttribute('data-lw')) Object.assign(n.s, { display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '8px', flexWrap: r.height <= (parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.5) * 1.6 ? 'nowrap' : 'wrap' }); // leaves keep their full typography; 1129: one line stays one line
 		// fixed-height button: no vertical padding, one line, taller than its text: the height lives in line-height
 		if (k === 'button' && parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) === 0 && r.height > parseFloat(cs.fontSize) * 1.8 && r.height < parseFloat(cs.fontSize) * 5) n.s.lineHeight = Math.round(r.height) + 'px';
 		if (k !== 'box' && !n.s.margin) n.s.margin = { top: '0px', right: '0px', bottom: '0px', left: '0px' }; // explicit zero: no builder default margins
-		if (k === 'heading') { n.t = el.textContent.trim().replace(/\s+/g, ' '); n.lv = el.tagName[1]; const a = el.querySelector('a'); if (a) n.href = a.getAttribute('href'); }
-		else if (k === 'text') { n.h = clean(el); }
-		else if (k === 'button') { n.t = el.textContent.trim().replace(/\s+/g, ' '); n.href = el.getAttribute('href') || '#';
+		if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') n.ph = (el.getAttribute('placeholder') || el.getAttribute('aria-label') || '').slice(0, 80); // 1122: field placeholder; 1132: kept outside the else-if chain.
+		if (k === 'heading') { n.t = plain(el); n.lv = el.tagName[1]; const a = el.querySelector('a'); if (a) n.href = a.getAttribute('href'); }
+		else if (k === 'text') { n.h = clean(el); if (pcs && pcs.display === 'flex' && r.width < 400 && r.height <= (parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.5) * 1.6 && !n.s.whiteSpace) n.s.whiteSpace = 'nowrap'; } // 1130: a one-line flex item stays on one line.
+		else if (k === 'button') { n.t = plain(el); n.href = el.getAttribute('href') || '#';
 			const bi = el.querySelector('svg[data-icon], svg[class*="fa-"], i[class*="fa-"]');
 			if (bi) { const fc = String((bi.className && bi.className.baseVal) || bi.className || '');
 			const fn = bi.getAttribute('data-icon') || (fc.split(/\s+/).filter((x) => /^fa-/.test(x) && !/^fa-(classic|sharp|sharp-duotone|light|thin|regular|solid|duotone|brands|lg|xs|sm|xl|2xl|fw|spin|beat|fade|swap-opacity|[1-9]x|rotate-.*|flip-.*|pull-.*|border|inverse|stack.*)$/.test(x)).map((x) => x.slice(3))[0] || '');
@@ -122,6 +172,8 @@
 		else {
 			n.c = [];
 			kidsOf(el).forEach((ch, i) => { const w = walk(ch, path + '.' + i, cs); if (w) n.c.push(w); });
+			if (n.c.length && (/flex|grid|flow-root/.test(cs.display) || (pcs && /flex|grid/.test(pcs.display)) || cs.overflowX !== 'visible' || cs.overflowY !== 'visible') && !parseFloat(cs.paddingBottom) && !parseFloat(cs.borderBottomWidth)) { const pb = r.y + scrollY + r.height; n.c.forEach((c) => { const mb = c.s && c.s.margin && parseFloat(c.s.margin.bottom); if (mb > 0 && c.r[1] + c.r[3] >= Math.round(pb) - 1) c.s.margin.bottom = '0px'; }); } // 1133: a flush bottom margin takes no space.
+			if (!n.c.length && el.tagName !== 'SVG' && !n.hid && r.width >= 120 && r.height >= 120 && pcs && /flex|grid/.test(pcs.display) && el.querySelector('svg')) { n.sp = 1; return n; } // 1125: an empty illustration column keeps its place in the row.
 			if (!n.c.length && el.tagName === 'SVG') return null;
 			if (!n.c.length && !n.s.backgroundImage && clear(cs.backgroundColor) && !Object.keys(n.s).some((x) => /^border/.test(x))) return null;
 		}

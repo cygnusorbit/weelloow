@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WEELLOOW_VERSION', '1.0.6' );
+define( 'WEELLOOW_VERSION', '1.0.7' );
 
 require_once get_template_directory() . '/inc/PluginPrompt.php';
 require_once get_template_directory() . '/inc/BuilderPages.php';
