@@ -26,7 +26,12 @@
 	const plain = (el) => stripSr(el, el.cloneNode(true)).textContent.trim().replace(/\s+/g, ' ');
 	const clean = (el) => {
 		const c = el.cloneNode(true);
+		// 1170: a link or span that is bold inside text that is not keeps its weight as <strong>.
+		const wt = (n) => parseInt(getComputedStyle(n).fontWeight, 10) || 400;
+		const ls = [...el.querySelectorAll('*')]; const tw = [...c.querySelectorAll('*')];
+		ls.forEach((n, i) => { if ((n.tagName === 'A' || n.tagName === 'SPAN') && n.parentElement && wt(n) >= 600 && wt(n.parentElement) < 600 && !n.closest('strong,b') && tw[i]) tw[i].setAttribute('data-wee-b', '1'); });
 		stripSr(el, c);
+		c.querySelectorAll('[data-wee-b]').forEach((n) => { const s = document.createElement('strong'); while (n.firstChild) s.appendChild(n.firstChild); n.appendChild(s); });
 		c.querySelectorAll('*').forEach((n) => { [...n.attributes].forEach((a) => { if (!(n.tagName === 'A' && a.name === 'href')) n.removeAttribute(a.name); }); });
 		return c.innerHTML.trim();
 	};
@@ -158,7 +163,7 @@
 		if (k !== 'box' && !n.s.margin) n.s.margin = { top: '0px', right: '0px', bottom: '0px', left: '0px' }; // explicit zero: no builder default margins
 		if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') n.ph = (el.getAttribute('placeholder') || el.getAttribute('aria-label') || '').slice(0, 80); // 1122: field placeholder; 1132: kept outside the else-if chain.
 		if (k === 'heading') { n.t = plain(el); n.lv = el.tagName[1]; const a = el.querySelector('a'); if (a) n.href = a.getAttribute('href'); }
-		else if (k === 'text') { n.h = clean(el); if (pcs && pcs.display === 'flex' && r.width < 400 && r.height <= (parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.5) * 1.6 && !n.s.whiteSpace) n.s.whiteSpace = 'nowrap'; } // 1130: a one-line flex item stays on one line.
+		else if (k === 'text') { n.h = clean(el); const la = el.querySelector('a[href]'); if (la) n.lc = getComputedStyle(la).color; /* 1170, 1171: always, the theme link colour must not win */ if (pcs && pcs.display === 'flex' && r.width < 400 && r.height <= (parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.5) * 1.6 && !n.s.whiteSpace) n.s.whiteSpace = 'nowrap'; } // 1130: a one-line flex item stays on one line.
 		else if (k === 'button') { n.t = plain(el); n.href = el.getAttribute('href') || '#';
 			const bi = el.querySelector('svg[data-icon], svg[class*="fa-"], i[class*="fa-"]');
 			if (bi) { const fc = String((bi.className && bi.className.baseVal) || bi.className || '');
