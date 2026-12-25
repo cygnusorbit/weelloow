@@ -18,6 +18,14 @@ final class BuilderPages {
 		add_filter( 'render_block', array( self::class, 'drop_title' ), 10, 2 );
 		add_filter( 'body_class', array( self::class, 'body_class' ) );
 		add_action( 'wp_head', array( self::class, 'print_css' ), 20 );
+		add_action( 'wp_head', array( self::class, 'print_header_css' ), 20 );
+	}
+
+	/** Header columns keep Avada's column margins, so the header grows around the logo. Element settings win. wee-patch-1272. */
+	public static function print_header_css(): void {
+		echo '<style id="weelloow-header-defaults">'
+			. '.wee-theme-header :where(.wee-builder .wee-column){margin-top:20px;margin-bottom:20px}'
+			. '</style>' . "\n";
 	}
 
 	/** True on a singular page or post that is built with Wee-Builder. */

@@ -3,7 +3,7 @@ Contributors: cygnusorbit
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.0.8
+Stable tag: 1.0.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,9 @@ WeellooW is part of the WeellooW family: WeellooW (theme), Wee-Builder (builder)
 2. Activate it in the WordPress admin.
 
 == Changelog ==
+
+= 1.0.9 =
+* Header columns get 20px top and bottom margins unless set, so the logo never sits on the header edge.
 
 = 1.0.8 =
 * Recon capture script (scripts/recon/extract.js): a link or span that is bold inside lighter text is kept as <strong>, and a text with a link records the link colour (patches 1170, 1171).
