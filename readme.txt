@@ -3,15 +3,15 @@ Contributors: cygnusorbit
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.0.9
+Stable tag: 1.0.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A lightweight block theme that pairs with the Wee-Builder plugin. It works with core blocks alone.
+A lightweight classic theme that pairs with the Wee-Builder plugin. It works with core blocks alone.
 
 == Description ==
 
-A lightweight block theme that pairs with the Wee-Builder plugin. It works with core blocks alone.
+A lightweight classic theme that pairs with the Wee-Builder plugin. It works with core blocks alone.
 
 WeellooW is part of the WeellooW family: WeellooW (theme), Wee-Builder (builder), Wee-Builder Pro, Wee-Core and Wee-White-Label.
 
@@ -21,6 +21,12 @@ WeellooW is part of the WeellooW family: WeellooW (theme), Wee-Builder (builder)
 2. Activate it in the WordPress admin.
 
 == Changelog ==
+
+= 1.0.10 =
+* Shop and product pages keep the "Skip to content" link (patch 1294).
+* WooCommerce buttons, notices and styles look as they did before the theme became classic (patches 1291, 1292).
+* WeellooW is now a classic theme: no Site Editor. The admin bar's "Edit Live" opens the layout sections and builder design that draw the page on screen.
+* A header's own margin settings win over the theme's default header column margins.
 
 = 1.0.9 =
 * Header columns get 20px top and bottom margins unless set, so the logo never sits on the header edge.

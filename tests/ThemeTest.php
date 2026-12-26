@@ -29,7 +29,7 @@ class ThemeTest extends WP_UnitTestCase {
 
 	public function test_every_template_and_part_exists(): void {
 		foreach ( self::TEMPLATES as $name ) {
-			$this->assertFileExists( $this->theme_dir() . "/templates/{$name}.html" );
+			$this->assertFileExists( $this->theme_dir() . "/template-blocks/{$name}.html" );
 		}
 		foreach ( self::PARTS as $name ) {
 			$this->assertFileExists( $this->theme_dir() . "/parts/{$name}.html" );
@@ -38,7 +38,7 @@ class ThemeTest extends WP_UnitTestCase {
 
 	public function test_templates_use_only_core_or_wee_blocks(): void {
 		$files = array_merge(
-			glob( $this->theme_dir() . '/templates/*.html' ),
+			glob( $this->theme_dir() . '/template-blocks/*.html' ),
 			glob( $this->theme_dir() . '/parts/*.html' )
 		);
 		$this->assertNotEmpty( $files );
@@ -60,7 +60,7 @@ class ThemeTest extends WP_UnitTestCase {
 	public function test_theme_is_active_and_declares_wee_builder_support(): void {
 		$this->assertSame( 'weelloow', get_stylesheet() );
 		$this->assertSame( 'weelloow', get_template() );
-		$this->assertTrue( wp_is_block_theme() );
+		$this->assertFalse( wp_is_block_theme() );
 
 		remove_theme_support( 'wee-builder' );
 		$this->assertNotFalse( has_action( 'after_setup_theme', 'weelloow_setup' ) );
