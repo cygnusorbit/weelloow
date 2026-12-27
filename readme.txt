@@ -3,7 +3,7 @@ Contributors: cygnusorbit
 Requires at least: 7.0
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 1.0.11
+Stable tag: 1.0.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,9 @@ WeellooW is part of the WeellooW family: WeellooW (theme), Wee-Builder (builder)
 2. Activate it in the WordPress admin.
 
 == Changelog ==
+
+= 1.0.12 =
+* Tests: the licence check reads style.css.
 
 = 1.0.11 =
 * Editor: shop buttons drawn in Wee-Builder have the same button class as on the page.

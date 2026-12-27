@@ -78,7 +78,8 @@ class ThemeTest extends WP_UnitTestCase {
 		$this->assertSame( '8.1', $theme->get( 'RequiresPHP' ) );
 		$this->assertSame( '7.0', $theme->get( 'RequiresWP' ) );
 		$this->assertSame( 'weelloow', $theme->get( 'TextDomain' ) );
-		$this->assertSame( 'GPL-2.0-or-later', $theme->get( 'License' ) );
+		// wee-patch-1431: WP_Theme::get() has no License header, so read style.css.
+		$this->assertSame( 'GPL-2.0-or-later', get_file_data( $theme->get_stylesheet_directory() . '/style.css', array( 'license' => 'License' ) )['license'] );
 	}
 
 	public function test_should_show_for_admin_when_builder_missing(): void {
