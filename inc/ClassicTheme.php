@@ -29,6 +29,8 @@ final class ClassicTheme {
 		add_filter( 'woocommerce_use_block_notices_in_classic_theme', '__return_true' );
 		add_filter( 'woocommerce_add_to_cart_fragments', array( self::class, 'shop_fragments' ), 99 );
 		add_filter( 'woocommerce_update_order_review_fragments', array( self::class, 'shop_fragments' ), 99 );
+		// The editor's renders are not pages, so the buffer below never sees them. wee-patch-1403.
+		add_filter( 'wee_builder_pro_shop_markup', array( self::class, 'button_class' ) );
 		// Before WooCommerce answers its own AJAX calls (0). wee-patch-1292.
 		add_action( 'template_redirect', array( self::class, 'shop_buffer' ), -1 );
 	}
